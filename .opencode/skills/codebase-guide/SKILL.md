@@ -4,7 +4,7 @@ description: "Use when adding features, fixing bugs, refactoring, or navigating 
 ---
 
 # Codebase Guide
-> Last verified against commit `bde3d2c` on 2026-11-21.
+> Last verified against commit `a5e5d7f` on 2026-11-22.
 
 Resolve all repository evidence paths below from the repository root, not this skill's directory. Runtime URL paths are identified explicitly.
 
@@ -84,7 +84,7 @@ Use ESM as declared by `package.json`. Follow the Node.js 24+ requirement in `pa
 2. Validate the selection with `validateRom`/`validateBios` from `src/lib/domain.ts`. For a local ROM, call `hashRom` from `src/lib/identity.ts` and construct `local-${consoleId}-${hash}`; reject a different hash when reopening a saved local game (`src/components/SetupDialog.tsx:85–126`).
 3. Create a secure session ID; call `App.launch`, clear setup, retain the `LaunchSession` and its launch-time `storageOwner` in memory, and navigate to the runtime URL `/main`. Mount `Player` keyed by `session.id` (`src/components/SetupDialog.tsx`, `src/App.tsx:148–153,192`).
 4. Load `public/player/index.html`; its bridge emits `ready`. `src/components/Player.tsx` prepares eligible backend assets and initial account progress before sending one `configure` message containing the session, core, ROM/BIOS objects or server paths, prepared assets, storage flags, and initial volume (`src/components/Player.tsx:157–187`).
-5. In `public/player/player.js`, validate the message/prepared descriptors, check unprepared server assets, create local blob URLs or prepared `File` input, configure `EJS_*`, and append the loader. Keep `EJS_gameName` aligned with `saveIdentity` in `src/lib/domain.ts`: use core plus ROM SHA-256 when available, falling back to game ID; favorites/history still use `game.id` (`public/player/player.js:220–246`, `src/lib/domain.ts:74–87`).
+5. In `public/player/player.js`, validate the message/prepared descriptors, check unprepared server assets, create local blob URLs or prepared `File` input, configure `EJS_*`, and append the loader. Keep `EJS_gameName` aligned with `saveIdentity` in `src/lib/domain.ts`: `saveIdentity` returns `core-${game.id}`; favorites/history still use `game.id`. The player bridge sets `EJS_gameName` from `config.saveId` or falls back to `core-${sha256 || id}` (`public/player/player.js:464`, `src/lib/domain.ts:83–85`).
 6. After the user's start click, forward `starting` and then `started`. Only `started` invokes the host's `onStart` once; `src/App.tsx` then applies `recordHistory`, and `src/lib/storage.ts` writes metadata to LocalStorage (`src/components/Player.tsx:232–246`, `public/player/player.js:318–349`).
 7. On navigation away, clear the session in `src/App.tsx`; unmount the iframe/listeners in `src/components/Player.tsx`; revoke bridge-created blob URLs on `pagehide` in `public/player/player.js`.
 
@@ -185,7 +185,7 @@ Use the following project-defined npm-script invocations. Every mapping is defin
 
 ### Add catalog content or console support
 
-1. Use the single shipped game entry in `public/catalog/games.json` as the static server-game template; pair content in `public/games/` with a cover in `public/covers/`. Keep IDs and ROM hashes stable because favorites/history use IDs and engine save names prefer hashes (`src/lib/domain.ts:74–87`, `public/player/player.js:246`).
+1. Use the single shipped game entry in `public/catalog/games.json` as the static server-game template; pair content in `public/games/` with a cover in `public/covers/`. Keep IDs stable because favorites/history use IDs (`src/lib/domain.ts:74–81`). Engine save names use `saveId` from `saveIdentity` (`core-${game.id}`, `src/lib/domain.ts:83–85`).
 2. For BIOS metadata, follow the `Bios` type in `src/lib/domain.ts` and filtering in `src/App.tsx:108`; `public/catalog/bios.json` is currently empty, so it is not a populated example. Use `tests/browser/app.spec.ts:169–180` as the existing synthetic server-BIOS fixture; backend BIOS are loaded separately in `src/components/SetupDialog.tsx:67–76`.
 3. For a console/core change, review `public/catalog/consoles.json`, the bridge's `allowedCores` in `public/player/player.js`, and the vendoring `cores` list in `scripts/vendor-engine.mjs` together. Review picker/validation behavior in `src/components/SetupDialog.tsx` and `src/lib/domain.ts`, backend `consoleExtensions` in `server/catalog/validation.mjs`, and family rendering in `src/components/ConsoleArt.tsx` where needed.
 4. Extend asset-contract checks in `tests/domain.test.mjs`; they require normal/legacy packaged variants and a core report. Preserve distribution notices in `third_party/emulatorjs/README.md`.
