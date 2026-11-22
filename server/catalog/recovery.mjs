@@ -18,8 +18,8 @@ export async function recoverCatalogStorage(config, { remove = false } = {}) {
     if (db.prepare('PRAGMA integrity_check').all().some(row => row.integrity_check !== 'ok') || db.prepare('PRAGMA foreign_key_check').all().length) throw new Error('Integritas SQLite recovery gagal; jangan hapus berkas.')
     const storage = await createCatalogStorage(config, db)
     const references = new Map()
-    const rows = db.prepare(`SELECT 'games' AS folder, storage_key AS key, size, sha256 FROM games WHERE deleted_at IS NULL
-      UNION ALL SELECT 'bios', storage_key, size, sha256 FROM bios WHERE deleted_at IS NULL
+    const rows = db.prepare(`SELECT 'games' AS folder, storage_key AS key, size, id AS sha256 FROM games WHERE deleted_at IS NULL
+      UNION ALL SELECT 'bios', storage_key, size, id AS sha256 FROM bios WHERE deleted_at IS NULL
       UNION ALL SELECT 'covers', cover_storage_key, cover_size, cover_sha256 FROM games WHERE deleted_at IS NULL AND cover_storage_key IS NOT NULL`).all()
     for (const row of rows) {
       if (!storageKeyPattern.test(row.key) || !Number.isSafeInteger(row.size) || row.size < 1 || !/^[a-f0-9]{64}$/.test(row.sha256)) throw new Error('Referensi katalog recovery tidak valid; jangan hapus berkas.')

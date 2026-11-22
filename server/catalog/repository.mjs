@@ -6,7 +6,7 @@ import { safeStorageName } from './paths.mjs'
 
 const consoles = new Set(['nes', 'snes', 'gb', 'gba', 'megadrive', 'psx'])
 const types = new Set(['image/png', 'image/jpeg', 'image/webp'])
-const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?![\s\S])/
+const sha256Id = /^[a-f0-9]{64}$/
 
 export class CatalogError extends Error {
   constructor(code, message, id) { super(message); this.code = code; this.id = id }
@@ -55,7 +55,7 @@ export function createCatalogRepository(db, storage, { check = () => {}, onPromo
   }
   function get(kind, id, { includeDeleted = false } = {}) {
     table(kind)
-    if (typeof id !== 'string' || !uuid.test(id)) throw invalid()
+    if (typeof id !== 'string' || !sha256Id.test(id)) throw invalid()
     return db.prepare(`SELECT * FROM ${kind} WHERE id = ? ${includeDeleted ? '' : 'AND deleted_at IS NULL'}`).get(id) ?? null
   }
   function duplicate(row, missing = false) {
@@ -78,7 +78,7 @@ export function createCatalogRepository(db, storage, { check = () => {}, onPromo
   async function publish(kind, actor, value, stage, { cover = null, restoreId, scanMetadata = true } = {}, adoption = false) {
     table(kind); authorize(actor)
     const v = metadata(kind, value)
-    if (!(adoption ? storage.ownsAdoption(stage, kind, v.consoleId, v.fileName) : storage.ownsStage(stage, kind)) || (restoreId !== undefined && (typeof restoreId !== 'string' || !uuid.test(restoreId)))) throw invalid()
+    if (!(adoption ? storage.ownsAdoption(stage, kind, v.consoleId, v.fileName) : storage.ownsStage(stage, kind)) || (restoreId !== undefined && (typeof restoreId !== 'string' || !sha256Id.test(restoreId)))) throw invalid()
     if (cover !== null && (!cover || kind !== 'games' || !types.has(cover.type) || !storage.ownsStage(cover.stage, 'covers'))) throw invalid()
     // Files are durable before publication. Errors leave at most unreferenced
     // server-generated files, reclaimed offline, never an active partial row.
@@ -86,7 +86,8 @@ export function createCatalogRepository(db, storage, { check = () => {}, onPromo
     // files. Only an absent immutable key permits reattachment, never a valid,
     // damaged or unsafe existing file. Recheck the key under the transaction so
     // two concurrent restorations cannot both replace the same publication.
-    const observed = db.prepare(`SELECT * FROM ${kind} WHERE console_id = ? AND sha256 = ?`).get(v.consoleId, stage.sha256)
+    // Global uniqueness: id = sha256. One content hash = one entry total.
+    const observed = db.prepare(`SELECT * FROM ${kind} WHERE id = ?`).get(stage.sha256)
     let missingKey
     if (observed?.deleted_at === null) {
       let previousFile
@@ -113,13 +114,13 @@ export function createCatalogRepository(db, storage, { check = () => {}, onPromo
     const fields = coverFields(coverFile)
     return transaction(db, () => {
       authorize(actor) // Role may have been revoked during asynchronous I/O.
-      const previous = db.prepare(`SELECT * FROM ${kind} WHERE console_id = ? AND sha256 = ?`).get(v.consoleId, file.sha256)
+      const previous = db.prepare(`SELECT * FROM ${kind} WHERE id = ?`).get(file.sha256)
       if (previous && previous.size !== file.size) throw invalid()
       const missing = previous && previous.id === observed?.id && previous.deleted_at === null && previous.storage_key === missingKey
       if (previous && ((!missing && previous.deleted_at === null) || restoreId !== previous.id)) throw duplicate(previous, missing)
       if (restoreId !== undefined && (!previous || previous.id !== restoreId)) throw invalid()
       if (adoption) storage.claimAdoption(file)
-      const id = previous?.id ?? randomUUID()
+      const id = previous?.id ?? file.sha256
       const now = Date.now()
       const titleWasProvided = kind !== 'games' || !!v.title.trim()
       if (kind === 'games' && !v.title.trim()) v.title = v.fileName.replace(/\.[^.]+$/, '').replace(/_/g, ' ').trim().slice(0, 200) || 'Game'
@@ -130,8 +131,8 @@ export function createCatalogRepository(db, storage, { check = () => {}, onPromo
       } else {
         const title = kind === 'games' ? 'title' : 'name'
         const rights = kind === 'games' ? 'license' : 'distribution_rights'
-        db.prepare(`INSERT INTO ${kind} (id, ${title}, console_id, description, ${rights}, original_name, storage_key, size, sha256, created_by, created_at, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(id, v[title], v.consoleId, v.description, kind === 'games' ? v.license : v.distributionRights, v.fileName, file.key, file.size, file.sha256, actor, now, now)
+        db.prepare(`INSERT INTO ${kind} (id, ${title}, console_id, description, ${rights}, original_name, storage_key, size, created_by, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(id, v[title], v.consoleId, v.description, kind === 'games' ? v.license : v.distributionRights, v.fileName, file.key, file.size, actor, now, now)
       }
       if (kind === 'games' && (!missing || cover !== null)) db.prepare('UPDATE games SET cover_storage_key = ?, cover_type = ?, cover_size = ?, cover_sha256 = ? WHERE id = ?').run(...fields, id)
       if (kind === 'games') {

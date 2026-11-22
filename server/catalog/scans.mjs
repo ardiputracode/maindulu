@@ -5,7 +5,7 @@ import { transaction } from '../auth/mutations.mjs'
 import { createCatalogRepository } from './repository.mjs'
 import { safeDirectory } from './storage.mjs'
 import { platformSlugs, platformConsole, storagePlatform, safeStorageName } from './paths.mjs'
-import { fileName, validId } from './validation.mjs'
+import { fileName } from './validation.mjs'
 import { CatalogHttpError, invalidCatalog } from './errors.mjs'
 import { getScreenScraperConfigStatus } from '../metadata/screenscraper.mjs'
 import { createLimiter } from '../auth/limits.mjs'
@@ -16,6 +16,9 @@ const statuses = ['added', 'already_registered', 'duplicate', 'conflict', 'resto
 const stop = message => Object.assign(new Error(message), { scanStop: true })
 const outcome = (status, message, existingId) => ({ status, message, existingId })
 function logScan(obj) { console.log(JSON.stringify({ ts: Date.now(), ...obj })) }
+
+// Scan job IDs still use UUID; catalog entry IDs are now SHA-256.
+const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/
 
 // One sequential reader, 1 MiB hash buffers, at most 100,000 entries/job and
 // 10,000 persisted details. Database uniqueness and lease checks fence processes.
@@ -43,7 +46,7 @@ export function registerCatalogScans(api, config, security, storage) {
       finishedAt: row.finished_at, message: row.message, cancelRequested: !!row.cancel } : null
   }
   function get(id) {
-    if (!validId(id)) throw invalidCatalog('ID scan tidak valid.')
+    if (!uuidPattern.test(id)) throw invalidCatalog('ID scan tidak valid.')
     const row = db.prepare('SELECT * FROM catalog_scans WHERE id = ?').get(id)
     if (!row) throw new CatalogHttpError(404, 'SCAN_NOT_FOUND', 'Scan tidak ditemukan atau hasil sudah kedaluwarsa.')
     return row
@@ -100,7 +103,7 @@ export function registerCatalogScans(api, config, security, storage) {
         const row = db.prepare(`SELECT * FROM ${kind} WHERE storage_key = ?`).get(mapped.storage_key)
         if (!row || row.deleted_at !== null) return outcome('restore_required', 'Gunakan pemulihan ID lama melalui upload eksplisit.', row?.id)
         if (mapped.file_name !== name) return outcome('conflict', 'Nama berbenturan menurut identitas case/Unicode.', row.id)
-        if (row.sha256 !== file.sha256 || row.size !== file.size) {
+        if (row.id !== file.sha256 || row.size !== file.size) {
           verified.set(mapped.storage_key, { status: 'damaged', file })
           return outcome('conflict', 'Byte aset terdaftar berubah. Metadata dan ID tidak diubah.', row.id)
         }

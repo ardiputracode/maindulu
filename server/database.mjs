@@ -446,6 +446,109 @@ const migrations = [
     CREATE INDEX IF NOT EXISTS user_history_owner ON user_history(user_id, last_played DESC, created_at DESC);
     CREATE INDEX IF NOT EXISTS user_history_game ON user_history(user_id, game_id);`,
   },
+  {
+    version: 23,
+    name: 'hash-based-catalog-identity',
+    // D1-D6: id = sha256 (global PK), drop sha256 column, rebuild metadata FKs, clean orphans.
+    sql: `PRAGMA foreign_keys = OFF;
+      CREATE TABLE games_v23 (
+        id TEXT PRIMARY KEY NOT NULL CHECK(length(id) = 64 AND id NOT GLOB '*[^a-f0-9]*'),
+        title TEXT NOT NULL CHECK(length(title) BETWEEN 1 AND 200),
+        console_id TEXT NOT NULL CHECK(console_id IN ('nes', 'snes', 'gb', 'gba', 'megadrive', 'psx')),
+        description TEXT NOT NULL DEFAULT '' CHECK(length(description) <= 10000),
+        license TEXT NOT NULL DEFAULT '' CHECK(length(license) <= 2000),
+        original_name TEXT NOT NULL CHECK(length(original_name) BETWEEN 1 AND 240),
+        storage_key TEXT NOT NULL UNIQUE,
+        size INTEGER NOT NULL CHECK(size BETWEEN 1 AND 805306368),
+        cover_storage_key TEXT UNIQUE,
+        cover_type TEXT,
+        cover_size INTEGER,
+        cover_sha256 TEXT,
+        created_by TEXT REFERENCES users(id) ON DELETE SET NULL,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        deleted_at INTEGER,
+        CHECK((cover_storage_key IS NULL AND cover_type IS NULL AND cover_size IS NULL AND cover_sha256 IS NULL)
+          OR (cover_storage_key IS NOT NULL AND cover_type IS NOT NULL AND cover_size IS NOT NULL AND cover_sha256 IS NOT NULL
+            AND cover_type IN ('image/png', 'image/jpeg', 'image/webp') AND cover_size BETWEEN 1 AND 8388608
+            AND length(cover_sha256) = 64 AND cover_sha256 NOT GLOB '*[^a-f0-9]*'))
+      ) STRICT;
+      CREATE TABLE bios_v23 (
+        id TEXT PRIMARY KEY NOT NULL CHECK(length(id) = 64 AND id NOT GLOB '*[^a-f0-9]*'),
+        name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 200),
+        console_id TEXT NOT NULL CHECK(console_id IN ('nes', 'snes', 'gb', 'gba', 'megadrive', 'psx')),
+        description TEXT NOT NULL DEFAULT '' CHECK(length(description) <= 10000),
+        distribution_rights TEXT NOT NULL DEFAULT '' CHECK(length(distribution_rights) <= 2000),
+        original_name TEXT NOT NULL CHECK(length(original_name) BETWEEN 1 AND 240),
+        storage_key TEXT NOT NULL UNIQUE,
+        size INTEGER NOT NULL CHECK(size BETWEEN 1 AND 33554432),
+        created_by TEXT REFERENCES users(id) ON DELETE SET NULL,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        deleted_at INTEGER
+      ) STRICT;
+      INSERT INTO games_v23 (id, title, console_id, description, license, original_name, storage_key, size, cover_storage_key, cover_type, cover_size, cover_sha256, created_by, created_at, updated_at, deleted_at)
+        SELECT lower(sha256), title, console_id, description, license, original_name, storage_key, size, cover_storage_key, cover_type, cover_size, cover_sha256, created_by, created_at, updated_at, deleted_at FROM games;
+      INSERT INTO bios_v23 (id, name, console_id, description, distribution_rights, original_name, storage_key, size, created_by, created_at, updated_at, deleted_at)
+        SELECT lower(sha256), name, console_id, description, distribution_rights, original_name, storage_key, size, created_by, created_at, updated_at, deleted_at FROM bios;
+      DROP TABLE games;
+      DROP TABLE bios;
+      ALTER TABLE games_v23 RENAME TO games;
+      ALTER TABLE bios_v23 RENAME TO bios;
+      CREATE INDEX games_active_console ON games(console_id, created_at DESC, id) WHERE deleted_at IS NULL;
+      CREATE INDEX bios_active_console ON bios(console_id, created_at DESC, id) WHERE deleted_at IS NULL;
+      DROP TABLE IF EXISTS game_metadata_field_sources;
+      DROP TABLE IF EXISTS metadata_jobs;
+      DROP TABLE IF EXISTS game_metadata;
+      CREATE TABLE game_metadata (
+        game_id TEXT PRIMARY KEY NOT NULL REFERENCES games(id) ON DELETE CASCADE,
+        release_date TEXT CHECK(release_date IS NULL OR length(release_date) BETWEEN 1 AND 32),
+        release_precision TEXT CHECK(release_precision IS NULL OR release_precision IN ('year', 'month', 'day')),
+        genre TEXT NOT NULL DEFAULT '' CHECK(length(genre) <= 200),
+        developer TEXT NOT NULL DEFAULT '' CHECK(length(developer) <= 200),
+        publisher TEXT NOT NULL DEFAULT '' CHECK(length(publisher) <= 200),
+        players TEXT NOT NULL DEFAULT '' CHECK(length(players) <= 32),
+        region_language TEXT NOT NULL DEFAULT '' CHECK(length(region_language) <= 64),
+        provider_game_id TEXT CHECK(provider_game_id IS NULL OR length(provider_game_id) BETWEEN 1 AND 64),
+        match_method TEXT CHECK(match_method IS NULL OR match_method IN ('hash', 'name', 'game_id', 'manual', 'serial')),
+        fetched_at INTEGER,
+        applied_at INTEGER,
+        metadata_revision INTEGER NOT NULL DEFAULT 1 CHECK(metadata_revision > 0),
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+      ) STRICT;
+      CREATE TABLE game_metadata_field_sources (
+        game_id TEXT NOT NULL REFERENCES games(id) ON DELETE CASCADE,
+        field TEXT NOT NULL CHECK(field IN ('title', 'description', 'release_date', 'genre', 'developer', 'publisher', 'players', 'region_language', 'cover')),
+        source TEXT NOT NULL CHECK(source IN ('filename', 'manual', 'screenscraper')),
+        locked INTEGER NOT NULL CHECK(locked IN (0, 1)),
+        updated_at INTEGER NOT NULL,
+        PRIMARY KEY(game_id, field)
+      ) STRICT;
+      CREATE INDEX game_metadata_field_sources_game ON game_metadata_field_sources(game_id);
+      CREATE TABLE metadata_jobs (
+        id TEXT PRIMARY KEY NOT NULL,
+        game_id TEXT NOT NULL REFERENCES games(id) ON DELETE CASCADE,
+        asset_fingerprint TEXT NOT NULL CHECK(length(asset_fingerprint) BETWEEN 1 AND 256),
+        generation INTEGER NOT NULL CHECK(generation > 0),
+        phase TEXT NOT NULL CHECK(phase IN ('identifying', 'lookup', 'cover', 'apply')),
+        status TEXT NOT NULL CHECK(status IN ('disabled', 'queued', 'running', 'retry_wait', 'paused', 'needs_review', 'succeeded', 'not_found', 'unsupported', 'failed', 'cancelled')),
+        attempts INTEGER NOT NULL DEFAULT 0 CHECK(attempts >= 0),
+        next_at INTEGER NOT NULL,
+        lease_token TEXT,
+        lease_expires_at INTEGER,
+        error_code TEXT CHECK(error_code IS NULL OR length(error_code) BETWEEN 1 AND 64),
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        UNIQUE(game_id, generation)
+      ) STRICT;
+      CREATE INDEX metadata_jobs_status_next ON metadata_jobs(status, next_at);
+      CREATE INDEX metadata_jobs_game ON metadata_jobs(game_id, generation);
+      DELETE FROM saves WHERE game_id NOT IN (SELECT id FROM games UNION SELECT id FROM bios);
+      DELETE FROM user_history WHERE game_id NOT IN (SELECT id FROM games);
+      DELETE FROM user_favorites WHERE game_id NOT IN (SELECT id FROM games);
+      PRAGMA foreign_keys = ON;`,
+  },
 ]
 
 export const schemaVersion = migrations.at(-1).version

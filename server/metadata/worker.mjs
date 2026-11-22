@@ -96,7 +96,7 @@ export function createMetadataWorker({ db, config, storage, maintenance, logger 
         db.prepare(`UPDATE metadata_jobs SET status = 'cancelled', updated_at = ? WHERE id = ?`).run(now, row.id)
         return null
       }
-      const fingerprint = `${game.sha256}:${game.size}`
+      const fingerprint = `${game.id}:${game.size}`
       if (fingerprint !== row.asset_fingerprint) {
         db.prepare(`UPDATE metadata_jobs SET status = 'cancelled', error_code = 'STALE_ASSET', updated_at = ? WHERE id = ?`).run(now, row.id)
         return null
@@ -128,13 +128,13 @@ export function createMetadataWorker({ db, config, storage, maintenance, logger 
 
   function checkCurrent(job, signal) {
     signal.throwIfAborted()
-    const row = db.prepare('SELECT j.*, g.sha256, g.size, g.deleted_at FROM metadata_jobs j JOIN games g ON g.id = j.game_id WHERE j.id = ?').get(job.id)
+    const row = db.prepare('SELECT j.*, g.size, g.deleted_at FROM metadata_jobs j JOIN games g ON g.id = j.game_id WHERE j.id = ?').get(job.id)
     const latest = db.prepare('SELECT MAX(generation) AS g FROM metadata_jobs WHERE game_id = ?').get(job.game_id).g
     const gate = db.prepare('SELECT lease_token, lease_expires_at FROM metadata_provider_state WHERE id = 1').get()
     if (stopping) throw new ScreenScraperError('stopped')
     if (!isEnabled()) throw new ScreenScraperError('config_disabled')
     if (row?.cancel_requested) throw new ScreenScraperError('cancelled_by_admin')
-    if (!row || row.deleted_at !== null || row.status !== 'running' || row.lease_token !== job.lease_token || row.lease_expires_at <= nowMs() || gate.lease_token !== job.lease_token || gate.lease_expires_at <= nowMs() || latest !== job.generation || `${row.sha256}:${row.size}` !== job.asset_fingerprint) throw new ScreenScraperError('stale')
+    if (!row || row.deleted_at !== null || row.status !== 'running' || row.lease_token !== job.lease_token || row.lease_expires_at <= nowMs() || gate.lease_token !== job.lease_token || gate.lease_expires_at <= nowMs() || latest !== job.generation || `${row.game_id}:${row.size}` !== job.asset_fingerprint) throw new ScreenScraperError('stale')
   }
 
   function finishJob(job, patch) {
@@ -185,7 +185,7 @@ export function createMetadataWorker({ db, config, storage, maintenance, logger 
         finishJob(job, { status: 'cancelled', error_code: 'GAME_DELETED' })
         return
       }
-      const fp = `${game.sha256}:${game.size}`
+      const fp = `${game.id}:${game.size}`
       if (fp !== job.asset_fingerprint) {
         finishJob(job, { status: 'cancelled', error_code: 'STALE_ASSET' })
         return
@@ -208,7 +208,7 @@ export function createMetadataWorker({ db, config, storage, maintenance, logger 
           // process; other formats keep using only the open handle.
           const filePath = chd ? await storage.assetPath('games', game.storage_key) : undefined
           const found = await identifyCatalogRom(file, { consoleId: game.console_id, fileName: game.original_name,
-            size: game.size, sha256: game.sha256, signal: controller.signal,
+            size: game.size, sha256: game.id, signal: controller.signal,
             ...(chd ? { filePath, chdBinary: config.screenscraper?.romConvertoPath,
               timeoutMs: config.screenscraper?.romConvertoTimeoutMs } : {}),
             ...(readSerial ? { readSerial } : {}) })

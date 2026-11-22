@@ -11,15 +11,15 @@ import { coverKeyPattern, storageKeyPattern } from './catalog/storage.mjs'
 import { platformSlugs, safeStorageName, storageNameIdentity } from './catalog/paths.mjs'
 
 const databaseName = 'maindulu.sqlite'
-const blobName = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.bin$/
+const blobName = /^(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-f0-9]{64})\.bin$/
 const checksum = /^[a-f0-9]{64}$/
 const allowedFile = path => path === databaseName || /^(saves|game-saves)\//.test(path) && blobName.test(path.split('/')[1]) && path.split('/').length === 2
 const fail = message => { throw new Error(message) }
 
 function inspectCatalog(db) {
-  const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?![\s\S])/
+  const hash = /^[a-f0-9]{64}$/
   for (const kind of ['games', 'bios']) for (const row of db.prepare(`SELECT * FROM ${kind}`).iterate()) {
-    if (!uuid.test(row.id) || !storageKeyPattern.test(row.storage_key) || !Number.isSafeInteger(row.size) || row.size < 1 || !checksum.test(row.sha256)) fail('Katalog backup memiliki referensi metadata tidak valid.')
+    if (!hash.test(row.id) || !storageKeyPattern.test(row.storage_key) || !Number.isSafeInteger(row.size) || row.size < 1 || !checksum.test(row.id)) fail('Katalog backup memiliki referensi metadata tidak valid.')
     try { validateCatalogFileName(kind, row.original_name, row.console_id) } catch { fail('Katalog backup memiliki nama/format berkas tidak aman.') }
     // Covers must match either the new image extension pattern or the legacy .bin pattern.
     const isCoverKey = row.cover_storage_key !== null && (coverKeyPattern.test(row.cover_storage_key) || storageKeyPattern.test(row.cover_storage_key))

@@ -7,7 +7,7 @@ export const consoleExtensions = Object.freeze({
   gb: ['gb', 'gbc'], gba: ['gba'], megadrive: ['md', 'gen', 'smd', 'bin'],
   psx: ['bin', 'cue', 'chd', 'pbp', 'iso'],
 })
-export const validId = value => typeof value === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?![\s\S])/.test(value)
+export const validId = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
 export function fileName(kind, name, consoleId) {
   try { safeOriginalName(name) } catch { throw invalidCatalog('Nama berkas harus berupa basename yang aman, maksimum 240 karakter dan 255 byte UTF-8.') }
   const ext = name.split('.').pop().toLowerCase()

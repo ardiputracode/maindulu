@@ -69,7 +69,7 @@ export function backfillMetadata(db, config, { statuses = ['disabled'], consoleI
     for (const game of games) {
       ensureLegacyMetadata(db, game, false)
       const expectedRevision = db.prepare('SELECT metadata_revision FROM game_metadata WHERE game_id = ?').get(game.id).metadata_revision
-      insert.run(randomUUID(), game.id, `${game.sha256}:${game.size}`, game.generation + 1, now, now, now, JSON.stringify({ replaceLocked, expectedRevision }))
+      insert.run(randomUUID(), game.id, `${game.id}:${game.size}`, game.generation + 1, now, now, now, JSON.stringify({ replaceLocked, expectedRevision }))
     }
     if (games.length) db.prepare('UPDATE catalog_revision SET revision = revision + 1 WHERE id = 1').run()
     return { queued: games.length, skipped: total - games.length, capacity }
@@ -77,7 +77,7 @@ export function backfillMetadata(db, config, { statuses = ['disabled'], consoleI
 }
 
 export function storedCandidates(job, game) {
-  if (!job || job.asset_fingerprint !== `${game.sha256}:${game.size}` || !job.candidate_at || Date.now() - job.candidate_at > screenScraperLimits.reviewRetentionMs) return []
+  if (!job || job.asset_fingerprint !== `${game.id}:${game.size}` || !job.candidate_at || Date.now() - job.candidate_at > screenScraperLimits.reviewRetentionMs) return []
   try {
     const payload = JSON.parse(job.candidate_json)
     const target = candidateTarget(game.console_id, game.original_name, payload.identification)
@@ -139,7 +139,7 @@ export function enqueueMetadata(db, config, game, { method = 'hash', query, cand
     // An explicit admin retry can resume an authentication pause, never a cooldown.
     db.prepare('UPDATE metadata_provider_state SET paused_reason = NULL WHERE id = 1').run()
     db.prepare(`INSERT INTO metadata_jobs (id, game_id, asset_fingerprint, generation, phase, status, next_at, created_at, updated_at, request_method, request_json, candidate_json, candidate_at)
-      VALUES (?, ?, ?, ?, 'identifying', 'queued', ?, ?, ?, ?, ?, ?, ?)`).run(randomUUID(), game.id, `${game.sha256}:${game.size}`, nextGeneration, now, now, now, method, request ? JSON.stringify(request) : null, payload, payload ? now : null)
+      VALUES (?, ?, ?, ?, 'identifying', 'queued', ?, ?, ?, ?, ?, ?, ?)`).run(randomUUID(), game.id, `${game.id}:${game.size}`, nextGeneration, now, now, now, method, request ? JSON.stringify(request) : null, payload, payload ? now : null)
     db.prepare('UPDATE catalog_revision SET revision = revision + 1 WHERE id = 1').run()
     return { gameId: game.id, generation: nextGeneration, status: 'queued' }
   })

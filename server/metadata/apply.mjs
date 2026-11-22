@@ -48,7 +48,7 @@ export function applyVerifiedMetadata(db, storage, { job, candidate, expectedRev
     if (!latest || (workerClaim ? latest.status !== 'running' || latest.lease_token !== job.lease_token || latest.lease_expires_at <= Date.now()
       : latest.status !== 'needs_review' || latest.lease_token !== null)
       || latest.generation !== job.generation || generation !== job.generation || !game || !meta
-      || `${game.sha256}:${game.size}` !== job.asset_fingerprint || game.storage_key !== job.storage_key
+      || `${game.id}:${game.size}` !== job.asset_fingerprint || game.storage_key !== job.storage_key
       || meta.metadata_revision !== expectedRevision) return null
     const preview = metadataPreview(db, job.game_id, candidate)
     const changes = []

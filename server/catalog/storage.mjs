@@ -10,8 +10,9 @@ import { platformSlugs, safeStorageName, storagePlatform, storageNameIdentity } 
 export const catalogFolders = Object.freeze(['games', 'bios', 'covers', 'uploads'])
 export const catalogLimits = Object.freeze({ games: 768 * 1024 * 1024, bios: 32 * 1024 * 1024, covers: 8 * 1024 * 1024 })
 // Absolute end: JavaScript's $ also accepts a trailing line terminator.
-export const storageKeyPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.bin(?![\s\S])/
-export const coverKeyPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.(png|jpeg|webp)(?![\s\S])/
+// Managed entries use <sha256>.bin (64 hex chars); external/shared may still carry legacy UUID keys during migration.
+export const storageKeyPattern = /^(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-f0-9]{64})\.bin(?![\s\S])/
+export const coverKeyPattern = /^(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-f0-9]{64})\.(png|jpeg|webp)(?![\s\S])/
 export const stagingKeyPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.tmp(?![\s\S])/
 
 // Map MIME type to file extension used on disk for covers.

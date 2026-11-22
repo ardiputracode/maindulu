@@ -3,7 +3,7 @@ import type { Bios, Game } from './domain.ts'
 
 export type CatalogKind = 'games' | 'bios'
 export type CatalogEntry = {
-  id: string; consoleId: string; fileName: string; size: number; sha256: string;
+  id: string; consoleId: string; fileName: string; size: number;
   description: string; createdAt: number; updatedAt: number; url: string;
   title?: string; name?: string; license?: string; distributionRights?: string; cover?: string;
   releaseDate?: string; releasePrecision?: 'year' | 'month' | 'day'; genre?: string;
@@ -16,13 +16,14 @@ export class CatalogRequestError extends Error {
   readonly status: number
   constructor(status: number, message: string) { super(message); this.name = 'CatalogRequestError'; this.status = status }
 }
-export const catalogId = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/
+// SHA-256 hex (64 chars); id is now the content hash itself.
+export const catalogId = /^[a-f0-9]{64}$/
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const integer = (v: unknown): v is number => Number.isSafeInteger(v) && Number(v) >= 0
 
 export function readCatalogEntry(value: unknown, kind: CatalogKind): CatalogEntry | null {
   if (!record(value) || typeof value.id !== 'string' || !catalogId.test(value.id) || typeof value.consoleId !== 'string' ||
-    typeof value.fileName !== 'string' || !integer(value.size) || value.size < 1 || typeof value.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(value.sha256) ||
+    typeof value.fileName !== 'string' || !integer(value.size) || value.size < 1 ||
     typeof value.description !== 'string' || !integer(value.createdAt) || !integer(value.updatedAt) || !isSafeLocalUrl(value.url) ||
     (value.cover !== undefined && !isSafeLocalUrl(value.cover))) return null
   const label = kind === 'games' ? value.title : value.name

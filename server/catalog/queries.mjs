@@ -1,5 +1,5 @@
 export function catalogDto(kind, row) {
-  const common = { id: row.id, consoleId: row.console_id, fileName: row.original_name, size: row.size, sha256: row.sha256,
+  const common = { id: row.id, consoleId: row.console_id, fileName: row.original_name, size: row.size,
     description: row.description, createdAt: row.created_at, updatedAt: row.updated_at }
   return kind === 'games'
     ? { ...common, title: row.title, source: 'server', license: row.license, url: `/games/${row.id}/rom/${encodeURIComponent(row.original_name)}`,

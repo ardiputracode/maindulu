@@ -73,9 +73,9 @@ export function registerCatalogAssets(app, repository, storage) {
       // Delete or cover replacement may have committed while opening the file.
       const current = repository.get(kind, row.id)
       if (!current || fileStatus(app.database, kind, current) !== 'available' || (cover ? current.cover_storage_key : current.storage_key) !== key) throw missing()
-      // Storage keys are immutable; reuse the upload hash, not a runtime rehash.
-      if (!cover && !/^[a-f0-9]{64}(?![\s\S])/.test(row.sha256)) throw new Error('Invalid asset hash')
-      const etag = cover ? null : `"${row.sha256}"`
+      // Storage keys are immutable; reuse the upload hash (now id), not a runtime rehash.
+      if (!cover && !/^[a-f0-9]{64}(?![\s\S])/.test(row.id)) throw new Error('Invalid asset hash')
+      const etag = cover ? null : `"${row.id}"`
       reply.type(cover ? row.cover_type : contentType(row.original_name))
         .header('Accept-Ranges', 'bytes').header('Cache-Control', 'no-store')
       if (!cover) reply.header('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(row.original_name).replace(/['()*]/g, c => '%' + c.charCodeAt(0).toString(16))}`)

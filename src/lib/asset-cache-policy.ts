@@ -32,7 +32,7 @@ const text = (v: unknown, max: number): v is string => typeof v === 'string' && 
 // File inputs deliberately do not share this contract.
 export function readAssetDescriptor(value: unknown): AssetDescriptor | null {
   if (!record(value) || (value.kind !== 'rom' && value.kind !== 'bios') ||
-    typeof value.catalogId !== 'string' || value.catalogId.length !== 36 || !catalogId.test(value.catalogId) ||
+    typeof value.catalogId !== 'string' || value.catalogId.length !== 64 || !catalogId.test(value.catalogId) ||
     typeof value.sha256 !== 'string' || value.sha256.length !== 64 || !/^[a-f0-9]{64}$/.test(value.sha256) ||
     !Number.isSafeInteger(value.size) || Number(value.size) < 1 ||
     Number(value.size) > (value.kind === 'rom' ? MAX_ROM_SIZE : MAX_BIOS_SIZE) ||
@@ -52,7 +52,7 @@ export function requireAssetDescriptor(value: unknown): AssetDescriptor {
 }
 
 export function catalogAssetDescriptor(kind: AssetKind, entry: CatalogEntry): AssetDescriptor {
-  return requireAssetDescriptor({ kind, catalogId: entry.id, sha256: entry.sha256, size: entry.size,
+  return requireAssetDescriptor({ kind, catalogId: entry.id, sha256: entry.id, size: entry.size,
     fileName: entry.fileName, url: entry.url, consoleId: entry.consoleId, label: kind === 'rom' ? entry.title : entry.name })
 }
 
