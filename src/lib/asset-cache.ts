@@ -178,14 +178,39 @@ export class AssetCache {
 
   private async manifests(tx: IDBTransaction): Promise<AssetCacheEntry[]> {
     const entries = await request<AssetCacheEntry[]>(tx.objectStore('entries').getAll())
-    if (entries.some(entry => !validEntry(entry))) throw new AssetCacheError('corrupt', 'Manifest cache rusak.')
-    return entries
+    const store = tx.objectStore('entries')
+    const valid: AssetCacheEntry[] = []
+    for (const entry of entries) {
+      if (validEntry(entry)) {
+        valid.push(entry)
+      } else {
+        try {
+          // Try to delete using stored key, or compute if possible
+          if (entry && typeof entry === 'object' && 'key' in entry) {
+            store.delete((entry as AssetCacheEntry).key)
+          }
+        } catch { /* ignore */ }
+      }
+    }
+    return valid
   }
 
   private async stages(tx: IDBTransaction): Promise<Staging[]> {
     const stages = await request<Staging[]>(tx.objectStore('staging').getAll())
-    if (stages.some(stage => !validStage(stage))) throw new AssetCacheError('corrupt', 'Reservation cache rusak.')
-    return stages
+    const store = tx.objectStore('staging')
+    const valid: Staging[] = []
+    for (const stage of stages) {
+      if (validStage(stage)) {
+        valid.push(stage)
+      } else {
+        try {
+          if (stage && typeof stage === 'object' && 'generationId' in stage) {
+            store.delete((stage as Staging).generationId)
+          }
+        } catch { /* ignore */ }
+      }
+    }
+    return valid
   }
 
   private livePins(control: Control): Set<string> {
