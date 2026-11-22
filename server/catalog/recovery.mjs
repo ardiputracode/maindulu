@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { join } from 'node:path'
 import { acquireDataLock } from '../data-lock.mjs'
 import { schemaVersion } from '../database.mjs'
-import { catalogFolders, createCatalogStorage, openRegular, stagingKeyPattern, storageKeyPattern } from './storage.mjs'
+import { catalogFolders, createCatalogStorage, openRegular, stagingKeyPattern, storageKeyPattern, coverKeyPattern } from './storage.mjs'
 
 // Never called as a startup sweep: shared server leases also permit other
 // processes whose in-flight uploads have no database reference yet.
@@ -22,7 +22,8 @@ export async function recoverCatalogStorage(config, { remove = false } = {}) {
       UNION ALL SELECT 'bios', storage_key, size, id AS sha256 FROM bios WHERE deleted_at IS NULL
       UNION ALL SELECT 'covers', cover_storage_key, cover_size, cover_sha256 FROM games WHERE deleted_at IS NULL AND cover_storage_key IS NOT NULL`).all()
     for (const row of rows) {
-      if (!storageKeyPattern.test(row.key) || !Number.isSafeInteger(row.size) || row.size < 1 || !/^[a-f0-9]{64}$/.test(row.sha256)) throw new Error('Referensi katalog recovery tidak valid; jangan hapus berkas.')
+      const keyValid = row.folder === 'covers' ? coverKeyPattern.test(row.key) || storageKeyPattern.test(row.key) : storageKeyPattern.test(row.key)
+      if (!keyValid || !Number.isSafeInteger(row.size) || row.size < 1 || !/^[a-f0-9]{64}$/.test(row.sha256)) throw new Error('Referensi katalog recovery tidak valid; jangan hapus berkas.')
       const path = row.folder + '/' + row.key
       const previous = references.get(path)
       if (previous && (previous.size !== row.size || previous.sha256 !== row.sha256)) throw new Error('Referensi katalog recovery tidak konsisten; jangan hapus berkas.')
@@ -39,7 +40,8 @@ export async function recoverCatalogStorage(config, { remove = false } = {}) {
     // entries are never followed, recursively traversed, or unlinked.
     for (const folder of catalogFolders) {
       for (const key of await storage.entries(folder)) {
-        if (!(folder === 'uploads' ? stagingKeyPattern : storageKeyPattern).test(key)) { result.unknown.push({ folder, key }); continue }
+        const matches = folder === 'uploads' ? stagingKeyPattern.test(key) : folder === 'covers' ? coverKeyPattern.test(key) || storageKeyPattern.test(key) : storageKeyPattern.test(key)
+        if (!matches) { result.unknown.push({ folder, key }); continue }
         if (references.has(folder + '/' + key)) continue
         try {
           let file

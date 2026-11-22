@@ -120,7 +120,7 @@ export function registerCatalog(app, config, security, storage, metadataDependen
             })(), { fileName: part.filename })
             activeFile = null; stages.push(stage)
             if (part.file.truncated) throw oversized()
-            const descriptor = { stage, name: part.filename }
+            const descriptor = { stage, name: part.filename, originalName: part.fieldname === 'cover' ? part.filename : undefined }
             if (part.fieldname === 'rom') rom = descriptor
             else if (part.fieldname === 'bios') firmware = descriptor
             else cover = descriptor
@@ -135,7 +135,7 @@ export function registerCatalog(app, config, security, storage, metadataDependen
       if (!patch && primaryFile) logUpload({ upload: "start", kind, fileName: primaryFile.name, fileSize: primaryFile.stage.size })
       const v = metadataFields(kind, fields, patch)
       if (cover && v.removeCover) throw invalidCatalog('Pilih ganti atau hapus cover, bukan keduanya.')
-      const coverValue = cover ? { stage: cover.stage, type: await validateCover(storage, cover.stage) } : v.removeCover ? null : undefined
+      const coverValue = cover ? { stage: cover.stage, type: await validateCover(storage, cover.stage), originalName: cover.originalName } : v.removeCover ? null : undefined
       check()
       let row
       if (patch) row = await repo.update(kind, actor, request.params.id, v.metadata, { cover: coverValue, expectedRevision: v.expectedRevision })
@@ -344,7 +344,7 @@ export function registerCatalog(app, config, security, storage, metadataDependen
       if (!validId(request.params.id)) throw notFound()
       const game = repository.get('games', request.params.id)
       if (!game) throw notFound()
-      return enqueueMetadata(db, config, game, { replaceLocked: request.body?.replaceLocked }, () => security.requireAdmin(request))
+      return enqueueMetadata(db, config, game, { replaceLocked: request.body?.replaceLocked ?? true }, () => security.requireAdmin(request))
     })
     api.post('/api/admin/games/:id/metadata/search', { onRequest: async request => { security.protectAdmin(request) } }, async request => {
       if (!validId(request.params.id)) throw notFound()

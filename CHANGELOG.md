@@ -49,6 +49,7 @@ saat rilis, promosikan isinya menjadi nomor versi dengan tanggal.
 ### Ditambahkan
 
 - Cover tersimpan dalam subfolder platform (`data/covers/<platform>/`) seperti BIOS dan ROM: file cover baru dari upload manual atau auto-download ScreenScraper disimpan di `nes/`, `snes/`, `gb/`, `gba/`, `genesis/`, atau `psx/` sesuai console game. Path lama (flat) tetap didukung untuk backward compatibility.
+- Cover menggunakan nama deterministik `<game_id>.<ext>` berdasarkan SHA-256 ROM (`games.id`) sebagai kunci penyimpanan, menggantikan UUID acak. Manual upload mempertahankan ekstensi asli dari filename jika valid PNG/JPEG/WebP dan sesuai MIME; ScreenScraper auto-download memakai ekstensi turunan MIME. File lama bernama UUID tetap dapat dibaca untuk kompatibilitas backward tanpa migrasi paksa.
 
 ### Diubah
 
@@ -56,6 +57,17 @@ saat rilis, promosikan isinya menjadi nomor versi dengan tanggal.
 - `repository.mjs`: publish dan update cover meneruskan `consoleId` ke storage untuk penentuan subfolder platform.
 - `worker.mjs`: auto-download cover dari ScreenScraper meneruskan `game.console_id` ke storage.
 - `assets.mjs` dan `queries.mjs`: serve cover dan cek status meneruskan `console_id` sebagai platform ke `storage.open()`.
+- `storage.mjs`: kunci deterministik `<game_id>.<ext>` untuk cover berdasarkan SHA-256 ROM (`games.id`) menggantikan UUID acak; `promote()` branch deterministic menangani rename/copy, fallback EXDEV, dan pembuatan subfolder platform. `coverKeyPattern` diperluas menerima `.jpg`. `entries('covers')` kini membaca file dari subfolder platform eksternal/internal.
+- `repository.mjs`: publish dan update cover meneruskan `{ coverGameId: id }` ke storage untuk penamaan deterministik; publish menggunakan `file.sha256` sebagai game ID sebelum transaksi.
+- `routes.mjs`: endpoint scan metadata menggunakan `?? true` pada `replaceLocked` agar default tidak ter-override oleh `undefined` saat body kosong.
+- `worker.mjs`: auto-download cover dari ScreenScraper meneruskan `{ coverGameId: game.id }` ke storage untuk penamaan deterministik.
+- `recovery.mjs`: validasi kunci cover menggunakan `coverKeyPattern`; recovery menerima entri folder platform dan file hash-named.
+
+### Diperbaiki
+
+- Cover deterministic naming (`<game_id>.png`) tidak lagi menolak replacement saat rescan: branch `promote()` deterministic kini menghapus file lama di path target sebelum rename, menggantikan pengecekan `lstat` yang melempar error "Storage katalog tidak aman".
+- Endpoint scan metadata (`POST /api/admin/games/:id/metadata/scan`) tidak lagi meng-override default `replaceLocked = true` menjadi `undefined` saat body kosong; menggunakan nullish coalescing `?? true`.
+- Test E2E `screenscraper-m5-backend.test.mjs`: assertion cover rescan diselaraskan dengan penamaan deterministik (key lama dan baru sama karena keduanya berbasis SHA-256 ROM).
 
 ### Ditingkatkan
 

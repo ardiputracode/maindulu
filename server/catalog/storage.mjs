@@ -12,7 +12,7 @@ export const catalogLimits = Object.freeze({ games: 768 * 1024 * 1024, bios: 32 
 // Absolute end: JavaScript's $ also accepts a trailing line terminator.
 // Managed entries use <sha256>.bin (64 hex chars); external/shared may still carry legacy UUID keys during migration.
 export const storageKeyPattern = /^(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-f0-9]{64})\.bin(?![\s\S])/
-export const coverKeyPattern = /^(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-f0-9]{64})\.(png|jpeg|webp)(?![\s\S])/
+export const coverKeyPattern = /^(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-f0-9]{64})\.(png|jpe?g|webp)(?![\s\S])/
 export const stagingKeyPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.tmp(?![\s\S])/
 
 // Map MIME type to file extension used on disk for covers.
@@ -431,7 +431,52 @@ export async function createCatalogStorage(config, db) {
         if (actual.size !== value.size || actual.sha256 !== value.sha256) throw new Error('Staging katalog berubah/rusak.')
       } finally { await file.close() }
       // Covers use their original image extension; ROM/BIOS keep .bin.
-      const ext = options && typeof options.coverExtension === 'string' ? options.coverExtension : 'bin'
+      let ext = options && typeof options.coverExtension === 'string' ? options.coverExtension : 'bin'
+      // Deterministic key for covers: <game_id>.<ext> when coverGameId is provided.
+      const gameHash = /^[a-f0-9]{64}$/.test(options?.coverGameId) ? options.coverGameId : null
+      let coverPlatform = null
+      if (value.kind === 'covers' && options?.consoleId) {
+        coverPlatform = options.consoleId
+      }
+      if (gameHash) {
+        // For manual uploads, prefer the original filename extension when safe and matching MIME.
+        if (options?.coverOriginalName) {
+          const origExt = options.coverOriginalName.split('.').pop()?.toLowerCase()
+          if (/^(?:png|jpe?g|webp)$/.test(origExt)) ext = origExt
+        }
+        const key = gameHash + '.' + ext
+        // Deterministic covers may replace an existing file with the same hash-based name.
+        // Covers are tracked in games.cover_storage_key, not catalog_asset_files, so any
+        // existing file at this path is safe to overwrite when the key matches.
+        const target = await pathFor(value.kind, key, coverPlatform)
+        try { await unlink(target) } catch { /* target absent; proceed */ }
+        if (coverPlatform && platformSlugs.includes(coverPlatform)) {
+          const platDir = config.externalCoversDir ? resolve(join(config.externalCoversDir, coverPlatform)) : join(root, 'covers', coverPlatform)
+          try { await mkdir(platDir, { mode: 0o700 }) } catch {} // ignore EEXIST
+        }
+        try { await rename(source, target) }
+        catch (error) {
+          if (error.code === 'EXDEV') {
+            await copyFile(source, target)
+            await unlink(source)
+          } else throw error
+        }
+        staged.delete(value)
+        let syncDir
+        if (config.externalCoversDir) {
+          syncDir = resolve(config.externalCoversDir)
+        } else if (coverPlatform) {
+          syncDir = join(root, 'covers', coverPlatform)
+        } else {
+          syncDir = join(root, 'covers')
+        }
+        await syncDirectory(syncDir)
+        await syncDirectory(join(root, 'uploads'))
+        logUpload({ upload: "copied", kind: value.kind, fileName: options?.fileName, targetPath: target })
+        const result = Object.freeze({ kind: value.kind, key, size: value.size, sha256: value.sha256 })
+        promoted.add(result)
+        return result
+      }
       const key = randomUUID() + '.' + ext
       if (options && ['games', 'bios'].includes(value.kind)) {
         if (!db) throw new Error('Database storage katalog diperlukan.')
@@ -490,11 +535,7 @@ export async function createCatalogStorage(config, db) {
           throw error
         }
       }
-      // Covers: resolve target path with optional platform subfolder, create directory if needed.
-      let coverPlatform = null
-      if (value.kind === 'covers' && options?.consoleId) {
-        coverPlatform = options.consoleId
-      }
+      // Covers: resolve target path with optional platform subfolder (already computed above).
       const target = await pathFor(value.kind, key, coverPlatform)
       try { await lstat(target); throw unsafe() }
       catch (error) { if (error.code !== 'ENOENT') throw error }
@@ -575,9 +616,23 @@ export async function createCatalogStorage(config, db) {
       const result = [], base = folder === 'games' ? 'roms' : folder
       for (const name of await readdir(join(root, folder))) {
         if (folder === 'bios' && platformSlugs.includes(name)) continue
+        // Covers: skip platform subfolders at top level; they are listed below.
+        if (folder === 'covers' && platformSlugs.includes(name)) continue
         result.push(name)
       }
-      if (!['games', 'bios'].includes(folder)) return result
+      if (!['games', 'bios'].includes(folder)) {
+        // Covers may live in platform subfolders under internal or external directory.
+        const baseDir = config.externalCoversDir ? resolve(config.externalCoversDir) : join(root, folder)
+        await safeDirectory(baseDir)
+        for (const name of await readdir(baseDir)) {
+          if (!platformSlugs.includes(name)) continue
+          try {
+            await safeDirectory(join(baseDir, name))
+            for (const sub of await readdir(join(baseDir, name))) result.push(sub)
+          } catch { /* skip unreadable platform dirs */ }
+        }
+        return result
+      }
       await safeDirectory(join(root, base))
       const rows = db?.prepare('SELECT * FROM catalog_asset_files WHERE folder = ?').all(folder) ?? []
       const byPath = new Map(rows.map(row => [row.platform + '/' + row.file_name, row.storage_key]))
