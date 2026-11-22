@@ -5,12 +5,12 @@ import { build } from 'esbuild'
 import { validatePreparedAssets } from '../src/lib/player-bridge-assets.ts'
 import { preparedRomFile } from '../src/lib/engine-assets.ts'
 
-const id = '12345678-1234-4234-8234-123456789abc'
+const id = 'a'.repeat(64)
 function config(kind = 'rom') {
-  const descriptor = { kind, catalogId: id, sha256: 'a'.repeat(64), size: 4, fileName: 'test file.nes',
+  const descriptor = { kind, catalogId: id, sha256: id, size: 4, fileName: 'test file.nes',
     url: kind === 'rom' ? `/games/${id}/rom/test%20file.nes` : `/bios/${id}/test%20file.nes`, consoleId: 'nes', label: 'Test' }
-  return { consoleId: 'nes', game: { id, source: 'server', url: descriptor.url, sha256: descriptor.sha256, size: 4, consoleId: 'nes' },
-    biosUrl: descriptor.url, biosSha256: descriptor.sha256,
+  return { consoleId: 'nes', game: { id, source: 'server', url: descriptor.url, sha256: id, size: 4, consoleId: 'nes' },
+    biosUrl: descriptor.url, biosSha256: id,
     [kind === 'rom' ? 'preparedRom' : 'preparedBios']: { descriptor, file: preparedRomFile(new Blob(['test']), descriptor.url) } }
 }
 

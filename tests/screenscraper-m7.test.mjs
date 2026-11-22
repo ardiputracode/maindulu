@@ -260,7 +260,7 @@ test('M7 worker identifies GBC ZIP, applies exact evidence and keeps asset ident
   assert.equal(storedCandidates(job, after).length, 1)
   assert.equal(JSON.parse(job.candidate_json).identification.fileName, 'inner.gbc')
   assert.deepEqual(JSON.parse(job.candidate_json).fingerprint, { size: 3, md5: hash('abc', 'md5'), sha1: hash('abc', 'sha1') })
-  assert.equal((await app.inject(`/api/games/${game.id}`)).json().item.sha256, hash(bytes))
+  assert.equal((await app.inject(`/api/games/${game.id}`)).json().item.id, hash(bytes))
 })
 
 test('M7 worker auto-applies plain SMC after normalizing its copier header', async t => {
@@ -289,7 +289,7 @@ test('M7 worker auto-applies plain SMC after normalizing its copier header', asy
   assert.equal(after.size, game.size)
   assert.equal(JSON.parse(job.candidate_json).identification.kind, 'smc-header')
   assert.deepEqual(JSON.parse(job.candidate_json).fingerprint, { size: inner.length, md5: hash(inner, 'md5'), sha1: hash(inner, 'sha1') })
-  assert.equal((await app.inject(`/api/games/${game.id}`)).json().item.sha256, hash(bytes))
+  assert.equal((await app.inject(`/api/games/${game.id}`)).json().item.id, hash(bytes))
 })
 
 test('M7 worker auto-applies a ZIP SMC after normalizing its copier header', async t => {
@@ -317,7 +317,7 @@ test('M7 worker auto-applies a ZIP SMC after normalizing its copier header', asy
   assert.equal(after.size, game.size)
   assert.equal(JSON.parse(job.candidate_json).identification.fileName, 'inner.smc')
   assert.deepEqual(JSON.parse(job.candidate_json).fingerprint, { size: inner.length, md5: hash(inner, 'md5'), sha1: hash(inner, 'sha1') })
-  assert.equal((await app.inject(`/api/games/${game.id}`)).json().item.sha256, hash(bytes))
+  assert.equal((await app.inject(`/api/games/${game.id}`)).json().item.id, hash(bytes))
 })
 
 test('M7 rejected multi-game ZIP never contacts provider and leaves game playable', async t => {

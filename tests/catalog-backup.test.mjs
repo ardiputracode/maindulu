@@ -74,6 +74,8 @@ test('schema-19 catalog backup verifies before migration and adds availability w
     DROP TABLE saves;
     ALTER TABLE saves_v19 RENAME TO saves;
     CREATE INDEX saves_owner ON saves(user_id);
+    ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id;
+    ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id;
     DELETE FROM schema_migrations WHERE version >= 20;
     PRAGMA user_version = 19;`)
   snapshot.close()
@@ -108,7 +110,7 @@ test('M5 backup normalizes provider gate only in snapshot and still accepts sche
   const path = join(target, 'maindulu.sqlite')
   const legacy = new DatabaseSync(path)
   assert.deepEqual({ ...legacy.prepare('SELECT * FROM metadata_provider_state').get() }, { id: 1, lease_token: null, lease_expires_at: null, next_at: 0, paused_reason: null })
-  legacy.exec('DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; DROP TABLE catalog_external_files; DROP TABLE catalog_scan_results; DROP TABLE catalog_scans; DROP TABLE catalog_asset_files; DROP TABLE metadata_provider_state; ALTER TABLE metadata_jobs DROP COLUMN request_method; ALTER TABLE metadata_jobs DROP COLUMN request_json; DELETE FROM schema_migrations WHERE version > 12; PRAGMA user_version = 12;')
+  legacy.exec('DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; DROP TABLE catalog_external_files; DROP TABLE catalog_scan_results; DROP TABLE catalog_scans; DROP TABLE catalog_asset_files; DROP TABLE metadata_provider_state; ALTER TABLE metadata_jobs DROP COLUMN request_method; ALTER TABLE metadata_jobs DROP COLUMN request_json; ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id; ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id; DELETE FROM schema_migrations WHERE version > 12; PRAGMA user_version = 12;')
   legacy.close()
   const bytes = await readFile(path)
   manifest.schemaVersion = 12
@@ -176,6 +178,8 @@ test('schema-14 backups verify before migration, then migrate and accept serial 
   INSERT INTO game_metadata_v14 SELECT * FROM game_metadata;
   DROP TABLE game_metadata;
   ALTER TABLE game_metadata_v14 RENAME TO game_metadata;
+  ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id;
+  ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id;
   DELETE FROM schema_migrations WHERE version > 14;
   PRAGMA user_version = 14;`)
   db.close()
@@ -214,6 +218,7 @@ async function historicalMetadataBackup(c, version, name) {
     db.exec('ALTER TABLE metadata_jobs DROP COLUMN request_method; ALTER TABLE metadata_jobs DROP COLUMN request_json;')
     if (version === 10) db.exec('ALTER TABLE metadata_jobs DROP COLUMN candidate_json; ALTER TABLE metadata_jobs DROP COLUMN candidate_at;')
   }
+  db.exec('ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id; ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id;')
   db.exec(`DELETE FROM schema_migrations WHERE version > ${version}; PRAGMA user_version = ${version};`)
   db.close()
   manifest.schemaVersion = version
@@ -400,8 +405,8 @@ test('legacy format 1 cannot disguise populated catalog metadata; schema and exc
   manifest.schemaVersion = schemaVersion
   const path = join(source, 'maindulu.sqlite')
   const db = new DatabaseSync(path)
-  db.prepare(`INSERT INTO bios (id, name, console_id, original_name, storage_key, size, sha256, created_at, updated_at)
-    VALUES (?, 'Fixture', 'nes', 'boot.bin', ?, 1, ?, 1, 1)`).run(randomUUID(), randomUUID() + '.bin', 'a'.repeat(64))
+  db.prepare(`INSERT INTO bios (id, name, console_id, original_name, storage_key, size, created_at, updated_at)
+    VALUES (?, 'Fixture', 'nes', 'boot.bin', ?, 1, 1, 1)`).run('a'.repeat(64), 'nes/a'.repeat(64) + '/boot.bin')
   db.close()
   const bytes = await readFile(path)
   manifest.files[0] = { path: 'maindulu.sqlite', size: bytes.length, checksum: createHash('sha256').update(bytes).digest('hex') }
@@ -418,7 +423,7 @@ test('schema-8 empty backups verify/restore without migration or ignoring new co
   const path = join(source, 'maindulu.sqlite')
   const legacy = new DatabaseSync(path)
   legacy.exec('DROP TABLE catalog_file_status; DROP TABLE catalog_external_files; DROP TABLE catalog_scan_results; DROP TABLE catalog_scans; DROP TABLE catalog_asset_files; DROP TABLE metadata_provider_state;')
-  legacy.exec('DROP TABLE catalog_cleanup; DROP TABLE catalog_uploads; DROP TABLE catalog_capacity; DROP TABLE IF EXISTS game_metadata_field_sources; DROP TABLE IF EXISTS game_metadata; DROP TABLE IF EXISTS metadata_jobs; DROP TABLE IF EXISTS provider_cache; DROP TABLE IF EXISTS catalog_revision; DELETE FROM schema_migrations WHERE version >= 9; PRAGMA user_version = 8;')
+  legacy.exec('DROP TABLE catalog_cleanup; DROP TABLE catalog_uploads; DROP TABLE catalog_capacity; DROP TABLE IF EXISTS game_metadata_field_sources; DROP TABLE IF EXISTS game_metadata; DROP TABLE IF EXISTS metadata_jobs; DROP TABLE IF EXISTS provider_cache; DROP TABLE IF EXISTS catalog_revision; ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id; ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id; DELETE FROM schema_migrations WHERE version >= 9; PRAGMA user_version = 8;')
   legacy.close()
   const original = await readFile(path)
   manifest.schemaVersion = 8
@@ -559,10 +564,10 @@ test('concurrent repairs of one missing active asset publish exactly once and ca
 
 test('metadata inspection is finalized before a multi-page native SQLite backup under forced garbage collection', async t => {
   const c = await setup(t)
-  const insert = c.db.prepare(`INSERT INTO games (id, title, console_id, description, original_name, storage_key, size, sha256, created_at, updated_at)
-    VALUES (?, 'GC fixture', 'nes', ?, 'fixture.nes', ?, 1, ?, 1, 1)`)
+  const insert = c.db.prepare(`INSERT INTO games (id, title, console_id, description, original_name, storage_key, size, created_at, updated_at)
+    VALUES (?, 'GC fixture', 'nes', ?, 'fixture.nes', ?, 1, 1, 1)`)
   c.db.exec('BEGIN IMMEDIATE')
-  for (let n = 0; n < 2000; n++) insert.run(randomUUID(), 'x'.repeat(2000), randomUUID() + '.bin', n.toString(16).padStart(64, '0'))
+  for (let n = 0; n < 2000; n++) { const h = n.toString(16).padStart(64, '0'); insert.run(h, 'x'.repeat(2000), `${h}.bin`) }
   c.db.exec('COMMIT')
   assert.ok(c.db.prepare('PRAGMA page_count').get().page_count > 100)
   c.close()

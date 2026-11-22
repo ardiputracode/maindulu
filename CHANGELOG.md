@@ -41,6 +41,8 @@ saat rilis, promosikan isinya menjadi nomor versi dengan tanggal.
 - Test `catalog-indexeddb-cache.spec.ts` memakai selector `getByRole('status', { name: 'Status cache ROM/BIOS' })` agar tidak bentrok dengan elemen `.player-asset-notice` lain.
 - Test B4 (`library.spec.ts`) menunggu tombol favorit berubah menjadi "Hapus ... dari favorit" sebelum navigasi, sehingga `POST /api/me/favorites` selesai dan tidak ter-abort oleh `page.goto`.
 - StrictMode player test (B3): fixture `player-strict.tsx` menambahkan prop wajib `registerBusyGuard` dan `onSavedExit`; host/bridge player menambah handshake `ping`/`ready` agar remount StrictMode tetap bisa melanjutkan saat pesan `ready` sudah terlewat.
+- Migrasi v23 (`hash-based-catalog-identity`) tidak lagi kehilangan baris `game_metadata`, `game_metadata_field_sources`, dan `metadata_jobs` saat rebuild FK katalog. Backup/restore metadata dilakukan lewat tabel sementara tanpa FK karena `PRAGMA foreign_keys` tidak bisa diubah di dalam transaksi migrasi.
+- Test unit/integration diselaraskan dengan kontrak identitas katalog SHA-256 (`id = sha256`, tanpa kolom `sha256` pada game/BIOS/DTO); parser admin catalog client menerima `existingId` 64-hex. `npm test` kembali lulus 660/660.
 
 ### Ditambahkan
 

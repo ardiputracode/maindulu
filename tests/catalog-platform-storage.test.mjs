@@ -32,7 +32,7 @@ test('platform folders match RomM Folder Name slugs, preserving filenames, exten
     const bytes = Buffer.from('synthetic ' + platform), row = await c.publish('games', consoleId, name, bytes)
     const path = await c.storage.pathFor('games', row.storage_key)
     assert.equal(path, join(c.root, 'data', 'roms', platform, name))
-    assert.deepEqual(await readFile(path), bytes); assert.equal(row.sha256, hash(bytes)); assert.equal(row.original_name, name)
+    assert.deepEqual(await readFile(path), bytes); assert.equal(row.id, hash(bytes)); assert.equal(row.original_name, name)
     assert.deepEqual(await readdir(join(c.root, 'data', 'roms', platform)), [name])
     assert.deepEqual((await c.app.inject(`/games/${row.id}/rom/${encodeURIComponent(name)}`)).rawPayload, bytes)
   }
@@ -71,7 +71,7 @@ test('same-name simultaneous uploads on two SQLite connections have exactly one 
     assert.equal(results.find(r => r.status === 'rejected').reason.code, 'CATALOG_FILENAME_CONFLICT')
     const row = results.find(r => r.status === 'fulfilled').value
     const bytes = await readFile(await c.storage.pathFor('games', row.storage_key))
-    assert.equal(hash(bytes), row.sha256); assert.equal(c.db.prepare('SELECT COUNT(*) AS n FROM catalog_asset_files').get().n, 1)
+    assert.equal(row.id, hash(bytes)); assert.equal(c.db.prepare('SELECT COUNT(*) AS n FROM catalog_asset_files').get().n, 1)
   } finally { other.close() }
 })
 
@@ -117,11 +117,11 @@ test('copy cancellation discards only its own partial file and releases the path
   await c.publish('games', 'nes', 'cancel.nes', 'retry bytes')
 })
 
-test('legacy UUID assets remain readable on schema upgrade without renaming or resetting user data', async t => {
+test('legacy storage-key assets remain readable without renaming or resetting user data', async t => {
   const c = await setup(t)
   const stage = await c.storage.stage('games', [Buffer.from('legacy')]), legacy = await c.storage.promote(stage)
-  const id = randomUUID()
-  c.db.prepare("INSERT INTO games (id, title, console_id, original_name, storage_key, size, sha256, created_at, updated_at) VALUES (?, 'Legacy', 'nes', 'old.nes', ?, ?, ?, 1, 1)").run(id, legacy.key, legacy.size, legacy.sha256)
+  const id = legacy.sha256
+  c.db.prepare("INSERT INTO games (id, title, console_id, original_name, storage_key, size, created_at, updated_at) VALUES (?, 'Legacy', 'nes', 'old.nes', ?, ?, 1, 1)").run(id, legacy.key, legacy.size)
   assert.deepEqual((await c.app.inject(`/games/${id}/rom/old.nes`)).rawPayload, Buffer.from('legacy'))
   assert.equal(await c.storage.pathFor('games', legacy.key), join(c.root, 'data', 'games', legacy.key))
 })

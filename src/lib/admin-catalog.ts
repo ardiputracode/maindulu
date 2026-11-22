@@ -1,5 +1,5 @@
 import { readAccountSession } from './account.ts'
-import { readCatalogEntry } from './catalog.ts'
+import { catalogId, readCatalogEntry } from './catalog.ts'
 import type { CatalogEntry, CatalogKind } from './catalog.ts'
 export { readCatalogEntry } from './catalog.ts'
 export type { CatalogEntry, CatalogKind } from './catalog.ts'
@@ -20,7 +20,7 @@ export class CatalogClientError extends Error {
   }
 }
 
-const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/
+const existingCatalogId = catalogId
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 const integer = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0
 export const catalogLabel = (item: CatalogEntry) => item.title ?? item.name ?? 'Tanpa nama'
@@ -40,7 +40,7 @@ export function catalogResponseError(value: unknown, status: number): CatalogCli
   const data = record(value) ? value : {}
   const fallback = status === 401 ? 'Sesi berakhir. Masuk kembali untuk mengelola koleksi.' : status === 403 ? 'Akses admin atau pemeriksaan keamanan ditolak. Periksa kembali sesi akun.' :
     status === 413 ? 'Ukuran upload melebihi batas server.' : status === 429 ? 'Upload server sedang sibuk. Tunggu sebentar lalu coba lagi.' : status === 507 ? 'Storage server penuh. Upload tidak diterbitkan.' : 'Permintaan katalog gagal. Coba lagi.'
-  return new CatalogClientError(typeof data.error === 'string' ? data.error : fallback, status, typeof data.code === 'string' ? data.code : '', typeof data.existingId === 'string' && uuid.test(data.existingId) ? data.existingId : undefined, data.fileMissing === true)
+  return new CatalogClientError(typeof data.error === 'string' ? data.error : fallback, status, typeof data.code === 'string' ? data.code : '', typeof data.existingId === 'string' && existingCatalogId.test(data.existingId) ? data.existingId : undefined, data.fileMissing === true)
 }
 
 export async function adminRequest(path: string, init: RequestInit = {}): Promise<unknown> {

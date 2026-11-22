@@ -60,7 +60,7 @@ test('catalog HTTP uploads exact hashes, private DTOs and usable ROM/BIOS filena
   ]))
   const bios = item(await c.upload('bios'))
   for (const [kind, value] of [['games', game], ['bios', bios]]) {
-    assert.equal(value.sha256, hash(rom))
+    assert.equal(value.id, hash(rom))
     assert.equal(value.size, rom.length)
     assert.match(value.url, kind === 'games' ? /\/rom\/fixture\.nes$/ : /\/disksys\.rom$/)
     const detail = await c.app.inject(`/api/${kind}/${value.id}`)
@@ -206,7 +206,7 @@ test('matching validators cannot bypass deleted/missing/corrupt/unsafe ROM or BI
     const value = item(await c.upload(kind))
     const row = c.app.catalog.repository.get(kind, value.id)
     const path = await c.app.catalog.storage.pathFor(kind, row.storage_key)
-    const etag = `"${value.sha256}"`
+    const etag = `"${value.id}"`
     if (failure === 'deleted') await c.remove(kind, value.id)
     else if (failure === 'missing') await rm(path)
     else if (failure === 'size') await writeFile(path, Buffer.from('truncated'))
@@ -324,7 +324,7 @@ test('BIOS accepts exactly 32 MiB with an independent checksum and concurrent du
   const bytes = Buffer.alloc(32 * 1024 * 1024, 42)
   const bios = item(await c.upload('bios', {}, [{ field: 'bios', name: 'boundary.bin', bytes }]))
   assert.equal(bios.size, bytes.length)
-  assert.equal(bios.sha256, hash(bytes))
+  assert.equal(bios.id, hash(bytes))
   const head = await c.app.inject({ method: 'HEAD', url: bios.url })
   assert.equal(head.statusCode, 200)
   assert.equal(Number(head.headers['content-length']), bytes.length)
@@ -403,7 +403,7 @@ test('delete committed while an asset is opening blocks GET/HEAD and closes the 
       c.app.catalog.repository.delete(kind, c.actor, value.id)
       return handle
     }
-    const response = await c.app.inject({ method, url: value.url, headers: { 'if-none-match': `"${value.sha256}"` } })
+    const response = await c.app.inject({ method, url: value.url, headers: { 'if-none-match': `"${value.id}"` } })
     assert.equal(response.statusCode, 404, response.body)
     assert.equal(response.headers['cache-control'], 'no-store')
     assert.equal(response.headers.etag, undefined)
@@ -423,7 +423,7 @@ test('a replaced storage reference while opening cannot validate the old ROM/BIO
       c.app.database.prepare(`UPDATE ${kind} SET storage_key = ? WHERE id = ?`).run(randomUUID() + '.bin', value.id)
       return handle
     }
-    const response = await c.app.inject({ method, url: value.url, headers: { 'if-none-match': `"${value.sha256}"` } })
+    const response = await c.app.inject({ method, url: value.url, headers: { 'if-none-match': `"${value.id}"` } })
     assert.equal(response.statusCode, 404)
     assert.equal(response.headers['cache-control'], 'no-store')
     assert.equal(response.headers.etag, undefined)
@@ -522,7 +522,6 @@ test('duplicate uploads, tombstone restoration and metadata/cover edits preserve
   const restored = item(await c.upload('games', { restoreId: game.id, title: 'Ignored title on restore' }), 200)
   assert.equal(restored.id, game.id)
   assert.equal(restored.title, 'Edited')
-  assert.equal(restored.sha256, game.sha256)
   assert.equal(restored.createdAt, game.createdAt)
   assert.equal(restored.cover, undefined)
   await c.app.catalog.maintenance.cleanup()
@@ -539,7 +538,7 @@ test('BIOS supports multiple choices, immutable firmware names, deletion and sam
   const other = item(await c.upload('bios', { name: 'Other' }, [{ field: 'bios', name: 'SCPH1001.bin', bytes: Buffer.from('second synthetic firmware') }]))
   assert.equal((await c.app.inject('/api/bios?console=nes')).json().total, 2)
   assert.equal((await c.app.inject('/api/bios?console=psx')).json().total, 0)
-  for (const payload of [{ fileName: 'renamed.bin' }, { consoleId: 'psx' }, { sha256: hash(rom) }, { removeCover: true }]) assert.equal((await c.app.inject({ method: 'PATCH', url: `/api/admin/bios/${bios.id}`, headers: c.headers, payload })).statusCode, 400)
+  for (const payload of [{ fileName: 'renamed.bin' }, { consoleId: 'psx' }, { id: hash(rom) }, { removeCover: true }]) assert.equal((await c.app.inject({ method: 'PATCH', url: `/api/admin/bios/${bios.id}`, headers: c.headers, payload })).statusCode, 400)
   item(await c.app.inject({ method: 'PATCH', url: `/api/admin/bios/${bios.id}`, headers: c.headers, payload: { name: 'New display name' } }), 200)
   assert.equal((await c.remove('bios', bios.id)).statusCode, 200)
   assert.equal((await c.app.inject(bios.url)).statusCode, 404)
@@ -730,6 +729,8 @@ test('schema-9 migration preserves a populated schema-8 catalog, firmware names,
   let db = await openDatabase(join(c.root, 'data'))
   db.exec('DROP TABLE catalog_file_status; DROP TABLE catalog_external_files; DROP TABLE catalog_scan_results; DROP TABLE catalog_scans; DROP TABLE catalog_asset_files; DROP TABLE metadata_provider_state;')
   db.exec('DROP TABLE catalog_cleanup; DROP TABLE catalog_uploads; DROP TABLE catalog_capacity; DROP TABLE IF EXISTS game_metadata_field_sources; DROP TABLE IF EXISTS game_metadata; DROP TABLE IF EXISTS metadata_jobs; DROP TABLE IF EXISTS provider_cache; DROP TABLE IF EXISTS catalog_revision; DELETE FROM schema_migrations WHERE version >= 9; PRAGMA user_version = 8;')
+  db.exec('ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id;')
+  db.exec('ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id;')
   db.close()
   c.app = await createApp({ root: c.root, env: c.env })
   db = c.app.database

@@ -79,10 +79,9 @@ test('vendored source disables upstream version checks and CDN fallback', async 
   assert.ok(source.includes('addToMenu("Layar lebar", "mainduluWidescreen"'))
   assert.ok(source.includes('window.EJS_onWidescreen(value === "enabled")'))
 })
-test('saveIdentity uses sha256 when available and falls back to game id', () => {
-  assert.equal(saveIdentity({ id: 'jalan-pulang-v1', sha256: '06287da470d87118a904e45734b7e88a843d49b0c530dc0ba1af36a5b0ee6dbb' }, 'fceumm'), 'fceumm-06287da470d87118a904e45734b7e88a843d49b0c530dc0ba1af36a5b0ee6dbb')
+test('saveIdentity uses game id directly', () => {
   assert.equal(saveIdentity({ id: 'jalan-pulang-v1' }, 'fceumm'), 'fceumm-jalan-pulang-v1')
-  assert.equal(saveIdentity({ id: 'local-nes-abc', sha256: 'NOTVALID' }, 'fceumm'), 'fceumm-local-nes-abc')
+  assert.equal(saveIdentity({ id: '06287da470d87118a904e45734b7e88a843d49b0c530dc0ba1af36a5b0ee6dbb' }, 'snes9x'), 'snes9x-06287da470d87118a904e45734b7e88a843d49b0c530dc0ba1af36a5b0ee6dbb')
 })
 
 test('server homebrew is a valid NROM-128 cartridge', async () => {

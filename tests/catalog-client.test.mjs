@@ -1,11 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { randomUUID } from 'node:crypto'
+import { createHash } from 'node:crypto'
 import { catalogBios, catalogGame, catalogRequest, latestCatalogEntry, libraryGames, loadCatalog, mergeCatalog, readCatalogEntry, readCatalogPage, readManifestGames } from '../src/lib/catalog.ts'
 import { readGames, recordHistory, toggleFavorite } from '../src/lib/domain.ts'
 
-const entry = (n = 0) => ({ id: randomUUID(), consoleId: 'nes', title: `Game ${n}`, source: 'server', fileName: 'game.nes', size: 16,
-  sha256: 'a'.repeat(64), description: '', createdAt: n, updatedAt: n, license: 'CC0', url: '/games/test/rom/game.nes' })
+const hexId = (n = 0) => createHash('sha256').update(String(n)).digest('hex')
+const entry = (n = 0) => { const id = hexId(n); return { id, consoleId: 'nes', title: `Game ${n}`, source: 'server', fileName: 'game.nes', size: 16,
+  description: '', createdAt: n, updatedAt: n, license: 'CC0', url: `/games/${id}/rom/game.nes` } }
 const json = value => Response.json(value)
 
 test('public catalog parsing is distinct from saved metadata and preserves 200-character titles without raising saved-list limits', () => {
@@ -17,12 +18,12 @@ test('public catalog parsing is distinct from saved metadata and preserves 200-c
   assert.ok(readCatalogEntry({ ...entry(), title: 'x'.repeat(200) }, 'games'))
   assert.equal(readGames([{ ...items[0], title: 'x'.repeat(200) }]).length, 1)
   assert.equal(readCatalogEntry({ ...entry(), url: '//evil/game' }, 'games'), null)
-  assert.equal(readCatalogEntry({ ...entry(), sha256: 'invalid' }, 'games'), null)
+  assert.equal(readCatalogEntry({ ...entry(), id: 'not-a-hash' }, 'games'), null)
   assert.equal(readCatalogPage({ items: [entry()], page: 1, pageSize: 100, total: 0 }, 'games'), null)
   assert.throws(() => readManifestGames({}), /Manifest/)
 })
 
-test('public catalog consumes every metadata page, keeps hashes/names and never reads asset bytes', async t => {
+test('public catalog consumes every metadata page, keeps names and never reads asset bytes', async t => {
   const items = Array.from({ length: 205 }, (_, n) => entry(n)), requests = []
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     requests.push(url)
@@ -36,8 +37,9 @@ test('public catalog consumes every metadata page, keeps hashes/names and never 
   assert.deepEqual(await loadCatalog('games', 'console=nes'), items)
   assert.equal(requests.length, 3)
   assert.ok(requests.every(url => url.startsWith('/api/games?')))
-  const bios = catalogBios({ ...entry(), name: 'Firmware', distributionRights: 'Synthetic', fileName: 'disksys.rom' })
-  assert.equal(bios.fileName, 'disksys.rom'); assert.equal(bios.sha256, 'a'.repeat(64))
+  const biosId = hexId('bios')
+  const bios = catalogBios({ id: biosId, consoleId: 'nes', name: 'Firmware', distributionRights: 'Synthetic', fileName: 'disksys.rom', size: 16, description: '', createdAt: 1, updatedAt: 1, url: `/bios/${biosId}/disksys.rom` })
+  assert.equal(bios.fileName, 'disksys.rom'); assert.equal(bios.id, biosId)
 })
 
 test('incomplete, duplicate or changing pagination fails visibly rather than silently hiding catalog entries', async t => {
@@ -70,7 +72,7 @@ test('metadata refresh rejects deleted entries, HTML fallbacks and mismatched id
   const item = entry()
   t.mock.method(globalThis, 'fetch', async () => json({ item }))
   assert.equal((await latestCatalogEntry('games', item.id)).id, item.id)
-  await assert.rejects(latestCatalogEntry('games', randomUUID()), /Metadata/)
+  await assert.rejects(latestCatalogEntry('games', hexId('missing')), /Metadata/)
   t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 404 }))
   await assert.rejects(latestCatalogEntry('games', item.id), /sudah dihapus/)
   t.mock.method(globalThis, 'fetch', async () => new Response('<html/>', { headers: { 'content-type': 'text/html' } }))

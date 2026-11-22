@@ -149,10 +149,10 @@ test('backfill includes legacy rows and selected groups, excludes deleted/active
 test('backfill capacity 1000, deterministic oldest-first selection, honest skipped count and active-job exclusion', async t => {
   const c = await setup(t)
   const game = await c.publish('seed')
-  const insertGame = c.db.prepare(`INSERT INTO games (id, console_id, title, description, license, storage_key, original_name, size, sha256, created_at, updated_at)
-    SELECT ?, console_id, ?, description, license, ?, ?, size, ?, ?, updated_at FROM games WHERE id = ?`)
+  const insertGame = c.db.prepare(`INSERT INTO games (id, console_id, title, description, license, storage_key, original_name, size, created_at, updated_at)
+    SELECT ?, console_id, ?, description, license, ?, ?, size, ?, updated_at FROM games WHERE id = ?`)
   c.db.exec('BEGIN IMMEDIATE')
-  for (let i = 0; i < 1002; i++) insertGame.run(randomUUID(), 'bulk' + i, randomUUID() + '.nes', 'bulk' + i + '.nes', createHash('sha256').update(String(i)).digest('hex'), i, game.id)
+  for (let i = 0; i < 1002; i++) { const h = createHash('sha256').update(String(i)).digest('hex'); insertGame.run(h, 'bulk' + i, 'nes/' + h + '/bulk' + i + '.nes', 'bulk' + i + '.nes', i, game.id) }
   c.db.exec('COMMIT')
   const result = (await c.post('backfill')).json()
   assert.deepEqual(result, { queued: 1000, skipped: 3, capacity: 1000 })
@@ -194,7 +194,7 @@ test('schema 18 migrates once, clears only disabled pause; schema-18 backup veri
   const config = c.app.appConfig
   await c.app.close()
   const path = join(config.dataDir, 'maindulu.sqlite'), old = new DatabaseSync(path)
-  old.exec("DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; DELETE FROM schema_migrations WHERE version >= 19; PRAGMA user_version = 18; UPDATE metadata_provider_state SET paused_reason = 'disabled'")
+  old.exec("DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id; ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id; DELETE FROM schema_migrations WHERE version >= 19; PRAGMA user_version = 18; UPDATE metadata_provider_state SET paused_reason = 'disabled'")
   old.close()
   const target = join(c.root, 'backup18'), restored = join(c.root, 'restore18')
   // Upgrade source first, then reconstruct an actual v18 snapshot for restore.
@@ -205,7 +205,7 @@ test('schema 18 migrates once, clears only disabled pause; schema-18 backup veri
   assert.equal(reopened.prepare('SELECT paused_reason FROM metadata_provider_state').get().paused_reason, 'forbidden'); reopened.close()
   const manifest = await createDataBackup(config, target)
   const snapshot = new DatabaseSync(join(target, 'maindulu.sqlite'))
-  snapshot.exec('DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; DELETE FROM schema_migrations WHERE version >= 19; PRAGMA user_version = 18;'); snapshot.close()
+  snapshot.exec('DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id; ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id; DELETE FROM schema_migrations WHERE version >= 19; PRAGMA user_version = 18;'); snapshot.close()
   const bytes = await readFile(join(target, 'maindulu.sqlite'))
   manifest.schemaVersion = 18
   Object.assign(manifest.files.find(f => f.path === 'maindulu.sqlite'), { size: bytes.length, checksum: createHash('sha256').update(bytes).digest('hex') })

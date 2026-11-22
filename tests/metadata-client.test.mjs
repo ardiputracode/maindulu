@@ -29,7 +29,7 @@ test('M5 saved metadata refresh preserves IDs, ROM/cache identity, local/deleted
 })
 
 test('M5 pagination detects same-total revision changes and retries a bounded complete snapshot', async t => {
-  const entry = n => ({ id: `00000000-0000-0000-0000-${String(n).padStart(12, '0')}`, title: String(n), consoleId: 'nes', fileName: 'fixture.nes', size: 3, sha256: 'a'.repeat(64), description: '', license: '', createdAt: 1, updatedAt: 1, url: '/games/fixture.nes' })
+  const entry = n => ({ id: String(n).padStart(64, '0'), title: String(n), consoleId: 'nes', fileName: 'fixture.nes', size: 3, description: '', license: '', createdAt: 1, updatedAt: 1, url: `/games/${String(n).padStart(64, '0')}/rom/fixture.nes` })
   let calls = 0
   t.mock.method(globalThis, 'fetch', async url => {
     calls++

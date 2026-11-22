@@ -450,8 +450,9 @@ const migrations = [
     version: 23,
     name: 'hash-based-catalog-identity',
     // D1-D6: id = sha256 (global PK), drop sha256 column, rebuild metadata FKs, clean orphans.
-    sql: `PRAGMA foreign_keys = OFF;
-      CREATE TABLE games_v23 (
+    // NOTE: PRAGMA foreign_keys cannot change inside a transaction; migrations run in a transaction.
+    run(db) {
+      db.exec(`CREATE TABLE games_v23 (
         id TEXT PRIMARY KEY NOT NULL CHECK(length(id) = 64 AND id NOT GLOB '*[^a-f0-9]*'),
         title TEXT NOT NULL CHECK(length(title) BETWEEN 1 AND 200),
         console_id TEXT NOT NULL CHECK(console_id IN ('nes', 'snes', 'gb', 'gba', 'megadrive', 'psx')),
@@ -472,8 +473,8 @@ const migrations = [
           OR (cover_storage_key IS NOT NULL AND cover_type IS NOT NULL AND cover_size IS NOT NULL AND cover_sha256 IS NOT NULL
             AND cover_type IN ('image/png', 'image/jpeg', 'image/webp') AND cover_size BETWEEN 1 AND 8388608
             AND length(cover_sha256) = 64 AND cover_sha256 NOT GLOB '*[^a-f0-9]*'))
-      ) STRICT;
-      CREATE TABLE bios_v23 (
+      ) STRICT;`);
+      db.exec(`CREATE TABLE bios_v23 (
         id TEXT PRIMARY KEY NOT NULL CHECK(length(id) = 64 AND id NOT GLOB '*[^a-f0-9]*'),
         name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 200),
         console_id TEXT NOT NULL CHECK(console_id IN ('nes', 'snes', 'gb', 'gba', 'megadrive', 'psx')),
@@ -486,21 +487,31 @@ const migrations = [
         created_at INTEGER NOT NULL,
         updated_at INTEGER NOT NULL,
         deleted_at INTEGER
-      ) STRICT;
-      INSERT INTO games_v23 (id, title, console_id, description, license, original_name, storage_key, size, cover_storage_key, cover_type, cover_size, cover_sha256, created_by, created_at, updated_at, deleted_at)
-        SELECT lower(sha256), title, console_id, description, license, original_name, storage_key, size, cover_storage_key, cover_type, cover_size, cover_sha256, created_by, created_at, updated_at, deleted_at FROM games;
-      INSERT INTO bios_v23 (id, name, console_id, description, distribution_rights, original_name, storage_key, size, created_by, created_at, updated_at, deleted_at)
-        SELECT lower(sha256), name, console_id, description, distribution_rights, original_name, storage_key, size, created_by, created_at, updated_at, deleted_at FROM bios;
-      DROP TABLE games;
-      DROP TABLE bios;
-      ALTER TABLE games_v23 RENAME TO games;
-      ALTER TABLE bios_v23 RENAME TO bios;
-      CREATE INDEX games_active_console ON games(console_id, created_at DESC, id) WHERE deleted_at IS NULL;
-      CREATE INDEX bios_active_console ON bios(console_id, created_at DESC, id) WHERE deleted_at IS NULL;
-      DROP TABLE IF EXISTS game_metadata_field_sources;
-      DROP TABLE IF EXISTS metadata_jobs;
-      DROP TABLE IF EXISTS game_metadata;
-      CREATE TABLE game_metadata (
+      ) STRICT;`);
+      db.exec(`INSERT INTO games_v23 (id, title, console_id, description, license, original_name, storage_key, size, cover_storage_key, cover_type, cover_size, cover_sha256, created_by, created_at, updated_at, deleted_at)
+        SELECT lower(sha256), title, console_id, description, license, original_name, storage_key, size, cover_storage_key, cover_type, cover_size, cover_sha256, created_by, created_at, updated_at, deleted_at FROM games;`);
+      db.exec(`INSERT INTO bios_v23 (id, name, console_id, description, distribution_rights, original_name, storage_key, size, created_by, created_at, updated_at, deleted_at)
+        SELECT lower(sha256), name, console_id, description, distribution_rights, original_name, storage_key, size, created_by, created_at, updated_at, deleted_at FROM bios;`);
+      db.exec(`UPDATE saves SET game_id = COALESCE((SELECT lower(sha256) FROM games WHERE games.id = saves.game_id), (SELECT lower(sha256) FROM bios WHERE bios.id = saves.game_id), game_id);`);
+      db.exec(`UPDATE game_metadata SET game_id = (SELECT lower(sha256) FROM games WHERE games.id = game_metadata.game_id) WHERE game_id IN (SELECT id FROM games);`);
+      db.exec(`UPDATE game_metadata_field_sources SET game_id = (SELECT lower(sha256) FROM games WHERE games.id = game_metadata_field_sources.game_id) WHERE game_id IN (SELECT id FROM games);`);
+      db.exec(`UPDATE metadata_jobs SET game_id = (SELECT lower(sha256) FROM games WHERE games.id = metadata_jobs.game_id) WHERE game_id IN (SELECT id FROM games);`);
+      db.exec(`UPDATE user_history SET game_id = (SELECT lower(sha256) FROM games WHERE games.id = user_history.game_id) WHERE game_id IN (SELECT id FROM games);`);
+      db.exec(`UPDATE user_favorites SET game_id = (SELECT lower(sha256) FROM games WHERE games.id = user_favorites.game_id) WHERE game_id IN (SELECT id FROM games);`);
+      // Backup metadata rows into no-FK tables before dropping games (CASCADE would wipe them; PRAGMA FK is no-op in tx).
+      db.exec(`CREATE TABLE _v23_gm AS SELECT * FROM game_metadata;`);
+      db.exec(`CREATE TABLE _v23_gmfs AS SELECT * FROM game_metadata_field_sources;`);
+      db.exec(`CREATE TABLE _v23_mj AS SELECT * FROM metadata_jobs;`);
+      db.exec(`DROP TABLE game_metadata_field_sources;`);
+      db.exec(`DROP TABLE metadata_jobs;`);
+      db.exec(`DROP TABLE game_metadata;`);
+      db.exec(`DROP TABLE games;`);
+      db.exec(`DROP TABLE bios;`);
+      db.exec(`ALTER TABLE games_v23 RENAME TO games;`);
+      db.exec(`ALTER TABLE bios_v23 RENAME TO bios;`);
+      db.exec(`CREATE INDEX games_active_console ON games(console_id, created_at DESC, id) WHERE deleted_at IS NULL;`);
+      db.exec(`CREATE INDEX bios_active_console ON bios(console_id, created_at DESC, id) WHERE deleted_at IS NULL;`);
+      db.exec(`CREATE TABLE game_metadata (
         game_id TEXT PRIMARY KEY NOT NULL REFERENCES games(id) ON DELETE CASCADE,
         release_date TEXT CHECK(release_date IS NULL OR length(release_date) BETWEEN 1 AND 32),
         release_precision TEXT CHECK(release_precision IS NULL OR release_precision IN ('year', 'month', 'day')),
@@ -516,17 +527,21 @@ const migrations = [
         metadata_revision INTEGER NOT NULL DEFAULT 1 CHECK(metadata_revision > 0),
         created_at INTEGER NOT NULL,
         updated_at INTEGER NOT NULL
-      ) STRICT;
-      CREATE TABLE game_metadata_field_sources (
+      ) STRICT;`);
+      db.exec(`INSERT INTO game_metadata SELECT game_id, release_date, release_precision, genre, developer, publisher, players, region_language, provider_game_id, match_method, fetched_at, applied_at, metadata_revision, created_at, updated_at FROM _v23_gm WHERE game_id IN (SELECT id FROM games);`);
+      db.exec(`DROP TABLE _v23_gm;`);
+      db.exec(`CREATE TABLE game_metadata_field_sources (
         game_id TEXT NOT NULL REFERENCES games(id) ON DELETE CASCADE,
         field TEXT NOT NULL CHECK(field IN ('title', 'description', 'release_date', 'genre', 'developer', 'publisher', 'players', 'region_language', 'cover')),
         source TEXT NOT NULL CHECK(source IN ('filename', 'manual', 'screenscraper')),
         locked INTEGER NOT NULL CHECK(locked IN (0, 1)),
         updated_at INTEGER NOT NULL,
         PRIMARY KEY(game_id, field)
-      ) STRICT;
-      CREATE INDEX game_metadata_field_sources_game ON game_metadata_field_sources(game_id);
-      CREATE TABLE metadata_jobs (
+      ) STRICT;`);
+      db.exec(`INSERT INTO game_metadata_field_sources SELECT game_id, field, source, locked, updated_at FROM _v23_gmfs WHERE game_id IN (SELECT id FROM games);`);
+      db.exec(`DROP TABLE _v23_gmfs;`);
+      db.exec(`CREATE INDEX game_metadata_field_sources_game ON game_metadata_field_sources(game_id);`);
+      db.exec(`CREATE TABLE metadata_jobs (
         id TEXT PRIMARY KEY NOT NULL,
         game_id TEXT NOT NULL REFERENCES games(id) ON DELETE CASCADE,
         asset_fingerprint TEXT NOT NULL CHECK(length(asset_fingerprint) BETWEEN 1 AND 256),
@@ -540,14 +555,34 @@ const migrations = [
         error_code TEXT CHECK(error_code IS NULL OR length(error_code) BETWEEN 1 AND 64),
         created_at INTEGER NOT NULL,
         updated_at INTEGER NOT NULL,
+        candidate_json TEXT CHECK(candidate_json IS NULL OR length(candidate_json) BETWEEN 1 AND 2097152),
+        candidate_at INTEGER,
+        request_method TEXT NOT NULL DEFAULT 'hash' CHECK(request_method IN ('hash', 'name', 'apply')),
+        request_json TEXT CHECK(request_json IS NULL OR length(request_json) <= 4096),
+        cancel_requested INTEGER NOT NULL DEFAULT 0,
         UNIQUE(game_id, generation)
-      ) STRICT;
-      CREATE INDEX metadata_jobs_status_next ON metadata_jobs(status, next_at);
-      CREATE INDEX metadata_jobs_game ON metadata_jobs(game_id, generation);
-      DELETE FROM saves WHERE game_id NOT IN (SELECT id FROM games UNION SELECT id FROM bios);
-      DELETE FROM user_history WHERE game_id NOT IN (SELECT id FROM games);
-      DELETE FROM user_favorites WHERE game_id NOT IN (SELECT id FROM games);
-      PRAGMA foreign_keys = ON;`,
+      ) STRICT;`);
+      db.exec(`INSERT INTO metadata_jobs SELECT id, game_id, asset_fingerprint, generation, phase, status, attempts, next_at, lease_token, lease_expires_at, error_code, created_at, updated_at, candidate_json, candidate_at, request_method, request_json, cancel_requested FROM _v23_mj WHERE game_id IN (SELECT id FROM games);`);
+      db.exec(`DROP TABLE _v23_mj;`);
+      db.exec(`CREATE INDEX metadata_jobs_status_next ON metadata_jobs(status, next_at);`);
+      db.exec(`CREATE INDEX metadata_jobs_game ON metadata_jobs(game_id, generation);`);
+      db.exec(`DELETE FROM saves WHERE game_id NOT IN (SELECT id FROM games UNION SELECT id FROM bios) AND (length(game_id) = 64 OR length(game_id) = 36);`);
+      db.exec(`DELETE FROM user_history WHERE game_id NOT IN (SELECT id FROM games) AND (length(game_id) = 64 OR length(game_id) = 36);`);
+      db.exec(`DELETE FROM user_favorites WHERE game_id NOT IN (SELECT id FROM games) AND (length(game_id) = 64 OR length(game_id) = 36);`);
+    },
+  },
+  {
+    version: 24,
+    name: 'repair-metadata-jobs-columns-after-v23',
+    run(db) {
+      const columns = new Set(db.prepare("SELECT name FROM pragma_table_info('metadata_jobs')").all().map(r => r.name))
+      const add = (name, sql) => { if (!columns.has(name)) db.exec(`ALTER TABLE metadata_jobs ADD COLUMN ${sql}`) }
+      add('candidate_json', 'candidate_json TEXT CHECK(candidate_json IS NULL OR length(candidate_json) BETWEEN 1 AND 2097152)')
+      add('candidate_at', 'candidate_at INTEGER')
+      add('request_method', "request_method TEXT NOT NULL DEFAULT 'hash' CHECK(request_method IN ('hash', 'name', 'apply'))")
+      add('request_json', 'request_json TEXT CHECK(request_json IS NULL OR length(request_json) <= 4096)')
+      add('cancel_requested', 'cancel_requested INTEGER NOT NULL DEFAULT 0')
+    },
   },
 ]
 
@@ -577,7 +612,11 @@ export async function openDatabase(dataDir) {
         applied_at TEXT NOT NULL
       ) STRICT;`)
       for (const migration of migrations.filter(m => m.version > version)) {
-        db.exec(migration.sql)
+        try {
+          if (migration.run) migration.run(db)
+          else db.exec(migration.sql)
+
+        } catch (e) { e.message = `migration ${migration.version} ${migration.name}: ${e.message}`; throw e }
         db.prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)').run(migration.version, migration.name, new Date().toISOString())
         db.exec(`PRAGMA user_version = ${migration.version}`)
       }

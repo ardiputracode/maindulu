@@ -7,10 +7,10 @@ import { CatalogRequestError, catalogBios } from '../src/lib/catalog.ts'
 import { createIncrementalSha256, hashRom } from '../src/lib/identity.ts'
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
-const id = '12345678-1234-1234-1234-123456789abc'
 function fixture(bytes = new Uint8Array([1, 2, 3]), kind = 'rom') {
   const fileName = kind === 'rom' ? 'test game.nes' : 'firmware.bin'
-  const entry = { id, consoleId: 'nes', fileName, sha256: digest(bytes), size: bytes.length,
+  const id = digest(bytes)
+  const entry = { id, consoleId: 'nes', fileName, size: bytes.length,
     url: kind === 'rom' ? `/games/${id}/rom/${encodeURIComponent(fileName)}` : `/bios/${id}/${fileName}`,
     title: 'Game', name: 'BIOS', createdAt: 1, updatedAt: 1, description: '' }
   return { bytes, entry, descriptor: catalogAssetDescriptor(kind, entry) }
@@ -40,7 +40,7 @@ function setup(t, f = fixture(), extra = {}) {
     delete: async (...args) => { state.deleted.push(args) }, close: () => { state.closed++ },
   }
   const resolver = createServerAssetResolver({ origin: 'http://example.test',
-    latest: async (kind, catalogId, signal) => { events.push('metadata'); assert.equal(catalogId, id); assert.equal(kind, f.descriptor.kind === 'rom' ? 'games' : 'bios'); assert.ok(signal); return f.entry },
+    latest: async (kind, catalogId, signal) => { events.push('metadata'); assert.equal(catalogId, f.entry.id); assert.equal(kind, f.descriptor.kind === 'rom' ? 'games' : 'bios'); assert.ok(signal); return f.entry },
     fetch: async (url, options) => {
       assert.equal(url, 'http://example.test' + f.descriptor.url)
       assert.equal(options.cache, 'no-store'); assert.equal(options.redirect, 'error')
@@ -158,7 +158,7 @@ test('descriptor rejects static/local/external inputs before metadata or network
 })
 
 test('latest metadata changes require reopening; label-only edits preserve descriptor identity', async t => {
-  for (const patch of [{ sha256: 'a'.repeat(64) }, { size: 4 }, { consoleId: 'snes' }, { fileName: 'other.nes' }, { url: '/unsafe' }, { id: '87654321-1234-1234-1234-123456789abc' }]) {
+  for (const patch of [{ id: 'b'.repeat(64) }, { size: 4 }, { consoleId: 'snes' }, { fileName: 'other.nes' }, { url: '/unsafe' }]) {
     const f = fixture(), c = setup(t, f, { latest: async () => ({ ...f.entry, ...patch }) })
     await assert.rejects(c.resolver.resolve(f.descriptor), code('changed')); assert.deepEqual(c.requests, [])
   }

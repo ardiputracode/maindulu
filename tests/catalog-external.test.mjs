@@ -81,7 +81,7 @@ test('external ROM/BIOS scan serves exact bytes without copying, preserves IDs o
   assert.equal((await c.app.inject({ url: '/api/admin/catalog-scans/sources' })).statusCode, 401)
   const url = `/games/${game.id}/rom/external.nes`
   const response = await c.app.inject({ url })
-  assert.equal(response.body, 'external ROM'); assert.equal(response.headers.etag, `"${game.sha256}"`)
+  assert.equal(response.body, 'external ROM'); assert.equal(response.headers.etag, `"${game.id}"`)
   assert.equal((await c.app.inject({ method: 'HEAD', url })).statusCode, 200)
   assert.equal((await c.app.inject({ url, headers: { 'if-none-match': response.headers.etag } })).statusCode, 304)
   const firmware = c.db.prepare('SELECT * FROM bios').get()
@@ -272,7 +272,7 @@ test('schema-16 catalogs migrate without changing existing games or account/sess
   const config = c.app.appConfig
   await c.app.close(); c.app = null
   const old = new DatabaseSync(join(config.dataDir, 'maindulu.sqlite'))
-  old.exec('DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; DROP TABLE catalog_external_files; DELETE FROM schema_migrations WHERE version > 16; PRAGMA user_version = 16;')
+  old.exec('DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; DROP TABLE catalog_external_files; ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id; ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id; DELETE FROM schema_migrations WHERE version > 16; PRAGMA user_version = 16;')
   old.close()
   await c.start()
   assert.equal(c.db.prepare('PRAGMA user_version').get().user_version, schemaVersion)
@@ -290,7 +290,7 @@ test('schema-16 metadata backups still verify and restore before migration', asy
   const target = join(c.root, 'backup16')
   const manifest = await createDataBackup(config, target)
   const path = join(target, 'maindulu.sqlite'), snapshot = new DatabaseSync(path)
-  snapshot.exec('DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; DROP TABLE catalog_external_files; DELETE FROM schema_migrations WHERE version > 16; PRAGMA user_version = 16;')
+  snapshot.exec('DROP TABLE catalog_file_status; ALTER TABLE metadata_jobs DROP COLUMN cancel_requested; DROP TABLE catalog_external_files; ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id; ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id; DELETE FROM schema_migrations WHERE version > 16; PRAGMA user_version = 16;')
   snapshot.close()
   const bytes = await readFile(path)
   manifest.schemaVersion = 16; delete manifest.counts.catalog_external_files
@@ -470,7 +470,7 @@ function schema17(db) {
   ) STRICT;
   INSERT INTO external_v17 SELECT storage_key, folder, source_root, platform, file_name, name_identity, size, sha256, mtime_ms, ctime_ms FROM catalog_external_files;
   DROP TABLE catalog_external_files; ALTER TABLE external_v17 RENAME TO catalog_external_files;
-  DROP TABLE catalog_file_status; DELETE FROM schema_migrations WHERE version > 17; PRAGMA user_version = 17;`)
+  DROP TABLE catalog_file_status; ALTER TABLE games ADD COLUMN sha256 TEXT; UPDATE games SET sha256 = id; ALTER TABLE bios ADD COLUMN sha256 TEXT; UPDATE bios SET sha256 = id; DELETE FROM schema_migrations WHERE version > 17; PRAGMA user_version = 17;`)
 }
 
 test('schema-17 readonly mappings migrate without touching sources and writable mode explicitly enables deletion', async t => {
@@ -524,7 +524,7 @@ test('shared uploads reserve a path across connections and offline recovery pres
     assert.equal(results.filter(result => result.status === 'fulfilled').length, 1)
     assert.equal(results.find(result => result.status === 'rejected').reason.code, 'CATALOG_FILENAME_CONFLICT')
     const row = c.db.prepare('SELECT * FROM games WHERE deleted_at IS NULL').get()
-    assert.equal(createHash('sha256').update(await readFile(join(c.roms, 'nes/race.nes'))).digest('hex'), row.sha256)
+    assert.equal(createHash('sha256').update(await readFile(join(c.roms, 'nes/race.nes'))).digest('hex'), row.id)
   } finally { await other.close() }
   const unknown = await c.put('games', 'nes', 'unindexed.nes', 'operator source')
   const config = c.app.appConfig

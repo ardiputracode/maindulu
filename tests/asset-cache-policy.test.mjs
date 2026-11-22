@@ -7,14 +7,15 @@ import {
 } from '../src/lib/asset-cache-policy.ts'
 import { openAssetCache } from '../src/lib/asset-cache.ts'
 
-const id = '12345678-1234-1234-1234-123456789abc'
+const hash = createHash('sha256').update('abc').digest('hex')
+const id = hash
 const descriptor = (overrides = {}) => ({ kind: 'rom', catalogId: id,
-  sha256: createHash('sha256').update('abc').digest('hex'), size: 3, fileName: 'test game.nes',
+  sha256: hash, size: 3, fileName: 'test game.nes',
   url: `/games/${id}/rom/test%20game.nes`, consoleId: 'nes', label: 'Game', ...overrides })
 
 test('cache identity separates kind, catalog ID and hash, but not presentation labels', () => {
   const d = descriptor()
-  for (const change of [{ kind: 'bios' }, { catalogId: '87654321-1234-1234-1234-123456789abc' }, { sha256: 'f'.repeat(64) }]) {
+  for (const change of [{ kind: 'bios' }, { catalogId: 'b'.repeat(64) }, { sha256: 'f'.repeat(64) }]) {
     assert.notDeepEqual(assetKey(d), assetKey({ ...d, ...change }))
   }
   assert.deepEqual(assetKey(d), assetKey({ ...d, label: 'Renamed', fileName: 'other' }))
