@@ -1,0 +1,693 @@
+﻿Ô£ö account session parser exposes only public fields and rejects malformed sessions (1.4293ms)
+Ô£ö one-time recovery responses validate username/code and retain the response identity snapshot (0.2675ms)
+Ô£û admin page parser validates pagination, asset URLs and file statuses without the saved-history cap (2.3553ms)
+Ô£ö catalog errors preserve restore IDs and offer safe fallbacks for proxy/storage/auth errors (0.3414ms)
+Ô£ö admin requests reject HTML success and propagate structured HTTP failures (20.2224ms)
+Ô£ö mutation preflight rejects expired, changed and demoted sessions before uploading bytes (1.3394ms)
+Ô£ö JSON mutations use same-origin session cookies, current CSRF and explicit empty delete JSON (0.9766ms)
+Ô£ö multipart client reports sending then server processing, never invents a boundary, and supports abort (4.5903ms)
+Ô£ö admin guard returns 401 for guests, 403 for users, and reads role changes on active sessions (1608.7491ms)
+Ô£ö role cannot be selected through account payloads; recovery and terminal reset preserve admin role (2112.395ms)
+Ô£ö multipart opt-in checks admin, origin and CSRF before parsing, without changing account limits (322.9469ms)
+Ô£û version-6 migration preserves credentials, active sessions and both save types (431.5757ms)
+Ô£ö role CLI promotes/demotes live sessions, refuses missing accounts/data and respects maintenance locks (2472.5241ms)
+Ô£ö hidden terminal reads passwords without echo, handles Unicode/backspace and restores terminal state (2.7989ms)
+Ô£ö hidden terminal cancels safely on Ctrl+C, EOF, input error and excessive input (1.3905ms)
+Ô£ö admin CLI refuses redirected input/output and password arguments without printing secrets (652.5285ms)
+Ô£ö actual admin CLI resets an existing database with simulated interactive terminal streams and no password echo (1377.8769ms)
+Ô£ö cache identity separates kind, catalog ID and hash, but not presentation labels (1.6531ms)
+Ô£û descriptor accepts only canonical upload endpoints including BIOS and encoded names (1.0794ms)
+Ô£û descriptor rejects invalid sizes, identity, labels, filenames and SHA (2.6742ms)
+Ô£ö chunk boundaries are exact at 4 MiB -1, exact and +1 (0.1102ms)
+Ô£ö LRU is deterministic, accounts for reservations and skips pins without mutating inputs (0.4342ms)
+Ô£ö optional browser capacity can constrain admission even when app budget permits it (0.1344ms)
+Ô£ö settings and structured failures are distinct from network/integrity failures (0.4824ms)
+Ô£ö missing or denied IndexedDB returns an explicit non-destructive fallback error (0.5963ms)
+Ô£ö unconfigured rollout brake is off, not an override of stored preferences (0.6717ms)
+Ô£ö build-time cache brake false preserves legacy/local paths without IDB (405.0989ms)
+Ô£ö build-time cache brake true preserves legacy/local paths without IDB (23.1831ms)
+Ô£ö cache UI uses binary units and separates transfer, verification, commit and ready (0.7671ms)
+Ô£ö cache notices never turn aborted/quota warnings into a stored claim (0.2318ms)
+Ô£ö optional storage APIs absent, rejecting or invalid are nonfatal (0.7788ms)
+Ô£ö storage methods retain receiver and persistence approval/denial/throw stay explicit (0.2265ms)
+Ô£ö M5 passive transfer recorder preserves headers, streamed bytes, HEAD and conditional HTTP caching (54.9429ms)
+Ô£ö M5 transfer recorder labels interrupted writes as incomplete, without counting HEAD bodies (21.0984ms)
+Ô£ö username and password policy is bounded and does not normalize password contents (783.0367ms)
+Ô£ö registration rotates the anonymous cookie and reveals the recovery code once, with hashes only in SQLite (716.7186ms)
+Ô£ö registration validates confirmation and normalized uniqueness; operators can close registration (784.3857ms)
+Ô£ö known and unknown usernames have the same login error; logout revokes the cookie in the database (1060.6932ms)
+Ô£ö password change preserves identity and recovery hash while revoking every authenticated session (1755.4834ms)
+Ô£ö expired or forged sessions cannot mutate accounts or silently extend their expiration (318.6457ms)
+Ô£ö CSRF protection rejects missing/wrong Origin, cross-site fetch, non-JSON bodies, and wrong tokens (331.4176ms)
+Ô£ö network accounts default to HTTPS and use Secure cookies behind HTTPS (171.4644ms)
+Ô£ö origin protection matches only configured hosts and keeps same-origin and fetch-site checks (0.9669ms)
+Ô£ö one backend shares accounts across HTTPS and localhost with request-specific cookies for every session mutation (2766.9304ms)
+Ô£ö HTTP network accounts require explicit opt-in AND an exact public origin (119.6389ms)
+Ô£ö opt-in HTTP LAN supports accounts and save APIs without bypassing origin, CSRF or session protections (607.0302ms)
+Ô£ö rate limits are bounded windows per source/account pair, not permanent account lockouts (531.6388ms)
+Ô£ö concurrent login requests cannot reuse the same pre-auth session to mint two authenticated cookies (553.2717ms)
+Ô£ö accounts and sessions persist across server recreation without storing raw session tokens (322.2024ms)
+Ô£ö M2 databases migrate to accounts without losing installation metadata (127.9807ms)
+Ô£ö normal request logging never contains passwords, recovery codes, cookies or CSRF tokens (301.6213ms)
+Ô£ö recovery code parser accepts only bounded hex codes with exact optional grouping (0.2079ms)
+Ô£ö recovery preserves account/owned records, rotates code, rejects old credentials and revokes every session (1626.2709ms)
+Ô£ö wrong, cross-account, malformed and unknown recovery attempts share one error without changing accounts (1345.5743ms)
+Ô£ö one code succeeds at most once across independent sessions and database connections (441.272ms)
+Ô£ö reissuing a code requires current password, keeps sessions and password, and invalidates the previous code (936.6732ms)
+Ô£ö concurrent code reissues cannot both return apparently-current codes (399.5515ms)
+Ô£ö recovery and reissue endpoints retain CSRF/origin protections and bounded source/name attempts (2040.2477ms)
+Ô£ö credential replacement rolls back password, code and sessions together if session revocation fails (385.5896ms)
+Ô£ö admin reset preserves identity/data, revokes sessions/codes and prevents stale operations committing (1243.8915ms)
+Ô£ö recovery and code renewal do not leak secrets to request logs or session responses (563.6659ms)
+Ô£ö closing registration still permits recovery and expired sessions cannot reissue codes (405.4055ms)
+Ô£ö reissue attempts are limited without logging out the legitimate session (390.874ms)
+Ô£ö backend discovery requires explicit server marker or opt-in build setting (0.9786ms)
+Ô£ö backend health validates identity, API version, status and real capability booleans (1.0062ms)
+{"ts":1795312860977,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-y3z5Sp\\data\\uploads\\2f743d05-ad47-405b-b753-c6267a69824d.tmp"}
+{"ts":1795312860984,"upload":"staged","kind":"covers","fileName":"cover.png","size":98,"sha256":"dc90549fc3b952b7bd0b1c37e4ab4dd1119b4cc7f678da0928e0af67e0113b5b","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-y3z5Sp\\data\\uploads\\67a3666f-8026-4d90-b1ca-50f1886e49a8.tmp"}
+{"ts":1795312860985,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312860997,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-y3z5Sp\\data\\uploads\\2f743d05-ad47-405b-b753-c6267a69824d.tmp"}
+{"ts":1795312861010,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-y3z5Sp\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312861016,"upload":"copied","kind":"covers","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-y3z5Sp\\data\\covers\\nes\\a1e15111-4f01-477b-b8f8-19a66ae671da.png"}
+{"ts":1795312861017,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û catalog HTTP uploads exact hashes, private DTOs and usable ROM/BIOS filenames (1370.7368ms)
+{"ts":1795312861167,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vEuqAe\\data\\uploads\\3de3ee39-c78c-4b1c-9312-49441e192ce0.tmp"}
+{"ts":1795312861170,"upload":"staged","kind":"covers","fileName":"cover.png","size":98,"sha256":"dc90549fc3b952b7bd0b1c37e4ab4dd1119b4cc7f678da0928e0af67e0113b5b","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vEuqAe\\data\\uploads\\a75a468d-6286-4b8c-8e6f-835c24b2c632.tmp"}
+{"ts":1795312861171,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312861179,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vEuqAe\\data\\uploads\\3de3ee39-c78c-4b1c-9312-49441e192ce0.tmp"}
+{"ts":1795312861190,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vEuqAe\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312861196,"upload":"copied","kind":"covers","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vEuqAe\\data\\covers\\nes\\8f4d2a9f-270d-4777-a413-facd97dac5b6.png"}
+{"ts":1795312861196,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û asset GET/HEAD supports single, suffix, open and unsatisfiable ranges; multi-range is ignored (174.6694ms)
+{"ts":1795312861366,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-WUVhKn\\data\\uploads\\e66f362b-9831-474f-b09f-9287e5aec4f1.tmp"}
+{"ts":1795312861366,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312861375,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-WUVhKn\\data\\uploads\\e66f362b-9831-474f-b09f-9287e5aec4f1.tmp"}
+{"ts":1795312861385,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-WUVhKn\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312861387,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û ROM/BIOS conditional GET/HEAD parses complete ETag lists and precedes Range without leaking handles (189.9208ms)
+{"ts":1795312861517,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-zglDZJ\\data\\uploads\\7d5e10a9-5b30-47d2-a7df-2ea6a84573a8.tmp"}
+{"ts":1795312861517,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312861522,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-zglDZJ\\data\\uploads\\7d5e10a9-5b30-47d2-a7df-2ea6a84573a8.tmp"}
+{"ts":1795312861526,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-zglDZJ\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312861528,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û file validators survive metadata edits and differ for different ROM/BIOS content (133.641ms)
+{"ts":1795312861649,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-HgbMoV\\data\\uploads\\4e111e9a-ec27-4c57-9f0d-9b6349a4cc76.tmp"}
+{"ts":1795312861649,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312861655,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-HgbMoV\\data\\uploads\\4e111e9a-ec27-4c57-9f0d-9b6349a4cc76.tmp"}
+{"ts":1795312861663,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-HgbMoV\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312861664,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+ÔûÂ matching validators cannot bypass deleted/missing/corrupt/unsafe ROM or BIOS checks
+  Ô£û games deleted (146.1647ms)
+{"ts":1795312861813,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vFgs31\\data\\uploads\\7d37a8f4-46b9-436a-9e67-245175b35a0a.tmp"}
+{"ts":1795312861814,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312861818,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vFgs31\\data\\uploads\\7d37a8f4-46b9-436a-9e67-245175b35a0a.tmp"}
+{"ts":1795312861822,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vFgs31\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312861824,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û games missing (145.2329ms)
+{"ts":1795312861923,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iYnIyh\\data\\uploads\\9c98cf37-6daa-48ff-a1f4-e4c3f0101f37.tmp"}
+{"ts":1795312861924,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312861928,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iYnIyh\\data\\uploads\\9c98cf37-6daa-48ff-a1f4-e4c3f0101f37.tmp"}
+{"ts":1795312861932,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iYnIyh\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312861934,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û games size (110.8917ms)
+{"ts":1795312862039,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-lmZb9K\\data\\uploads\\e31acdcb-469b-4bcb-90b2-8b3a6e47c2b8.tmp"}
+{"ts":1795312862039,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312862044,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-lmZb9K\\data\\uploads\\e31acdcb-469b-4bcb-90b2-8b3a6e47c2b8.tmp"}
+{"ts":1795312862049,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-lmZb9K\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312862050,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û games key (117.6789ms)
+{"ts":1795312862166,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-AYCO4O\\data\\uploads\\34ee3219-5c61-4ed5-829c-e9a64bc5e43f.tmp"}
+{"ts":1795312862167,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312862171,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-AYCO4O\\data\\uploads\\34ee3219-5c61-4ed5-829c-e9a64bc5e43f.tmp"}
+{"ts":1795312862176,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-AYCO4O\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312862178,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û games name (127.9234ms)
+{"ts":1795312862282,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-RahY6S\\data\\uploads\\387c3b09-999a-4481-b510-76a7d856dce9.tmp"}
+{"ts":1795312862282,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312862287,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-RahY6S\\data\\uploads\\387c3b09-999a-4481-b510-76a7d856dce9.tmp"}
+{"ts":1795312862292,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-RahY6S\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312862293,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û games hardlink (112.4672ms)
+{"ts":1795312862398,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-tJWSgC\\data\\uploads\\d8f45c78-8d0b-4d86-bbfd-5a821ca81318.tmp"}
+{"ts":1795312862399,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312862403,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-tJWSgC\\data\\uploads\\d8f45c78-8d0b-4d86-bbfd-5a821ca81318.tmp"}
+{"ts":1795312862408,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-tJWSgC\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312862409,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios deleted (113.5951ms)
+{"ts":1795312862501,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-sp8Cjt\\data\\uploads\\38af9fd3-16ef-49ef-a726-0b275cc64da4.tmp"}
+{"ts":1795312862501,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312862505,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-sp8Cjt\\data\\uploads\\38af9fd3-16ef-49ef-a726-0b275cc64da4.tmp"}
+{"ts":1795312862509,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-sp8Cjt\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312862510,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios missing (167.8371ms)
+{"ts":1795312862669,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-RnIdic\\data\\uploads\\5cd8fcbd-a679-4b05-a492-bce6cdb41a40.tmp"}
+{"ts":1795312862670,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312862678,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-RnIdic\\data\\uploads\\5cd8fcbd-a679-4b05-a492-bce6cdb41a40.tmp"}
+{"ts":1795312862683,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-RnIdic\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312862684,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios size (107.8911ms)
+{"ts":1795312862779,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-MV7YsC\\data\\uploads\\1892e9c5-cfa9-4bfe-ab06-74f3beeaae3c.tmp"}
+{"ts":1795312862780,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312862785,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-MV7YsC\\data\\uploads\\1892e9c5-cfa9-4bfe-ab06-74f3beeaae3c.tmp"}
+{"ts":1795312862791,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-MV7YsC\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312862793,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios key (110.1952ms)
+{"ts":1795312862902,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ja3oEy\\data\\uploads\\a794bea4-4aed-40cf-985c-fa42f4ff0d7e.tmp"}
+{"ts":1795312862902,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312862906,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ja3oEy\\data\\uploads\\a794bea4-4aed-40cf-985c-fa42f4ff0d7e.tmp"}
+{"ts":1795312862911,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ja3oEy\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312862913,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios name (124.6759ms)
+{"ts":1795312863033,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-S4xLu9\\data\\uploads\\2218ca30-6cdf-4c60-8143-d351115d7b40.tmp"}
+{"ts":1795312863033,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312863038,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-S4xLu9\\data\\uploads\\2218ca30-6cdf-4c60-8143-d351115d7b40.tmp"}
+{"ts":1795312863042,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-S4xLu9\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312863044,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios hardlink (124.4236ms)
+Ô£û matching validators cannot bypass deleted/missing/corrupt/unsafe ROM or BIOS checks (1512.1741ms)
+{"ts":1795312863159,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-APRmAN\\data\\uploads\\811eb2a4-fa35-46c5-a0b0-281cb5f1a2c3.tmp"}
+{"ts":1795312863159,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312863165,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-APRmAN\\data\\uploads\\811eb2a4-fa35-46c5-a0b0-281cb5f1a2c3.tmp"}
+{"ts":1795312863170,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-APRmAN\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312863172,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û asset errors after preparing success headers clear validators and close handles (137.718ms)
+{"ts":1795312863299,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-MAlOuk\\data\\uploads\\6c2407a0-e2e1-4004-a841-2b1c786a76ad.tmp"}
+{"ts":1795312863299,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312863305,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-MAlOuk\\data\\uploads\\6c2407a0-e2e1-4004-a841-2b1c786a76ad.tmp"}
+{"ts":1795312863311,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-MAlOuk\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312863312,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û asynchronous asset stream failures before the first byte cannot cache an error response (136.3049ms)
+{"ts":1795312863420,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-AIrLFs\\data\\uploads\\f7ffa3f4-8d3e-44e0-b149-d1ee32cd97f2.tmp"}
+{"ts":1795312863424,"upload":"staged","kind":"covers","fileName":"cover.png","size":98,"sha256":"dc90549fc3b952b7bd0b1c37e4ab4dd1119b4cc7f678da0928e0af67e0113b5b","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-AIrLFs\\data\\uploads\\886352c2-f823-427b-b83b-21fff034bb66.tmp"}
+{"ts":1795312863424,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312863431,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-AIrLFs\\data\\uploads\\f7ffa3f4-8d3e-44e0-b149-d1ee32cd97f2.tmp"}
+{"ts":1795312863436,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-AIrLFs\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312863441,"upload":"copied","kind":"covers","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-AIrLFs\\data\\covers\\nes\\7389f41f-3c55-47ee-be3e-052c356bf520.png"}
+{"ts":1795312863441,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û conditional headers do not make covers, redirects, metadata, accounts, saves or static ROM cacheable (125.3489ms)
+{"ts":1795312863543,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-h3IIZ8\\data\\uploads\\1bfba642-eb59-46f4-96e4-6c9db1a77c54.tmp"}
+{"ts":1795312863543,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312863548,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-h3IIZ8\\data\\uploads\\1bfba642-eb59-46f4-96e4-6c9db1a77c54.tmp"}
+{"ts":1795312863552,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-h3IIZ8\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312863554,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û every catalog mutation rejects guests, ordinary users and invalid CSRF before staging or changing records (108.1776ms)
+{"ts":1795312863716,"upload":"staged","kind":"bios","fileName":"boundary.bin","size":33554432,"sha256":"52add2982434ba9d672bcadcc5d614bbba837000cac29b8e53a849dc2618ed6c","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-LxxUNA\\data\\uploads\\6e7a15b9-ad2d-49ba-9e18-c65080a6e293.tmp"}
+{"ts":1795312863716,"upload":"start","kind":"bios","fileName":"boundary.bin","fileSize":33554432}
+{"ts":1795312863745,"upload":"copy-start","kind":"bios","fileName":"boundary.bin","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-LxxUNA\\data\\uploads\\6e7a15b9-ad2d-49ba-9e18-c65080a6e293.tmp"}
+{"ts":1795312863805,"upload":"copied","kind":"bios","fileName":"boundary.bin","size":33554432,"sha256":"52add2982434ba9d672bcadcc5d614bbba837000cac29b8e53a849dc2618ed6c","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-LxxUNA\\data\\bios\\nes\\boundary.bin"}
+{"ts":1795312863809,"upload":"failed","kind":"bios","fileName":"boundary.bin","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û BIOS accepts exactly 32 MiB with an independent checksum and concurrent duplicates publish only once (260.0024ms)
+{"ts":1795312863912,"upload":"failed","kind":"games","reason":"ENOSPC","message":"controlled mid-stream disk full"}
+{"ts":1795312863927,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-3n4szD\\data\\uploads\\9f7fe99b-e3cf-40f3-933b-a6e9b6e22d80.tmp"}
+{"ts":1795312863928,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312863932,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-3n4szD\\data\\uploads\\9f7fe99b-e3cf-40f3-933b-a6e9b6e22d80.tmp"}
+{"ts":1795312863937,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-3n4szD\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312863938,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+ÔûÂ disk-full after a partial staged write cleans the real staging file and permits a subsequent upload
+  Ô£û games (124.2049ms)
+{"ts":1795312864030,"upload":"failed","kind":"bios","reason":"ENOSPC","message":"controlled mid-stream disk full"}
+{"ts":1795312864045,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-GIfrSi\\data\\uploads\\b9505d36-8ba3-491d-bca8-6c6a7ead8520.tmp"}
+{"ts":1795312864045,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312864049,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-GIfrSi\\data\\uploads\\b9505d36-8ba3-491d-bca8-6c6a7ead8520.tmp"}
+{"ts":1795312864057,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-GIfrSi\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312864059,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios (121.4082ms)
+Ô£û disk-full after a partial staged write cleans the real staging file and permits a subsequent upload (246.4153ms)
+{"ts":1795312864161,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-R8mRhg\\data\\uploads\\1bb87c94-7dff-4e35-ac6f-a1106aae195b.tmp"}
+{"ts":1795312864166,"upload":"staged","kind":"covers","fileName":"cover.png","size":98,"sha256":"dc90549fc3b952b7bd0b1c37e4ab4dd1119b4cc7f678da0928e0af67e0113b5b","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-R8mRhg\\data\\uploads\\075e1140-cdcb-4c12-9432-c5fb3bb2a166.tmp"}
+{"ts":1795312864166,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312864173,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-R8mRhg\\data\\uploads\\1bb87c94-7dff-4e35-ac6f-a1106aae195b.tmp"}
+{"ts":1795312864181,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-R8mRhg\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312864186,"upload":"copied","kind":"covers","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-R8mRhg\\data\\covers\\nes\\abe7cc63-867f-4515-a9eb-cd74d5ed6ccb.png"}
+{"ts":1795312864186,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û HTTP assets reject substituted symlink/junction directories without exposing private save bytes (129.9477ms)
+{"ts":1795312864299,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-kXDr7j\\data\\uploads\\bc208536-aa4a-4009-8417-173b6c12c9e0.tmp"}
+{"ts":1795312864299,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312864303,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-kXDr7j\\data\\uploads\\bc208536-aa4a-4009-8417-173b6c12c9e0.tmp"}
+{"ts":1795312864308,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-kXDr7j\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312864309,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+ÔûÂ delete committed while an asset is opening blocks GET/HEAD and closes the already-open file handle
+  Ô£û games GET (141.8996ms)
+{"ts":1795312864444,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-0FhEZ6\\data\\uploads\\9563eb5d-85d7-45a6-8cd3-1d33c897eccb.tmp"}
+{"ts":1795312864445,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312864450,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-0FhEZ6\\data\\uploads\\9563eb5d-85d7-45a6-8cd3-1d33c897eccb.tmp"}
+{"ts":1795312864453,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-0FhEZ6\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312864454,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û games HEAD (129.3499ms)
+{"ts":1795312864558,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iaesWg\\data\\uploads\\d30af835-10a8-4911-ac29-2031a44a9854.tmp"}
+{"ts":1795312864558,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312864563,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iaesWg\\data\\uploads\\d30af835-10a8-4911-ac29-2031a44a9854.tmp"}
+{"ts":1795312864567,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iaesWg\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312864568,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios GET (109.6505ms)
+{"ts":1795312864661,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-X8DqGL\\data\\uploads\\c79288b3-25f5-4adc-9491-d500b792aa90.tmp"}
+{"ts":1795312864661,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312864666,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-X8DqGL\\data\\uploads\\c79288b3-25f5-4adc-9491-d500b792aa90.tmp"}
+{"ts":1795312864670,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-X8DqGL\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312864671,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios HEAD (107.0724ms)
+Ô£û delete committed while an asset is opening blocks GET/HEAD and closes the already-open file handle (489.1293ms)
+{"ts":1795312864766,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-FusIns\\data\\uploads\\87d24a83-6f65-4929-b7ba-83bb9bb4d481.tmp"}
+{"ts":1795312864766,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312864772,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-FusIns\\data\\uploads\\87d24a83-6f65-4929-b7ba-83bb9bb4d481.tmp"}
+{"ts":1795312864775,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-FusIns\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312864776,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+ÔûÂ a replaced storage reference while opening cannot validate the old ROM/BIOS handle
+  Ô£û games GET (91.4835ms)
+{"ts":1795312864856,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-6pNNkv\\data\\uploads\\01f0d419-3012-4983-a935-695ef7a66caa.tmp"}
+{"ts":1795312864857,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312864862,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-6pNNkv\\data\\uploads\\01f0d419-3012-4983-a935-695ef7a66caa.tmp"}
+{"ts":1795312864865,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-6pNNkv\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312864866,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û games HEAD (91.7227ms)
+{"ts":1795312864957,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iwWoy5\\data\\uploads\\398df885-9ed7-4fd2-9ecf-3c961944738e.tmp"}
+{"ts":1795312864957,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312864963,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iwWoy5\\data\\uploads\\398df885-9ed7-4fd2-9ecf-3c961944738e.tmp"}
+{"ts":1795312864966,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-iwWoy5\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312864967,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios GET (98.8741ms)
+{"ts":1795312865066,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-JxieJR\\data\\uploads\\10609650-162d-4a03-8bd2-86850061603f.tmp"}
+{"ts":1795312865066,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312865073,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-JxieJR\\data\\uploads\\10609650-162d-4a03-8bd2-86850061603f.tmp"}
+{"ts":1795312865076,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-JxieJR\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312865077,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£û bios HEAD (111.6537ms)
+Ô£û a replaced storage reference while opening cannot validate the old ROM/BIOS handle (394.8469ms)
+{"ts":1795312865173,"upload":"staged","kind":"games","fileName":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.nes","size":240,"sha256":"c58ca972f3ec14a512bf8a3de02a2c38e309187e27855118957ff68ce1f3a391","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-5HsP2J\\data\\uploads\\f19bc226-1c46-4193-a672-1cf5d5c9643e.tmp"}
+{"ts":1795312865173,"upload":"start","kind":"games","fileName":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.nes","fileSize":240}
+{"ts":1795312865180,"upload":"copy-start","kind":"games","fileName":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-5HsP2J\\data\\uploads\\f19bc226-1c46-4193-a672-1cf5d5c9643e.tmp"}
+{"ts":1795312865184,"upload":"copied","kind":"games","fileName":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.nes","size":240,"sha256":"c58ca972f3ec14a512bf8a3de02a2c38e309187e27855118957ff68ce1f3a391","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-5HsP2J\\data\\roms\\nes\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.nes"}
+{"ts":1795312865185,"upload":"failed","kind":"games","fileName":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û long and UTF-8 ROM/archive names remain downloadable within the documented basename limit (112.61ms)
+{"ts":1795312865279,"upload":"staged","kind":"games","fileName":"Zebra.zip","size":5,"sha256":"459bed2926d04bcded44a8afc5be9567aafd72d7e865775c5f386a72d7ee7c7f","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZKZnKR\\data\\uploads\\fe48d377-6174-4b14-a6db-e6c645245594.tmp"}
+{"ts":1795312865279,"upload":"start","kind":"games","fileName":"Zebra.zip","fileSize":5}
+{"ts":1795312865286,"upload":"copy-start","kind":"games","fileName":"Zebra.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZKZnKR\\data\\uploads\\fe48d377-6174-4b14-a6db-e6c645245594.tmp"}
+{"ts":1795312865290,"upload":"copied","kind":"games","fileName":"Zebra.zip","size":5,"sha256":"459bed2926d04bcded44a8afc5be9567aafd72d7e865775c5f386a72d7ee7c7f","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZKZnKR\\data\\roms\\nes\\Zebra.zip"}
+{"ts":1795312865291,"upload":"failed","kind":"games","fileName":"Zebra.zip","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û public/admin catalog pagination, literal search, sorting and status are bounded SQL queries (104.0843ms)
+Ô£ö admin/session/CSRF guards reject before any staging or reservation and keep account body limits (88.3114ms)
+{"ts":1795312865480,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-DCIIVp\\data\\uploads\\5b2091a9-a41e-49fa-9d2e-bf6dc8a636fe.tmp"}
+{"ts":1795312865480,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312865486,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-DCIIVp\\data\\uploads\\5b2091a9-a41e-49fa-9d2e-bf6dc8a636fe.tmp"}
+{"ts":1795312865489,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-DCIIVp\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312865491,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"unknown","message":"Akses ini hanya untuk admin."}
+ÔûÂ role revocation and session expiry/logout during finalization cannot commit a catalog entry
+  Ô£ö role (114.0402ms)
+{"ts":1795312865594,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-WJWXPf\\data\\uploads\\9da7c898-f71b-44b0-aa22-c3b30c1c7dfe.tmp"}
+{"ts":1795312865594,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312865600,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-WJWXPf\\data\\uploads\\9da7c898-f71b-44b0-aa22-c3b30c1c7dfe.tmp"}
+{"ts":1795312865602,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-WJWXPf\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312865605,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"unknown","message":"Sesi berakhir. Silakan masuk lagi."}
+  Ô£ö expiry (112.8134ms)
+{"ts":1795312865690,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-7EBVJp\\data\\uploads\\8ccab715-f616-45a9-80f6-2fd551116ca4.tmp"}
+{"ts":1795312865691,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312865697,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-7EBVJp\\data\\uploads\\8ccab715-f616-45a9-80f6-2fd551116ca4.tmp"}
+{"ts":1795312865700,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-7EBVJp\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312865702,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"unknown","message":"Sesi berakhir. Silakan masuk lagi."}
+  Ô£ö logout (98.0256ms)
+Ô£ö role revocation and session expiry/logout during finalization cannot commit a catalog entry (325.6534ms)
+{"ts":1795312865793,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-4TwATh\\data\\uploads\\b351f52a-2f59-412a-9780-488e772235f2.tmp"}
+{"ts":1795312865794,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312865803,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-4TwATh\\data\\uploads\\b351f52a-2f59-412a-9780-488e772235f2.tmp"}
+{"ts":1795312865805,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-4TwATh\\data\\uploads\\31063a46-8c77-4c10-a7fe-d9e4038d6e62.tmp"}
+{"ts":1795312865806,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312865806,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-4TwATh\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312865808,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+{"ts":1795312865814,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"CATALOG_FILENAME_CONFLICT","message":"Nama berkas sudah dipakai pada platform ini. Ganti nama berkas sebelum upload; berkas lama tidak ditimpa."}
+Ô£û duplicate uploads, tombstone restoration and metadata/cover edits preserve game identity and saves (105.3112ms)
+{"ts":1795312865895,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-40gqw9\\data\\uploads\\cd4ac3e7-616f-46de-afc1-f6d50bc00b49.tmp"}
+{"ts":1795312865895,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312865901,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-40gqw9\\data\\uploads\\cd4ac3e7-616f-46de-afc1-f6d50bc00b49.tmp"}
+{"ts":1795312865905,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-40gqw9\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312865907,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û BIOS supports multiple choices, immutable firmware names, deletion and same-ID restoration (100.1747ms)
+{"ts":1795312865993,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\6eff5418-1777-4913-a249-0732e0c21de8.tmp"}
+{"ts":1795312865994,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312865994,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"Field title tidak valid atau terlalu panjang."}
+{"ts":1795312866008,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\42f9c474-a4a9-43fe-b77c-6c73c623c859.tmp"}
+{"ts":1795312866008,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312866008,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"Field title tidak valid atau terlalu panjang."}
+{"ts":1795312866022,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\cb288c8e-c6e5-436e-b5ea-0ac957affd94.tmp"}
+{"ts":1795312866022,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312866022,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"Field description tidak valid atau terlalu panjang."}
+{"ts":1795312866036,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\5baebac1-2cd0-4484-806f-357490ce73c4.tmp"}
+{"ts":1795312866036,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312866036,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"Console tidak didukung."}
+{"ts":1795312866049,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\fe534685-0b28-46bc-af86-6dffa87fade4.tmp"}
+{"ts":1795312866049,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312866050,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"Field metadata tidak dikenal atau tidak dapat diubah."}
+{"ts":1795312866063,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\79e634fe-bf30-4dba-bead-20f3a0b7e72a.tmp"}
+{"ts":1795312866063,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312866063,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"Field metadata tidak dikenal atau tidak dapat diubah."}
+{"ts":1795312866077,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\6a78a2eb-5150-47dd-9738-4bd2c01fda4d.tmp"}
+{"ts":1795312866077,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312866077,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"Field metadata tidak dikenal atau tidak dapat diubah."}
+{"ts":1795312866090,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\fad88c07-711c-47b9-88ba-729275d4a4b0.tmp"}
+{"ts":1795312866090,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312866090,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"ID pemulihan tidak valid."}
+{"ts":1795312866100,"upload":"failed","kind":"games","reason":"INVALID_CATALOG","message":"Berkas ROM/BIOS wajib dipilih."}
+{"ts":1795312866109,"upload":"failed","kind":"games","reason":"CATALOG_EMPTY","message":"Berkas katalog kosong."}
+{"ts":1795312866120,"upload":"staged","kind":"games","fileName":"../escape.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\27062df8-a065-48cf-9c25-d6f7688bcf8f.tmp"}
+{"ts":1795312866120,"upload":"start","kind":"games","fileName":"../escape.nes","fileSize":33}
+{"ts":1795312866120,"upload":"failed","kind":"games","fileName":"../escape.nes","reason":"INVALID_CATALOG","message":"Nama berkas harus berupa basename yang aman, maksimum 240 karakter dan 255 byte UTF-8."}
+{"ts":1795312866135,"upload":"staged","kind":"games","fileName":"NUL.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\9980dcc2-fc5a-4504-bef1-abff1bc3a4ed.tmp"}
+{"ts":1795312866135,"upload":"start","kind":"games","fileName":"NUL.nes","fileSize":33}
+{"ts":1795312866135,"upload":"failed","kind":"games","fileName":"NUL.nes","reason":"INVALID_CATALOG","message":"Nama berkas harus berupa basename yang aman, maksimum 240 karakter dan 255 byte UTF-8."}
+{"ts":1795312866147,"upload":"staged","kind":"games","fileName":"wrong.exe","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\8d2cf886-b208-479e-89de-de06d80b6ae8.tmp"}
+{"ts":1795312866147,"upload":"start","kind":"games","fileName":"wrong.exe","fileSize":33}
+{"ts":1795312866147,"upload":"failed","kind":"games","fileName":"wrong.exe","reason":"INVALID_CATALOG","message":"Format ROM tidak sesuai console."}
+{"ts":1795312866157,"upload":"failed","kind":"games","reason":"INVALID_CATALOG","message":"Bagian berkas tidak dikenal atau berulang."}
+{"ts":1795312866166,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\87cdaa20-98b4-4d50-8c18-940a0f1119c1.tmp"}
+{"ts":1795312866166,"upload":"failed","kind":"games","reason":"INVALID_CATALOG","message":"Bagian berkas tidak dikenal atau berulang."}
+{"ts":1795312866175,"upload":"failed","kind":"games","reason":"INVALID_CATALOG","message":"Field multipart berulang, terpotong, atau tidak valid."}
+{"ts":1795312866184,"upload":"staged","kind":"bios","fileName":"boot.exe","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\407fa6b9-c7b1-4e86-a5e2-94f3f9cf2124.tmp"}
+{"ts":1795312866184,"upload":"start","kind":"bios","fileName":"boot.exe","fileSize":33}
+{"ts":1795312866184,"upload":"failed","kind":"bios","fileName":"boot.exe","reason":"INVALID_CATALOG","message":"Format BIOS tidak didukung."}
+{"ts":1795312866199,"upload":"staged","kind":"bios","fileName":"two words.bin","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\62e4236a-52da-438d-af97-6442071a2cae.tmp"}
+{"ts":1795312866199,"upload":"start","kind":"bios","fileName":"two words.bin","fileSize":33}
+{"ts":1795312866199,"upload":"failed","kind":"bios","fileName":"two words.bin","reason":"INVALID_CATALOG","message":"Nama BIOS raw hanya boleh huruf ASCII, angka, titik, garis bawah, dan tanda minus."}
+{"ts":1795312866213,"upload":"staged","kind":"bios","fileName":"boot%20.bin","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\37543e40-9422-4dba-9d61-ca265f3f0158.tmp"}
+{"ts":1795312866213,"upload":"start","kind":"bios","fileName":"boot%20.bin","fileSize":33}
+{"ts":1795312866213,"upload":"failed","kind":"bios","fileName":"boot%20.bin","reason":"INVALID_CATALOG","message":"Nama BIOS raw hanya boleh huruf ASCII, angka, titik, garis bawah, dan tanda minus."}
+{"ts":1795312866226,"upload":"staged","kind":"bios","fileName":"../boot.bin","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-KJw4JZ\\data\\uploads\\710b4f25-1483-4a8b-9813-bcbb500ae07b.tmp"}
+{"ts":1795312866226,"upload":"start","kind":"bios","fileName":"../boot.bin","fileSize":33}
+{"ts":1795312866226,"upload":"failed","kind":"bios","fileName":"../boot.bin","reason":"INVALID_CATALOG","message":"Nama berkas harus berupa basename yang aman, maksimum 240 karakter dan 255 byte UTF-8."}
+Ô£ö multipart rejects missing, empty, excess, duplicate and unsafe files/metadata without publishing (327.9281ms)
+{"ts":1795312866781,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\49ef03a7-364b-4470-82d5-7549b71c30ac.tmp"}
+{"ts":1795312866789,"upload":"staged","kind":"covers","fileName":"cover.png","size":46,"sha256":"8d9b4b794affc5daf4eafa12e0c6294ab31aaeed330886145676bd6b832e8b98","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\9c027e6b-97e3-404d-8846-8a80c67f8558.tmp"}
+{"ts":1795312866790,"upload":"start","kind":"games","fileName":"x.nes","fileSize":33}
+{"ts":1795312866809,"upload":"failed","kind":"games","fileName":"x.nes","reason":"INVALID_CATALOG","message":"Cover harus PNG/JPEG/WebP valid, tidak beranimasi, maksimum 4096 ├ù 4096 piksel."}
+{"ts":1795312866824,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\3086ec59-4a24-4c47-b847-def0b3a95488.tmp"}
+{"ts":1795312866829,"upload":"staged","kind":"covers","fileName":"cover.png","size":16,"sha256":"51a8dfcc734d6b9323f43867f529b620c11028e0fb0c7ebcbc3a3db9506a3a9d","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\e5cd53c5-ff54-4bf9-9fec-04b6c62f1b4e.tmp"}
+{"ts":1795312866829,"upload":"start","kind":"games","fileName":"x.nes","fileSize":33}
+{"ts":1795312866831,"upload":"failed","kind":"games","fileName":"x.nes","reason":"INVALID_CATALOG","message":"Cover harus PNG/JPEG/WebP valid, tidak beranimasi, maksimum 4096 ├ù 4096 piksel."}
+{"ts":1795312866845,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\c3bfbd3b-ea5c-4f40-bd74-cda98466ef91.tmp"}
+{"ts":1795312866848,"upload":"staged","kind":"covers","fileName":"cover.png","size":30,"sha256":"8dabe5eff8ce69c2faeee49fde82a7b790cf71280503091bee4c8f0c4b9b2c14","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\225add42-f595-4265-a1e4-48ddad4dc2cb.tmp"}
+{"ts":1795312866848,"upload":"start","kind":"games","fileName":"x.nes","fileSize":33}
+{"ts":1795312866852,"upload":"failed","kind":"games","fileName":"x.nes","reason":"INVALID_CATALOG","message":"Cover harus PNG/JPEG/WebP valid, tidak beranimasi, maksimum 4096 ├ù 4096 piksel."}
+{"ts":1795312866865,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\d488ae2f-bc88-4a45-a3da-d5161a58bec5.tmp"}
+{"ts":1795312866868,"upload":"staged","kind":"covers","fileName":"cover.png","size":113,"sha256":"078ca74e27894b16d18b0939c9598af53a715483838a5423c2f8e0dbcd00c177","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\dfa55e1f-6fec-4d95-aa07-e2d0a16cf600.tmp"}
+{"ts":1795312866869,"upload":"start","kind":"games","fileName":"x.nes","fileSize":33}
+{"ts":1795312866871,"upload":"failed","kind":"games","fileName":"x.nes","reason":"INVALID_CATALOG","message":"Cover harus PNG/JPEG/WebP valid, tidak beranimasi, maksimum 4096 ├ù 4096 piksel."}
+{"ts":1795312866885,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\78441f53-7f11-4455-86dc-db28f4152985.tmp"}
+{"ts":1795312866888,"upload":"staged","kind":"covers","fileName":"cover.png","size":206,"sha256":"ce622c4e6c0a52d41165b7850fc8e6612adbc6829086762a2ef18ee4e5487ed2","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\5e1c57bb-973c-4ebf-8e0e-ccd59ce22b12.tmp"}
+{"ts":1795312866888,"upload":"start","kind":"games","fileName":"x.nes","fileSize":33}
+{"ts":1795312866890,"upload":"failed","kind":"games","fileName":"x.nes","reason":"INVALID_CATALOG","message":"Cover harus PNG/JPEG/WebP valid, tidak beranimasi, maksimum 4096 ├ù 4096 piksel."}
+{"ts":1795312866912,"upload":"staged","kind":"games","fileName":"jpeg.nes","size":4,"sha256":"41e5787e9f28562d07b891b1816b492309d646c0f2829743fa4963a9f9cc1d61","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\2bed587d-9bf9-4d14-9c3e-b39e4c974930.tmp"}
+{"ts":1795312866917,"upload":"staged","kind":"covers","fileName":"cover.bin","size":269,"sha256":"cd22213a01b023268abdb37eb9f62b37291248bdda4c9ea55c18de1c14b665b2","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\4896ff3f-43db-4a73-ae7e-e8492a1f85a7.tmp"}
+{"ts":1795312866917,"upload":"start","kind":"games","fileName":"jpeg.nes","fileSize":4}
+{"ts":1795312866930,"upload":"copy-start","kind":"games","fileName":"jpeg.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\uploads\\2bed587d-9bf9-4d14-9c3e-b39e4c974930.tmp"}
+{"ts":1795312866934,"upload":"copied","kind":"games","fileName":"jpeg.nes","size":4,"sha256":"41e5787e9f28562d07b891b1816b492309d646c0f2829743fa4963a9f9cc1d61","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\roms\\nes\\jpeg.nes"}
+{"ts":1795312866939,"upload":"copied","kind":"covers","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9JamoW\\data\\covers\\nes\\bec11eac-385d-425c-a22f-a8412481b512.jpeg"}
+{"ts":1795312866939,"upload":"failed","kind":"games","fileName":"jpeg.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û covers require a complete bounded raster decode; MIME and filename do not establish image validity (702.4025ms)
+{"ts":1795312867023,"upload":"failed","kind":"games","reason":"CATALOG_NOT_FOUND","message":"Entri katalog tidak ditemukan."}
+{"ts":1795312867028,"upload":"failed","kind":"games","reason":"CATALOG_NOT_FOUND","message":"Entri katalog tidak ditemukan."}
+{"ts":1795312867034,"upload":"failed","kind":"games","reason":"unknown","message":"Sesi berakhir. Silakan masuk lagi."}
+Ô£ö failed multipart PATCH admission and session revocation before the handler do not leak reservations (88.9598ms)
+{"ts":1795312867116,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-g4QBMi\\data\\uploads\\c80d4b26-e5bc-47cd-9b4c-d2064e448b78.tmp"}
+{"ts":1795312867119,"upload":"failed","kind":"games","reason":"UPLOAD_TOO_LARGE","message":"Upload melebihi batas ukuran atau jumlah bagian yang diizinkan."}
+{"ts":1795312867135,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-g4QBMi\\data\\uploads\\b2cc450c-8b3e-4f1e-9496-6ea93add8698.tmp"}
+{"ts":1795312867138,"upload":"staged","kind":"covers","fileName":"x.png","size":98,"sha256":"dc90549fc3b952b7bd0b1c37e4ab4dd1119b4cc7f678da0928e0af67e0113b5b","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-g4QBMi\\data\\uploads\\07e4d31d-26e9-45b0-ad1c-14c43e4eab78.tmp"}
+{"ts":1795312867138,"upload":"failed","kind":"games","reason":"FST_FILES_LIMIT","message":"reach files limit"}
+{"ts":1795312867150,"upload":"failed","kind":"games","reason":"FST_FIELDS_LIMIT","message":"reach fields limit"}
+Ô£ö multipart bounds cover bytes, duplicate scalar fields, parser fields/files, and missing boundaries (114.5968ms)
+{"ts":1795312867304,"upload":"staged","kind":"bios","fileName":"boot.bin","size":33554432,"sha256":"83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ncwhxS\\data\\uploads\\62e60427-8f6c-47e2-8f47-9b1342181b37.tmp"}
+{"ts":1795312867304,"upload":"failed","kind":"bios","reason":"UPLOAD_TOO_LARGE","message":"Upload melebihi batas ukuran atau jumlah bagian yang diizinkan."}
+{"ts":1795312867319,"upload":"failed","kind":"games","reason":"ERR_STREAM_PREMATURE_CLOSE","message":"Premature close"}
+Ô£ö upload size/part bounds and incomplete multipart cannot publish truncated bytes (179.8475ms)
+{"ts":1795312867408,"upload":"failed","kind":"games","reason":"ENOSPC","message":"controlled disk full"}
+ÔûÂ controlled disk-full, rename and database failures never leave active partial entries
+  Ô£ö disk (79.7548ms)
+{"ts":1795312867506,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Et9wlk\\data\\uploads\\3ec25011-d79c-4f3b-bb16-c0b66cf14b79.tmp"}
+{"ts":1795312867511,"upload":"staged","kind":"covers","fileName":"x.png","size":98,"sha256":"dc90549fc3b952b7bd0b1c37e4ab4dd1119b4cc7f678da0928e0af67e0113b5b","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Et9wlk\\data\\uploads\\9c7a6d8e-fd91-4904-8287-e12fec319998.tmp"}
+{"ts":1795312867511,"upload":"start","kind":"games","fileName":"x.nes","fileSize":33}
+{"ts":1795312867517,"upload":"failed","kind":"games","fileName":"x.nes","reason":"EACCES","message":"controlled rename failure"}
+  Ô£ö rename (115.7132ms)
+{"ts":1795312867620,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-56Behl\\data\\uploads\\d59340d1-b307-4fb7-ada1-b3d28ebeb827.tmp"}
+{"ts":1795312867623,"upload":"staged","kind":"covers","fileName":"x.png","size":98,"sha256":"dc90549fc3b952b7bd0b1c37e4ab4dd1119b4cc7f678da0928e0af67e0113b5b","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-56Behl\\data\\uploads\\d257d65e-c34f-4c2f-829a-ff9c453ae81f.tmp"}
+{"ts":1795312867623,"upload":"start","kind":"games","fileName":"x.nes","fileSize":33}
+{"ts":1795312867633,"upload":"copy-start","kind":"games","fileName":"x.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-56Behl\\data\\uploads\\d59340d1-b307-4fb7-ada1-b3d28ebeb827.tmp"}
+{"ts":1795312867637,"upload":"copied","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-56Behl\\data\\roms\\nes\\x.nes"}
+{"ts":1795312867643,"upload":"copied","kind":"covers","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-56Behl\\data\\covers\\nes\\21d379fe-d01b-4613-8ca4-4b7b54fd70fa.png"}
+{"ts":1795312867643,"upload":"failed","kind":"games","fileName":"x.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+  Ô£ö database (130.6525ms)
+{"ts":1795312867748,"upload":"staged","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZAgkui\\data\\uploads\\7b15158e-72d0-4dd6-bffe-f03ea64a1d01.tmp"}
+{"ts":1795312867751,"upload":"staged","kind":"covers","fileName":"x.png","size":98,"sha256":"dc90549fc3b952b7bd0b1c37e4ab4dd1119b4cc7f678da0928e0af67e0113b5b","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZAgkui\\data\\uploads\\a947911a-341b-4f73-8772-1c1f6308f626.tmp"}
+{"ts":1795312867752,"upload":"start","kind":"games","fileName":"x.nes","fileSize":33}
+{"ts":1795312867767,"upload":"copy-start","kind":"games","fileName":"x.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZAgkui\\data\\uploads\\7b15158e-72d0-4dd6-bffe-f03ea64a1d01.tmp"}
+{"ts":1795312867770,"upload":"copied","kind":"games","fileName":"x.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZAgkui\\data\\roms\\nes\\x.nes"}
+{"ts":1795312867772,"upload":"failed","kind":"games","fileName":"x.nes","reason":"unknown","message":"controlled second promotion failure"}
+  Ô£ö second-promotion (136.0323ms)
+Ô£ö controlled disk-full, rename and database failures never leave active partial entries (463.1435ms)
+{"ts":1795312867887,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9SpiQg\\data\\uploads\\ff546423-539f-4415-923b-27bfe5b3c7cb.tmp"}
+{"ts":1795312867887,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312867895,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9SpiQg\\data\\uploads\\ff546423-539f-4415-923b-27bfe5b3c7cb.tmp"}
+{"ts":1795312867898,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-9SpiQg\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312867900,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û online cleanup retries after restart and never removes active references or another upload staging (105.7893ms)
+{"ts":1795312867983,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-PVa4kZ\\data\\uploads\\3eda8bf5-c43a-4633-ab09-2334a5d4b527.tmp"}
+{"ts":1795312867983,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312867989,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-PVa4kZ\\data\\uploads\\3eda8bf5-c43a-4633-ab09-2334a5d4b527.tmp"}
+{"ts":1795312867992,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-PVa4kZ\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312867993,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û delete and its persistent cleanup job roll back together if enqueueing fails (93.6896ms)
+Ô£ö shared reservations enforce cross-connection upload limits and include physical orphan/staging bytes in quota (530.428ms)
+{"ts":1795312868633,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vmJHDs\\data\\uploads\\2206dbd2-b127-4b97-ba73-a4e08dc4de31.tmp"}
+{"ts":1795312868634,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312868639,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vmJHDs\\data\\uploads\\2206dbd2-b127-4b97-ba73-a4e08dc4de31.tmp"}
+{"ts":1795312868642,"upload":"copied","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vmJHDs\\data\\roms\\nes\\fixture.nes"}
+{"ts":1795312868644,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û schema-9 migration preserves a populated schema-8 catalog, firmware names, sessions and assets (120.4222ms)
+{"ts":1795312868721,"upload":"staged","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-SDkJmJ\\data\\uploads\\d276ddee-7b48-4158-a209-2347017bd8b7.tmp"}
+{"ts":1795312868721,"upload":"start","kind":"bios","fileName":"disksys.rom","fileSize":33}
+{"ts":1795312868726,"upload":"copy-start","kind":"bios","fileName":"disksys.rom","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-SDkJmJ\\data\\uploads\\d276ddee-7b48-4158-a209-2347017bd8b7.tmp"}
+{"ts":1795312868729,"upload":"copied","kind":"bios","fileName":"disksys.rom","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-SDkJmJ\\data\\bios\\nes\\disksys.rom"}
+{"ts":1795312868730,"upload":"failed","kind":"bios","fileName":"disksys.rom","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û asset endpoints reject wrong/encoded traversal names, missing files and hardlinks without serving private data (87.8288ms)
+{"ts":1795312868886,"upload":"failed","kind":"games","reason":"INVALID_CATALOG","message":"Upload dibatalkan."}
+{"ts":1795312869941,"upload":"failed","kind":"games","reason":"INVALID_CATALOG","message":"Upload dibatalkan."}
+Ô£ö real HTTP aborted upload and route timeout release staging/reservations without publication (1236.3413ms)
+{"ts":1795312870061,"upload":"staged","kind":"games","fileName":"fixture.nes","size":33,"sha256":"f06f92c858e08e0eba79df57d88861cf9ac7d2c6e4ec8c21f87bb157f61cbd5a","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-u3hoGZ\\data\\uploads\\1ba9069f-4436-4300-b0e2-dcdecd2816c6.tmp"}
+{"ts":1795312870061,"upload":"start","kind":"games","fileName":"fixture.nes","fileSize":33}
+{"ts":1795312871471,"upload":"copy-start","kind":"games","fileName":"fixture.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-u3hoGZ\\data\\uploads\\1ba9069f-4436-4300-b0e2-dcdecd2816c6.tmp"}
+{"ts":1795312871475,"upload":"failed","kind":"games","fileName":"fixture.nes","reason":"INVALID_CATALOG","message":"Upload dibatalkan."}
+Ô£ö upload deadline also cancels finalization after the complete HTTP body has arrived (1530.4484ms)
+Ô£ö empty current catalogs preserve account/save backup behavior and include explicit zero counts (303.1495ms)
+{"ts":1795312860088,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Q1I5Je\\data\\uploads\\52188087-5cff-4707-8f1d-8cd58c2a2784.tmp"}
+{"ts":1795312860090,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Q1I5Je\\data\\roms\\nes\\fixture.zip"}
+Ô£û schema-19 catalog backup verifies before migration and adds availability without changing publications or accounts (75.4688ms)
+{"ts":1795312860163,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-jpvplx\\data\\uploads\\e5c50d36-7b63-43c4-ab1e-1f9bf881b4b2.tmp"}
+{"ts":1795312860165,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-jpvplx\\data\\roms\\nes\\fixture.zip"}
+Ô£û M5 backup normalizes provider gate only in snapshot and still accepts schema-12 backups before migration (77.4846ms)
+{"ts":1795312860240,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-kQwQpT\\data\\uploads\\689ff87f-61ba-4a81-9525-ac348de89445.tmp"}
+{"ts":1795312860243,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-kQwQpT\\data\\roms\\nes\\fixture.zip"}
+Ô£û schema-15 backup round-trips serial match provenance without changing catalog assets (72.1997ms)
+{"ts":1795312860311,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-eXKw38\\data\\uploads\\8a68a935-043d-4eb0-ad56-e4a24cc9fbc7.tmp"}
+{"ts":1795312860314,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-eXKw38\\data\\roms\\nes\\fixture.zip"}
+Ô£û schema-14 backups verify before migration, then migrate and accept serial provenance (72.4368ms)
+{"ts":1795312860385,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-K8Wxh0\\data\\uploads\\609cfcbe-3ba7-478b-8639-618e832f2dbf.tmp"}
+{"ts":1795312860391,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-K8Wxh0\\data\\roms\\nes\\fixture.zip"}
+Ô£û M6 format-2 schema-9 catalog backup verifies before migration and restores stable IDs without scan (77.8982ms)
+{"ts":1795312860464,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-u3EOvy\\data\\uploads\\e320b3c8-71e3-49fe-845a-8683e4691d1c.tmp"}
+{"ts":1795312860467,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-u3EOvy\\data\\roms\\nes\\fixture.zip"}
+Ô£û M6 format-2 schema-10 catalog backup verifies before migration and restores stable IDs without scan (74.0762ms)
+{"ts":1795312860536,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-gzZoUG\\data\\uploads\\5ade01d5-836a-4f5e-b2ab-1604c81b080e.tmp"}
+{"ts":1795312860538,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-gzZoUG\\data\\roms\\nes\\fixture.zip"}
+Ô£û M6 format-2 schema-11 catalog backup verifies before migration and restores stable IDs without scan (72.0956ms)
+{"ts":1795312860608,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-7R8FyO\\data\\uploads\\eebd65aa-92d3-4c20-90c9-a14d083d93b4.tmp"}
+{"ts":1795312860610,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-7R8FyO\\data\\roms\\nes\\fixture.zip"}
+Ô£û M6 format-2 schema-12 catalog backup verifies before migration and restores stable IDs without scan (69.9637ms)
+Ô£û M6 schema-9 verification rejects hidden newer metadata tables before restore (128.7611ms)
+Ô£û M6 schema-12 verification rejects hidden newer metadata tables before restore (143.7204ms)
+Ô£û M6 schema-10 verification rejects hidden newer job request columns (187.1564ms)
+Ô£û M6 schema-12 verification rejects hidden newer job request columns (251.0642ms)
+Ô£û M6 format-1 schema-9 backup cannot hide pending catalog cleanup (219.2043ms)
+{"ts":1795312861626,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-YlA7VS\\data\\uploads\\ea290c1c-3d29-43ca-89ce-2cd07ee9b765.tmp"}
+{"ts":1795312861631,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-YlA7VS\\data\\roms\\nes\\fixture.zip"}
+ÔûÂ metadata-only backups include active/deleted catalog metadata but deliberately exclude all catalog asset bytes and orphans
+  Ô£û games (98.6129ms)
+{"ts":1795312861740,"upload":"copy-start","kind":"bios","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-tN6r8G\\data\\uploads\\c654c7a4-51a3-440e-bcfa-bb6d3b7d6be7.tmp"}
+{"ts":1795312861743,"upload":"copied","kind":"bios","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-tN6r8G\\data\\bios\\nes\\fixture.zip"}
+  Ô£û bios (121.4559ms)
+{"ts":1795312861870,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-VW0qhS\\data\\uploads\\cb117d97-a286-404a-a2a3-a8093d565f15.tmp"}
+{"ts":1795312861874,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-VW0qhS\\data\\roms\\nes\\fixture.zip"}
+  Ô£û tombstone (130.445ms)
+{"ts":1795312861971,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vBV3Vp\\data\\uploads\\dc4ada5f-e3dd-4095-a993-a55b1fc411b4.tmp"}
+{"ts":1795312861975,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-vBV3Vp\\data\\roms\\nes\\fixture.zip"}
+  Ô£û metadata-only (94.9667ms)
+  Ô£ö orphan-game (644.7975ms)
+  Ô£ö orphan-bios (633.3644ms)
+  Ô£ö orphan-cover (618.1883ms)
+Ô£û metadata-only backups include active/deleted catalog metadata but deliberately exclude all catalog asset bytes and orphans (2343.7369ms)
+Ô£ö schema-7 backups verify and restore without source migration; application upgrades restored data only (485.7829ms)
+Ô£û legacy format 1 cannot disguise populated catalog metadata; schema and excluded-assets declarations are verified (185.7944ms)
+Ô£û schema-8 empty backups verify/restore without migration or ignoring new coordination tables (377.9261ms)
+Ô£ö metadata backup drops stale coordination only in its snapshot, without changing the source or copying staging (339.9909ms)
+{"ts":1795312865371,"upload":"copy-start","kind":"games","fileName":"original.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-I9K4pA\\data\\uploads\\54242910-130d-4131-9df7-a53104eb3a4f.tmp"}
+{"ts":1795312865375,"upload":"copied","kind":"games","fileName":"original.nes","size":24,"sha256":"de49906d4391021a1c4bf8d213d51cdf4c3e31b42970347f8f8153a266b0fc2c","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-I9K4pA\\data\\roms\\nes\\original.nes"}
+{"ts":1795312865380,"upload":"copied","kind":"covers","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-I9K4pA\\data\\covers\\nes\\dffdc9be-00d6-42b5-84e8-84e3502866da.png"}
+Ô£û restoring catalog metadata keeps save IDs and cover references; explicit matching uploads repair missing active files without replacing healthy files (115.9122ms)
+{"ts":1795312865467,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-uQA95x\\data\\uploads\\c9812098-ba35-4369-afa6-9c245e6a44ad.tmp"}
+{"ts":1795312865475,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-uQA95x\\data\\roms\\nes\\fixture.zip"}
+Ô£û format 2 requires its explicit scope, refuses injected asset files and validates metadata paths even though assets are excluded (88.2572ms)
+{"ts":1795312865561,"upload":"copy-start","kind":"games","fileName":"fixture.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-WgkSv5\\data\\uploads\\abf32443-4635-44c2-95b1-8aa326460070.tmp"}
+{"ts":1795312865566,"upload":"copied","kind":"games","fileName":"fixture.zip","size":10,"sha256":"4be66ea6f5222861df37e88d4635bffb99e183435f79fba13055b835b5dc420b","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-WgkSv5\\data\\roms\\nes\\fixture.zip"}
+Ô£û concurrent repairs of one missing active asset publish exactly once and cannot overwrite a healthy or unsafe file (95.3966ms)
+Ô£û metadata inspection is finalized before a multi-page native SQLite backup under forced garbage collection (70.2303ms)
+Ô£û public catalog parsing is distinct from saved metadata and preserves 200-character titles without raising saved-list limits (4.6373ms)
+Ô£û public catalog consumes every metadata page, keeps hashes/names and never reads asset bytes (17.5863ms)
+Ô£û incomplete, duplicate or changing pagination fails visibly rather than silently hiding catalog entries (2.4193ms)
+Ô£ö built-in IDs win merging and search/filter/sort do not change game identity (8.1164ms)
+Ô£û metadata refresh rejects deleted entries, HTML fallbacks and mismatched identities; request cancellation is retained (0.2387ms)
+{"ts":1795312860948,"scan":"started","jobId":"126da7f7-3c4b-4db7-a58a-5ff500a24cb1","actorId":"85f8ee9a-cfca-49ef-8816-4ad224077912","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312860954,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312860956,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312860964,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û external ROM/BIOS scan serves exact bytes without copying, preserves IDs on repeat/restart and exposes no absolute paths (1275.422ms)
+{"ts":1795312861099,"scan":"started","jobId":"1e3d3a57-f906-4d6c-af33-ec0b162c8d52","actorId":"74107191-defd-4f14-a588-dd6bce69768e","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312861104,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312861107,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312861113,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û external source cannot be deleted by API, cleanup or recovery; uploads and metadata remain internal (142.3318ms)
+{"ts":1795312861272,"scan":"started","jobId":"39ebd4d3-ce11-4071-bc46-fd186d55dc95","actorId":"da96e2ee-6a42-4430-974e-51015937652a","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312861278,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312861280,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312861287,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û external changes never receive stale ETags; same bytes can refresh and missing/renamed files retain ID/metadata (170.0866ms)
+{"ts":1795312861432,"scan":"started","jobId":"5df6ebc9-3dc7-4984-83cd-289db15106b3","actorId":"c7d30fae-95f1-4fa3-9d34-ff52058909f3","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312861438,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312861440,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312861448,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+{"ts":1795312861467,"upload":"copy-start","kind":"games","fileName":"internal.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-T5I08Y\\data\\uploads\\ce9e6015-23f7-46d1-807e-87da63231e60.tmp"}
+{"ts":1795312861473,"upload":"copied","kind":"games","fileName":"internal.nes","size":15,"sha256":"e3a9657c46f203e8373bc3d4c28ee261231de385b6780813d525b643afb55e6d","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-T5I08Y\\data\\roms\\nes\\internal.nes"}
+Ô£û readonly scan reconciles ROM/BIOS availability without modifying sources or internal uploads (179.2008ms)
+{"ts":1795312861589,"scan":"started","jobId":"dc01669a-15ab-4c03-b34d-c1c0e0bb2e34","actorId":"bf760ce0-d7e2-43d0-8591-c5de92f71e17","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312861601,"scan":"disk-check","physicalBytes":25,"usageWarning":""}
+{"ts":1795312861604,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312861610,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+{"ts":1795312861633,"scan":"started","jobId":"d8fb860c-78d1-491a-8ec8-fd5281c8d70e","actorId":"bf760ce0-d7e2-43d0-8591-c5de92f71e17","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312861644,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312861646,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312861646,"scan":"enumerated","kind":"games","platform":"nes","discovered":0}
+{"ts":1795312861651,"scan":"enumerating","kind":"bios","platform":"nes"}
+{"ts":1795312861651,"scan":"enumerated","kind":"bios","platform":"nes","discovered":0}
+{"ts":1795312861655,"scan":"completed","totalDiscovered":0,"added":0,"skipped":0,"problems":0,"metadataQueued":0,"durationMs":23}
+Ô£û shared scan reconciles ROM/BIOS availability without modifying sources or internal uploads (180.5643ms)
+{"ts":1795312861784,"scan":"started","jobId":"5cdf7c83-c9ee-4f50-ae3c-a0820e2a1831","actorId":"2af76bc1-b003-4570-a64b-33b65fda0560","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312861790,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312861791,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312861796,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+{"ts":1795312862048,"scan":"started","jobId":"b1b90d32-ebce-487f-96b8-e6bb42f08156","actorId":"2af76bc1-b003-4570-a64b-33b65fda0560","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312862053,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312862055,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312862060,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û external backup excludes source paths/files; rescan after restore reconnects exact bytes to old IDs (422.351ms)
+{"ts":1795312862184,"scan":"started","jobId":"911346e4-5d5a-4085-9f3e-3c40229b6b61","actorId":"902e4b82-1b5c-419a-a52d-cbf2b6a52a85","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312862188,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312862190,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312862196,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û external ROM survives ctime shift after simulated remount; GET/HEAD/304/admin work without rescan (121.3326ms)
+{"ts":1795312862296,"scan":"started","jobId":"0b485cfc-caaf-467e-a42b-5dc7000a73f0","actorId":"e286459e-033f-4c4e-a116-9cad80341119","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312862304,"scan":"disk-check","physicalBytes":14,"usageWarning":""}
+{"ts":1795312862306,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312862311,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û external ROM survives ctime shift in shared mode; deletion still works (135.6841ms)
+Ô£ö external roots reject unsafe/overlapping paths and do not create missing sources (127.6629ms)
+{"ts":1795312862637,"scan":"started","jobId":"1190a285-3724-442f-ae49-04bff1fcd5c9","actorId":"b14a9ca7-387f-4f51-8084-3a4a577e4f3c","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312862641,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312862643,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312862650,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û external symlinks and nested directories are not followed (196.1581ms)
+{"ts":1795312862764,"upload":"copy-start","kind":"games","fileName":"existing.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-70CMw7\\data\\uploads\\5379cf1b-821e-4fee-bd0a-659ced6a29c6.tmp"}
+{"ts":1795312862768,"upload":"copied","kind":"games","fileName":"existing.nes","size":15,"sha256":"a4c26e2795b7b2a5b172d23d58858a9838bf98b93bff0ffda66c833f1fe6bfcf","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-70CMw7\\data\\roms\\nes\\existing.nes"}
+Ô£û schema-16 catalogs migrate without changing existing games or account/session identity (105.8414ms)
+{"ts":1795312862877,"scan":"started","jobId":"990f9ceb-2e1c-444d-9594-d05f62c7afe5","actorId":"e834da66-669d-495c-b59f-499a9dd86388","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312862882,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312862884,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312862889,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û schema-16 metadata backups still verify and restore before migration (145.8421ms)
+{"ts":1795312863028,"scan":"started","jobId":"11e2b670-2864-40db-865d-93b6d294dae4","actorId":"a1bcd3da-8730-46c8-8bf8-dc2d0739b511","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312863036,"scan":"disk-check","physicalBytes":9,"usageWarning":""}
+{"ts":1795312863037,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312863042,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û shared uploads and scans use the SAME ROM/BIOS folders; deleting either removes the physical source (138.4994ms)
+{"ts":1795312863169,"upload":"staged","kind":"games","fileName":"delete-in-romm.nes","size":13,"sha256":"c61a0c66db6c5daed9e84243527a920d9c77f07cc38dfdb77653c24d04644a34","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZPD4qz\\data\\uploads\\62760d7f-636c-4af4-ae71-fd79a30ffb1b.tmp"}
+{"ts":1795312863169,"upload":"start","kind":"games","fileName":"delete-in-romm.nes","fileSize":13}
+{"ts":1795312863175,"upload":"copy-start","kind":"games","fileName":"delete-in-romm.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZPD4qz\\data\\uploads\\62760d7f-636c-4af4-ae71-fd79a30ffb1b.tmp"}
+{"ts":1795312863180,"upload":"copied","kind":"games","fileName":"delete-in-romm.nes","size":13,"sha256":"c61a0c66db6c5daed9e84243527a920d9c77f07cc38dfdb77653c24d04644a34","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-ZPD4qz\\external-roms\\nes\\delete-in-romm.nes"}
+{"ts":1795312863181,"upload":"failed","kind":"games","fileName":"delete-in-romm.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û RomM deletion is immediately unavailable to GET/HEAD, while missing IDs and user data survive scan/restart (135.0458ms)
+{"ts":1795312863318,"upload":"staged","kind":"games","fileName":"Existing.nes","size":15,"sha256":"538a741c622733afe147819e939d82cc071edfbeb3eb49ed701a55975ac288b3","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Zi8MSq\\data\\uploads\\1afa4024-a01a-4881-8e4e-d9c220d55efa.tmp"}
+{"ts":1795312863319,"upload":"start","kind":"games","fileName":"Existing.nes","fileSize":15}
+{"ts":1795312863322,"upload":"failed","kind":"games","fileName":"Existing.nes","reason":"CATALOG_FILENAME_CONFLICT","message":"Nama berkas sudah ada di folder bersama; berkas sumber tidak ditimpa."}
+{"ts":1795312863342,"upload":"staged","kind":"games","fileName":"existing.nes","size":15,"sha256":"538a741c622733afe147819e939d82cc071edfbeb3eb49ed701a55975ac288b3","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Zi8MSq\\data\\uploads\\e9328283-89d2-453e-8253-95e15874790b.tmp"}
+{"ts":1795312863343,"upload":"start","kind":"games","fileName":"existing.nes","fileSize":15}
+{"ts":1795312863346,"upload":"failed","kind":"games","fileName":"existing.nes","reason":"CATALOG_FILENAME_CONFLICT","message":"Nama berkas sudah ada di folder bersama; berkas sumber tidak ditimpa."}
+{"ts":1795312863353,"scan":"started","jobId":"1c1c86e6-52b2-4d8e-b596-9f419af7c0c4","actorId":"8ef2f8d7-60b5-43e2-8eed-b8a44a83d7fa","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312863362,"scan":"disk-check","physicalBytes":14,"usageWarning":""}
+{"ts":1795312863364,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312863369,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+{"ts":1795312863391,"upload":"staged","kind":"games","fileName":"another.nes","size":14,"sha256":"52c3935626c104b2cbc9031291a1c4d56614c38f52072a361d658a58a9c48698","path":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Zi8MSq\\data\\uploads\\3fb90360-0b35-4322-9184-31169cb57757.tmp"}
+{"ts":1795312863391,"upload":"start","kind":"games","fileName":"another.nes","fileSize":14}
+{"ts":1795312863399,"upload":"copy-start","kind":"games","fileName":"another.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Zi8MSq\\data\\uploads\\3fb90360-0b35-4322-9184-31169cb57757.tmp"}
+{"ts":1795312863406,"upload":"copied","kind":"games","fileName":"another.nes","size":14,"sha256":"52c3935626c104b2cbc9031291a1c4d56614c38f52072a361d658a58a9c48698","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-Zi8MSq\\external-roms\\nes\\another.nes"}
+{"ts":1795312863407,"upload":"failed","kind":"games","fileName":"another.nes","reason":"ERR_SQLITE_ERROR","message":"10 values for 11 columns"}
+Ô£û shared uploads cannot overwrite unindexed files, case aliases, indexed names or duplicate contents (219.5715ms)
+{"ts":1795312863507,"scan":"started","jobId":"89d08328-28ef-4191-b979-3b24443fc1d6","actorId":"8add4f69-fda5-443c-8128-40527fd1d0f6","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312863515,"scan":"disk-check","physicalBytes":11,"usageWarning":""}
+{"ts":1795312863516,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312863522,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û shared cleanup retries without deleting RomM replacements; stale tokens cannot delete a newer owner (126.9793ms)
+Ô£û shared adoption failure, cancellation and publication failure never erase unowned sources (98.4962ms)
+Ô£ö shared quota includes source bytes and enforces admission without modifying the collection (102.3131ms)
+{"ts":1795312863830,"scan":"started","jobId":"7dde998d-c1c8-41be-9f9e-415ac758c779","actorId":"a5731652-9b1a-4657-8f64-1eea45cb7506","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312863838,"scan":"disk-check","physicalBytes":21,"usageWarning":""}
+{"ts":1795312863839,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312863844,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û shared deletion rejects guests/CSRF and does not grant deletion through an abandoned scan (126.7047ms)
+{"ts":1795312863964,"scan":"started","jobId":"c5639564-7489-492f-ae72-1080096d06e1","actorId":"897fc4d6-41f6-4017-97e0-d9cfa4d748fe","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312863971,"scan":"disk-check","physicalBytes":14,"usageWarning":""}
+{"ts":1795312863972,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312863977,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+{"ts":1795312864201,"scan":"started","jobId":"1b936fbe-fda6-4f53-ac68-381a4da3b168","actorId":"897fc4d6-41f6-4017-97e0-d9cfa4d748fe","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312864208,"scan":"disk-check","physicalBytes":14,"usageWarning":""}
+{"ts":1795312864210,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312864214,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û shared delete retries across restart, backup/restore reattaches old IDs, and readonly downgrade cannot unlink pending files (355.7465ms)
+{"ts":1795312864316,"scan":"started","jobId":"2f2adb72-d197-40ea-ade0-ea34343cfc33","actorId":"ca94bac8-fe91-4880-9431-a591d697e948","scope":{"kind":"both","platforms":["nes","snes","gb","gbc","gba","genesis","psx"],"scanMetadata":false}}
+{"ts":1795312864322,"scan":"disk-check","physicalBytes":0,"usageWarning":""}
+{"ts":1795312864324,"scan":"enumerating","kind":"games","platform":"nes"}
+{"ts":1795312864329,"scan":"failed","reason":"failed","message":"Scan dihentikan: sesi/izin berakhir, batas item, atau kegagalan storage/database. Periksa server lalu scan lagi."}
+Ô£û schema-17 readonly mappings migrate without touching sources and writable mode explicitly enables deletion (129.701ms)
+Ô£û schema-17 backups verify/restore before migration and shared opt-in validation is strict (174.4919ms)
+{"ts":1795312864660,"upload":"copy-start","kind":"games","fileName":"race.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-MWakRA\\data\\uploads\\086f6333-030a-4fde-b449-0acb961499be.tmp"}
+{"ts":1795312864666,"upload":"copied","kind":"games","fileName":"race.nes","size":20,"sha256":"9a961d0e964a93625cf8635f95451a0312ee13303911cb5598d337fec887aed1","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-MWakRA\\external-roms\\nes\\race.nes"}
+Ô£û shared uploads reserve a path across connections and offline recovery preserves unrelated sources (153.3281ms)
+{"ts":1795312860950,"upload":"copy-start","kind":"games","fileName":"Super Mario Bros.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-SikbXg\\data\\uploads\\9daaaaf5-67d4-4b6d-8d25-e62eeb1c410f.tmp"}
+{"ts":1795312860953,"upload":"copied","kind":"games","fileName":"Super Mario Bros.nes","size":13,"sha256":"a88b527ffbbf0f0d4fe1c6f43e3a9d3b83b67585ad62fd8970ef0ad244a43eab","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-SikbXg\\data\\roms\\nes\\Super Mario Bros.nes"}
+Ô£û platform folders match RomM Folder Name slugs, preserving filenames, extensions and bytes (1249.0904ms)
+{"ts":1795312861100,"upload":"copy-start","kind":"games","fileName":"Pok├®mon.zip","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-3Nu4Fo\\data\\uploads\\a59a634d-8e8c-4ba1-8cc1-0b146c0e4482.tmp"}
+{"ts":1795312861103,"upload":"copied","kind":"games","fileName":"Pok├®mon.zip","size":11,"sha256":"d67e08ade6e823c063affb00fea95adabffa75cf1a660d8fcea3223d68e8e44d","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-3Nu4Fo\\data\\roms\\nes\\Pok├®mon.zip"}
+Ô£û filename collision never overwrites: case/Unicode aliases conflict, different platform/kind is independent (150.0533ms)
+Ô£ö unsafe and oversized filesystem names are rejected, never renamed silently (0.6791ms)
+{"ts":1795312861272,"upload":"copy-start","kind":"games","fileName":"same.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-huaRWV\\data\\uploads\\e8504ce8-440a-4fa6-9889-b6c84db766d0.tmp"}
+{"ts":1795312861275,"upload":"copied","kind":"games","fileName":"same.nes","size":4,"sha256":"360f84035942243c6a36537ae2f8673485e6c04455a0a85a0db19690f2541480","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-huaRWV\\data\\roms\\nes\\same.nes"}
+Ô£û same-name simultaneous uploads on two SQLite connections have exactly one owner and no clobber (176.3056ms)
+Ô£ö unmanaged existing files and substituted platform directories are never overwritten or followed (167.1622ms)
+{"ts":1795312861575,"upload":"copy-start","kind":"games","fileName":"Game.chd","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-YgMICz\\data\\uploads\\37fdc31e-472c-4bdb-9014-ddf4e848e41a.tmp"}
+{"ts":1795312861578,"upload":"copied","kind":"games","fileName":"Game.chd","size":9,"sha256":"b4dddecf813201f4a83f2ae71f6fa1a03ea961c3738e3da7fff94859c5ad1c17","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-YgMICz\\data\\roms\\psx\\Game.chd"}
+Ô£û metadata edits and repeated stale cleanup do not rename or delete a newer owner of the same path (126.5027ms)
+{"ts":1795312861696,"upload":"copy-start","kind":"games","fileName":"cancel.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-2OTRm1\\data\\uploads\\74e9f572-6fd0-4de7-a5c6-71e68d7f383e.tmp"}
+{"ts":1795312861730,"upload":"copy-start","kind":"games","fileName":"cancel.nes","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-2OTRm1\\data\\uploads\\e168ca41-dfad-48e3-aa3d-512fde0ba9a4.tmp"}
+{"ts":1795312861736,"upload":"copied","kind":"games","fileName":"cancel.nes","size":11,"sha256":"722bb1429c491dd72c69d2b9a177cca1a452b6a3225604dd221c16fa7e60403c","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-2OTRm1\\data\\roms\\nes\\cancel.nes"}
+Ô£û copy cancellation discards only its own partial file and releases the path claim (158.2626ms)
+{"ts":1795312861870,"upload":"copied","kind":"games","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-qHK40p\\data\\games\\7bdcb716-e1a5-46cd-b58c-f968501cddfd.bin"}
+Ô£û legacy UUID assets remain readable on schema upgrade without renaming or resetting user data (133.3786ms)
+Ô£ö offline recovery releases crashed reserved/deleting claims without following unknown files (184.9303ms)
+{"ts":1795312862165,"upload":"copy-start","kind":"bios","fileName":"SCPH1001.bin","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-7YF6Rg\\data\\uploads\\15271547-6fa1-43ba-a446-64fea7a0c8ef.tmp"}
+{"ts":1795312862169,"upload":"copied","kind":"bios","fileName":"SCPH1001.bin","size":8,"sha256":"c3bf47ea1f4a4a605470313cacb3a44f4a461f68c6faeab07e737610cb5ac835","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-7YF6Rg\\data\\bios\\psx\\SCPH1001.bin"}
+Ô£û hardlinked named assets fail safe and cleanup does not remove external data (110.1831ms)
+{"ts":1795312862275,"upload":"copy-start","kind":"games","fileName":"Exact Name.chd","sourcePath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-slMunL\\data\\uploads\\1992b1da-5da7-4e90-a633-aeb2bbb3a617.tmp"}
+{"ts":1795312862278,"upload":"copied","kind":"games","fileName":"Exact Name.chd","size":10,"sha256":"209b4ece27990fda488a27d282890018b0bf08f1af3af250a52a87655476220a","targetPath":"C:\\Users\\Ardi Putra\\AppData\\Local\\Temp\\opencode\\m2-unit-slMunL\\data\\roms\\psx\\Exact Name.chd"}
+Ô£û backup normalizes path ownership only in snapshot; restore repairs original filenames without asset bytes (108.1834ms)

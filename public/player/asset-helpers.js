@@ -33,7 +33,7 @@ var MainduluAssets = (() => {
   }
 
   // src/lib/catalog.ts
-  var catalogId = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+  var catalogId = /^[a-f0-9]{64}$/;
 
   // src/lib/asset-cache-policy.ts
   var ASSET_CHUNK_SIZE = 4 * 1024 * 1024;
@@ -43,7 +43,7 @@ var MainduluAssets = (() => {
   var record = (v) => !!v && typeof v === "object" && !Array.isArray(v);
   var text = (v, max) => typeof v === "string" && !!v.trim() && v.length <= max && !/[\x00-\x1f\x7f]/.test(v);
   function readAssetDescriptor(value) {
-    if (!record(value) || value.kind !== "rom" && value.kind !== "bios" || typeof value.catalogId !== "string" || value.catalogId.length !== 36 || !catalogId.test(value.catalogId) || typeof value.sha256 !== "string" || value.sha256.length !== 64 || !/^[a-f0-9]{64}$/.test(value.sha256) || !Number.isSafeInteger(value.size) || Number(value.size) < 1 || Number(value.size) > (value.kind === "rom" ? MAX_ROM_SIZE : MAX_BIOS_SIZE) || !text(value.fileName, 255) || /[/\\]/.test(value.fileName) || value.fileName === "." || value.fileName === ".." || !text(value.consoleId, 100) || !/^[a-z0-9-]+$/.test(value.consoleId) || !text(value.label, 200)) return null;
+    if (!record(value) || value.kind !== "rom" && value.kind !== "bios" || typeof value.catalogId !== "string" || value.catalogId.length !== 64 || !catalogId.test(value.catalogId) || typeof value.sha256 !== "string" || value.sha256.length !== 64 || !/^[a-f0-9]{64}$/.test(value.sha256) || !Number.isSafeInteger(value.size) || Number(value.size) < 1 || Number(value.size) > (value.kind === "rom" ? MAX_ROM_SIZE : MAX_BIOS_SIZE) || !text(value.fileName, 255) || /[/\\]/.test(value.fileName) || value.fileName === "." || value.fileName === ".." || !text(value.consoleId, 100) || !/^[a-z0-9-]+$/.test(value.consoleId) || !text(value.label, 200)) return null;
     const prefix = value.kind === "rom" ? `/games/${value.catalogId}/rom/` : `/bios/${value.catalogId}/`;
     try {
       if (value.url !== prefix + encodeURIComponent(value.fileName)) return null;
