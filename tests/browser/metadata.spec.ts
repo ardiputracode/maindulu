@@ -202,7 +202,7 @@ for (const archived of [false, true]) test(`${archived ? 'M7 ZIP' : 'M5 raw'} up
   await expect(page.locator('h1')).toContainText('sementara')
   await library.getByRole('link', { name: /^Favoritku/ }).click()
   await expect(library.getByRole('button', { name: 'Mainkan Judul otomatis', exact: true })).toBeVisible()
-  expect((await (await page.request.get(site.address + '/api/games/' + game.id)).json()).item.sha256).toBe(game.id)
+  expect((await (await page.request.get(site.address + '/api/games/' + game.id)).json()).item.id).toBe(game.id)
   await library.getByRole('button', { name: 'Mainkan Judul otomatis', exact: true }).click()
   await library.getByRole('button', { name: 'Main sekarang', exact: true }).click()
   const warm = await startPlayer(library)

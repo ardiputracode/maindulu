@@ -149,7 +149,7 @@ var MainduluAssets = (() => {
       if (!descriptor || descriptor.kind !== kind || descriptor.consoleId !== config.consoleId || !(value.file instanceof File) || value.file.size !== descriptor.size || value.file.name !== engineAssetFileName(descriptor.url)) {
         throw new Error("Payload aset player tidak valid atau tidak cocok dengan sesi.");
       }
-      if (kind === "rom" ? config.rom !== void 0 || config.game.source !== "server" || descriptor.catalogId !== config.game.id || descriptor.url !== config.game.url || descriptor.sha256 !== config.game.sha256 || descriptor.size !== config.game.size || descriptor.consoleId !== config.game.consoleId : config.bios !== void 0 || descriptor.url !== config.biosUrl || descriptor.sha256 !== config.biosSha256) {
+      if (kind === "rom" ? config.rom !== void 0 || config.game.source !== "server" || descriptor.catalogId !== config.game.id || descriptor.url !== config.game.url || descriptor.sha256 !== (config.game.sha256 ?? config.game.id) || descriptor.size !== config.game.size || descriptor.consoleId !== config.game.consoleId : config.bios !== void 0 || descriptor.url !== config.biosUrl || descriptor.sha256 !== config.biosSha256) {
         throw new Error("Descriptor aset player berbeda dari sumber sesi.");
       }
     }

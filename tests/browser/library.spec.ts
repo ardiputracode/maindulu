@@ -146,7 +146,7 @@ test('admin UI upload is discoverable by a guest through the real API and plays 
     const files = await frame.locator('body').evaluate(() => (window as unknown as { EJS_emulator: { gameManager: { FS: { readdir: (path: string) => string[] } } } }).EJS_emulator.gameManager.FS.readdir('/'))
     expect(files).toContain('test-firmware.bin')
     expect(files).toContain('jalan-pulang.nes')
-    expect(await guest.evaluate(() => JSON.parse(localStorage.getItem('maindulu.history.v1') || '[]')[0].id)).toMatch(/^[a-f0-9-]{36}$/)
+    expect(await guest.evaluate(() => JSON.parse(localStorage.getItem('maindulu.history.v1') || '[]')[0].id)).toMatch(/^[a-f0-9]{64}$/)
     await guest.close()
     const local = await context.newPage()
     await local.goto('/library')

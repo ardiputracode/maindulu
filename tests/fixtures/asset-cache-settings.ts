@@ -4,7 +4,6 @@ import { createIncrementalSha256 } from '../../src/lib/identity.ts'
 import type { AssetDescriptor } from '../../src/lib/asset-cache-policy.ts'
 export { openAssetCache }
 let pending: { cache: AssetCache; writer: AssetCacheWriter } | undefined
-
 export async function stageOnly() {
   const descriptor = await seed('Masih sementara')
   const cache = await openAssetCache()
@@ -21,11 +20,13 @@ export async function finishStage() {
 }
 
 export async function seed(label = 'ROM pengujian', kind: 'rom' | 'bios' = 'rom') {
-  const bytes = new Uint8Array([1, 2, 3]), hash = createIncrementalSha256()
+  const bytes = new Uint8Array(3)
+  crypto.getRandomValues(bytes)
+  const hash = createIncrementalSha256()
   hash.update(bytes)
-  const catalogId = hash.digest(), fileName = kind === 'rom' ? 'test.nes' : 'firmware.bin'
-  const descriptor: AssetDescriptor = { kind, catalogId, label, sha256: hash.digest(), size: bytes.length,
-    consoleId: 'nes', fileName, url: kind === 'rom' ? `/games/${catalogId}/rom/${fileName}` : `/bios/${catalogId}/${fileName}` }
+  const digest = hash.digest(), fileName = kind === 'rom' ? 'test.nes' : 'firmware.bin'
+  const descriptor: AssetDescriptor = { kind, catalogId: digest, label, sha256: digest, size: bytes.length,
+    consoleId: 'nes', fileName, url: kind === 'rom' ? `/games/${digest}/rom/${fileName}` : `/bios/${digest}/${fileName}` }
   hash.destroy()
   const cache = await openAssetCache()
   try {

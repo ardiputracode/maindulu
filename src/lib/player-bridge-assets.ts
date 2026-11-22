@@ -21,7 +21,7 @@ export function validatePreparedAssets(config: {
       throw new Error('Payload aset player tidak valid atau tidak cocok dengan sesi.')
     }
     if (kind === 'rom' ? config.rom !== undefined || config.game.source !== 'server' ||
-      descriptor.catalogId !== config.game.id || descriptor.url !== config.game.url || descriptor.sha256 !== config.game.sha256 ||
+      descriptor.catalogId !== config.game.id || descriptor.url !== config.game.url || descriptor.sha256 !== (config.game.sha256 ?? config.game.id) ||
       descriptor.size !== config.game.size || descriptor.consoleId !== config.game.consoleId
       : config.bios !== undefined || descriptor.url !== config.biosUrl || descriptor.sha256 !== config.biosSha256) {
       throw new Error('Descriptor aset player berbeda dari sumber sesi.')

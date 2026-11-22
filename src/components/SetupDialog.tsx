@@ -123,7 +123,7 @@ export default function SetupDialog({ selection, consoles, builtinGames, biosLis
         if (firmware.consoleId !== consoleId) throw new Error('BIOS server tidak cocok dengan console yang dipilih.')
       }
       controller.signal.throwIfAborted()
-      const launched = await onLaunch({ id: createSessionId(), game, consoleInfo, rom, bios: biosSource === 'local' ? bios : undefined, biosUrl: firmware?.url, biosSha256: firmware?.sha256, serverRom: serverRomDescriptor, serverBios: serverBiosDescriptor, saveId: saveIdentity(game, consoleInfo.core) })
+      const launched = await onLaunch({ id: createSessionId(), game, consoleInfo, rom, bios: biosSource === 'local' ? bios : undefined, biosUrl: firmware?.url, biosSha256: firmware?.sha256 ?? firmware?.id, serverRom: serverRomDescriptor, serverBios: serverBiosDescriptor, saveId: saveIdentity(game, consoleInfo.core) })
       if (launched === false) setBusy(false)
     } catch (e) { if (!controller.signal.aborted) { setError(e instanceof Error ? e.message : 'File tidak dapat dibaca. Coba pilih ulang file ROM.'); setBusy(false) } }
     finally { if (operation.current === controller) operation.current = null }
