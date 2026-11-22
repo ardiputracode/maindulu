@@ -8,10 +8,10 @@ export * from '../../src/lib/asset-cache.ts'
 export * from '../../src/lib/asset-cache-policy.ts'
 
 export const name = 'maindulu-asset-cache-m1-tests'
-export const id = '12345678-1234-1234-1234-123456789abc'
 export const hash = (bytes: Uint8Array) => Array.from(sha256(bytes), byte => byte.toString(16).padStart(2, '0')).join('')
 export function descriptor(bytes = new Uint8Array([1, 2, 3]), overrides: Partial<AssetDescriptor> = {}): AssetDescriptor {
-  const value: AssetDescriptor = { kind: 'rom', catalogId: id, size: bytes.length, sha256: hash(bytes),
+  const h = hash(bytes)
+  const value: AssetDescriptor = { kind: 'rom', catalogId: h, size: bytes.length, sha256: h,
     fileName: 'test game.nes', url: '', consoleId: 'nes', label: 'Test', ...overrides }
   value.url = value.kind === 'rom' ? `/games/${value.catalogId}/rom/${encodeURIComponent(value.fileName)}` : `/bios/${value.catalogId}/${encodeURIComponent(value.fileName)}`
   return value

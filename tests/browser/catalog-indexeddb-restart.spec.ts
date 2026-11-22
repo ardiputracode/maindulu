@@ -70,7 +70,7 @@ for (const lan of [false, true]) test(`M5 real NES/BIOS survives process restart
         expect(transfers.filter(t => t.method === 'HEAD').length).toBeGreaterThan(0)
         expect(transfers.filter(t => t.method === 'GET')).toHaveLength(cold ? 1 : 0)
         expect(transfers.reduce((n, t) => n + t.bytes, 0)).toBe(cold ? entry.size : 0)
-        expect(transfers.every(t => t.completed && t.status === 200 && t.etag === `"${entry.sha256}"`)).toBe(true)
+        expect(transfers.every(t => t.completed && t.status === 200 && t.etag === `"${entry.id}"`)).toBe(true)
       }
       await page.addScriptTag({ content: fixture.bundle })
       const stats = await page.evaluate(() => window.productionCacheTest.stats())
@@ -96,7 +96,7 @@ test('M5 chunk boundary transport uses committed production chunks and increment
       const since = fixture.transfers.length
       const result = await page.evaluate(entry => window.productionCacheTest.run(entry, 'rom'), entry)
       expect(result).toMatchObject({ source: phase === 'cold' ? 'network' : 'indexeddb',
-        persistence: phase === 'cold' ? 'stored' : 'reused', size, sha256: entry.sha256 })
+        persistence: phase === 'cold' ? 'stored' : 'reused', size, sha256: entry.id })
       expect(fixture.transfers.slice(since).map(t => t.method)).toEqual(phase === 'cold' ? ['HEAD', 'GET'] : ['HEAD'])
       expect(fixture.transfers.slice(since).reduce((n, t) => n + t.bytes, 0)).toBe(phase === 'cold' ? size : 0)
       results.push({ size, phase, result })
@@ -116,13 +116,13 @@ for (const action of ['clear', 'delete'] as const) test(`M5 two downloading tabs
   await page.waitForFunction(() => window.productionCacheTest.held)
   // The second real resolver downloads once without acquiring a duplicate reservation.
   const second = await other.evaluate(entry => window.productionCacheTest.run(entry, 'rom'), entry)
-  expect(second).toMatchObject({ source: 'network', persistence: 'not-stored', sha256: entry.sha256, warnings: [{ code: 'busy' }] })
+  expect(second).toMatchObject({ source: 'network', persistence: 'not-stored', sha256: entry.id, warnings: [{ code: 'busy' }] })
   const during = await other.evaluate(() => window.productionCacheTest.stats())
   expect(during).toMatchObject({ count: 0, stagingCount: 1, reservedBytes: entry.size, stagingBytes: CHUNK })
   if (action === 'clear') await other.evaluate(() => window.productionCacheTest.clear())
   else await other.evaluate(entry => window.productionCacheTest.remove(entry, 'rom'), entry)
   await page.evaluate(() => window.productionCacheTest.release())
-  expect(await page.evaluate(() => window.m5Pending)).toMatchObject({ source: 'network', persistence: 'not-stored', sha256: entry.sha256, warnings: [{ code: 'fenced' }] })
+  expect(await page.evaluate(() => window.m5Pending)).toMatchObject({ source: 'network', persistence: 'not-stored', sha256: entry.id, warnings: [{ code: 'fenced' }] })
   expect(await other.evaluate(() => window.productionCacheTest.stats())).toMatchObject({ count: 0, stagingCount: 0, reservedBytes: 0 })
   expect(fixture.transfers.filter(t => t.method === 'GET')).toHaveLength(2) // No cross-tab dedup claim.
   expect(fixture.transfers.filter(t => t.method === 'GET').every(t => t.bytes === entry.size)).toBe(true)
@@ -137,7 +137,7 @@ test('M5 closing a tab inside a real chunk transaction leaves no hit; fenced cle
   await writer.close({ runBeforeUnload: false })
   expect((await page.evaluate(() => window.productionCacheTest.stats())).count).toBe(0)
   expect(await page.evaluate(() => window.productionCacheTest.cleanupExpired())).toMatchObject({ count: 0, stagingCount: 0, reservedBytes: 0 })
-  expect(await page.evaluate(entry => window.productionCacheTest.run(entry, 'rom'), entry)).toMatchObject({ persistence: 'stored', sha256: entry.sha256 })
+  expect(await page.evaluate(entry => window.productionCacheTest.run(entry, 'rom'), entry)).toMatchObject({ persistence: 'stored', sha256: entry.id })
 })
 
 test('M5 offline and stopped origin cannot bypass cache; recovery reuses the untouched generation', async ({ page, context }) => {
@@ -231,7 +231,7 @@ test('M5 safe actual Chromium quota probe never advertises an uncommitted cache'
   await cdp.send('Storage.overrideQuotaForOrigin', { origin: fixture.address, quotaSize: 1024 * 1024 })
   try {
     const result = await page.evaluate(entry => window.productionCacheTest.run(entry, 'rom', 'quota'), entry)
-    expect(result).toMatchObject({ source: 'network', sha256: entry.sha256, transferredBytes: entry.size })
+    expect(result).toMatchObject({ source: 'network', sha256: entry.id, transferredBytes: entry.size })
     const metadata = await page.evaluate(() => window.productionCacheTest.stats())
     if ('requestError' in result && result.requestError === 'QuotaExceededError') {
       expect(result).toMatchObject({ persistence: 'not-stored', warnings: [{ code: 'quota' }] })

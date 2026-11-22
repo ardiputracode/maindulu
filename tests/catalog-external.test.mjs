@@ -129,7 +129,7 @@ test('external changes never receive stale ETags; same bytes can refresh and mis
   // Same size, different bytes: reject BEFORE conditional 304 handling.
   await writeFile(path, 'modified')
   await utimes(path, new Date(100000), new Date(100000))
-  const invalid = await c.app.inject({ url, headers: { 'if-none-match': `"${game.sha256}"` } })
+  const invalid = await c.app.inject({ url, headers: { 'if-none-match': `"${game.id}"` } })
   assert.equal(invalid.statusCode, 503); assert.equal(invalid.headers.etag, undefined)
   assert.equal((await c.scan()).results[0].status, 'conflict')
   assert.equal((await c.app.inject({ url: '/api/admin/games', headers: c.headers })).json().items[0].fileStatus, 'damaged')

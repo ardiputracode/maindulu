@@ -107,7 +107,7 @@ test('worker applies one serial candidate, records serial provenance and never r
   assert.equal(payload.method, 'serial')
   assert.doesNotMatch(job.candidate_json, /Synthetic CHD fixture|rom-converto|C:\\\\tools/i)
   assert.doesNotMatch(JSON.stringify(payload), /md5|sha1/)
-  assert.equal((await app.inject(`/api/games/${game.id}`)).json().item.sha256, game.sha256)
+  assert.equal((await app.inject(`/api/games/${game.id}`)).json().item.id, game.id)
 })
 
 for (const [label, candidates] of [

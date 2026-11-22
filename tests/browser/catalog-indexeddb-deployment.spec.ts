@@ -127,7 +127,7 @@ for (const lan of [false, true]) test(`M6 built frontend and real NES/BIOS survi
   const coldTransfers = await deployment.records()
   for (const entry of [game, bios]) {
     expect(coldTransfers.filter(t => t.url === entry.url).map(t => [t.method, t.status, t.bytes, t.etag, t.cache]))
-      .toEqual([['HEAD', 200, 0, `"${entry.sha256}"`, 'private, no-cache'], ['GET', 200, entry.size, `"${entry.sha256}"`, 'private, no-cache']])
+      .toEqual([['HEAD', 200, 0, `"${entry.id}"`, 'private, no-cache'], ['GET', 200, entry.size, `"${entry.id}"`, 'private, no-cache']])
   }
   await exitPlayer(page)
   await deployment.close()

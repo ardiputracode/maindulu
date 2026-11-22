@@ -173,7 +173,7 @@ for (const mode of ['stop', 'cancel', 'config', 'delete', 'generation', 'lease']
   if (mode === 'cancel') assert.equal((await c.post('jobs/cancel')).json().cancelling, 1)
   if (mode === 'config') c.app.appConfig.screenscraper.enabled = false
   if (mode === 'delete') c.db.prepare('UPDATE games SET deleted_at = ? WHERE id = ?').run(Date.now(), game.id)
-  if (mode === 'generation') c.db.prepare(`INSERT INTO metadata_jobs (id, game_id, asset_fingerprint, generation, phase, status, next_at, created_at, updated_at) VALUES (?, ?, ?, 2, 'identifying', 'disabled', 0, 0, 0)`).run(randomUUID(), game.id, `${game.sha256}:${game.size}`)
+  if (mode === 'generation') c.db.prepare(`INSERT INTO metadata_jobs (id, game_id, asset_fingerprint, generation, phase, status, next_at, created_at, updated_at) VALUES (?, ?, ?, 2, 'identifying', 'disabled', 0, 0, 0)`).run(randomUUID(), game.id, `${game.id}:${game.size}`)
   if (mode === 'lease') c.db.exec("UPDATE metadata_provider_state SET lease_token = 'another-worker'")
   await work
   assert.deepEqual(gate(c), { next_at: 0, paused_reason: null })

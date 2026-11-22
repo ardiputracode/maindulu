@@ -83,7 +83,7 @@ test('admin logs in through UI, refreshes deep links and manages ROM/cover/metad
   const edited = page.getByRole('article', { name: 'UI Game Edited', exact: true })
   await expect(edited).toContainText('Tidak ada')
   const after = (await (await page.request.get(address + '/api/games/' + before.id)).json()).item
-  expect(after.id).toBe(before.id); expect(after.sha256).toBe(before.sha256); expect(after.description).toBe('Deskripsi baru')
+  expect(after.id).toBe(before.id); expect(after.description).toBe('Deskripsi baru')
   expect(await site.app.catalog.storage.pathFor('games', stored.storage_key)).toBe(storedPath)
   await edited.getByRole('button', { name: 'Hapus game', exact: true }).click()
   await expect(dialog).toContainText('Save, progres pengguna, dan akun tidak dihapus.')
@@ -196,7 +196,6 @@ test('BIOS duplicates and explicit tombstone restoration preserve ID/hash and us
   await expect(page.getByRole('article', { name: 'Original firmware', exact: true })).toContainText('renamed.bin')
   const after = (await (await page.request.get(site.address + '/api/bios')).json()).items[0]
   expect(after.id).toBe(before.id)
-  expect(after.sha256).toBe(before.sha256)
   expect(after.fileName).toBe('renamed.bin')
   expect(after.url).toBe(`/bios/${before.id}/renamed.bin`)
   expect((await page.request.head(site.address + before.url)).status()).toBe(404)

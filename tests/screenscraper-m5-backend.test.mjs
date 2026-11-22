@@ -147,7 +147,7 @@ test('M5 name search is queued, idempotent, shared across workers; manual candid
   await c.app.catalog.worker.processOne()
   const after = c.app.catalog.repository.get('games', game.id)
   assert.equal(after.title, 'Second candidate'); assert.equal(after.description, ''); assert.equal(after.license, game.license)
-  assert.ok(after.cover_storage_key); assert.equal(after.sha256, game.sha256)
+  assert.ok(after.cover_storage_key); assert.equal(after.id, game.id)
   assert.equal(c.db.prepare("SELECT locked FROM game_metadata_field_sources WHERE game_id = ? AND field = 'title'").get(game.id).locked, 1)
   assert.equal(c.db.prepare('SELECT match_method FROM game_metadata WHERE game_id = ?').get(game.id).match_method, 'manual')
   assert.equal((await post(c, game.id, 'apply', { generation: detail.generation, expectedRevision: 1, candidateId: '123', fields: ['title'] })).statusCode, 429)

@@ -34,6 +34,7 @@ saat rilis, promosikan isinya menjadi nomor versi dengan tanggal.
 
 ### Diperbaiki
 
+- Test E2E browser dan backend diselaraskan dengan kontrak identitas katalog SHA-256 (`id = sha256`, 64-hex, tanpa kolom `sha256` pada game/BIOS/DTO): fixture `asset-cache-settings.ts` dan `asset-cache-storage.ts` memakai hash hex alih-alih UUID; semua assertion `.sha256` pada entri katalog/API diubah ke `.id`; etag conditional request (`if-none-match`) memakai `game.id`; asset fingerprint metadata jobs memakai `${game.id}:${game.size}`. `npm test` lulus 660/660, E2E backend upload/copy/publish berjalan normal tanpa error SQL "10 values for 11 columns".
 - Tooltip tombol **Muat simpanan terakhir**, **Keluar game**, dan **Simpan & keluar** tidak lagi terpotong di tepi kanan player: label kini rata kanan seperti kontrol bawaan EmulatorJS di sisi yang sama.
 - Cover download/promote gagal dengan `EXDEV: cross-device link not permitted` ketika external covers dir berada di mount point berbeda dari Docker volume. Sekarang menggunakan copy+delete sebagai fallback setelah rename gagal.
 - Favorit/riwayat server tidak lagi menampilkan judul/cover lama setelah metadata auto-apply: live catalog merge diterapkan ke semua entri (termasuk local-only server-sourced), refresh live catalog tidak lagi digate `isAccountReady`, dan refetch saat navigasi `/favorit`/`/riwayat` digabung dengan data live catalog.

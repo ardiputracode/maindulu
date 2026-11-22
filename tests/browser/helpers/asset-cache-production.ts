@@ -50,7 +50,7 @@ export async function productionFixture() {
         }
         const row = await repo.publish(kind, actor, { ...(kind === 'games' ? { title: `M5 ROM ${size}` } : { name: `M5 BIOS ${size}` }),
           consoleId: 'nes', fileName: kind === 'games' ? `synthetic-${size}.nes` : `synthetic-${size}.bin` }, await storage.stage(kind, Readable.from(source())))
-        if (row.sha256 !== hash.digest('hex')) throw Error('M5 fixture SHA mismatch')
+        if (row.id !== hash.digest('hex')) throw Error('M5 fixture SHA mismatch')
         const entry = catalogDto(kind, row) as CatalogEntry
         watched.add(entry.url)
         return entry

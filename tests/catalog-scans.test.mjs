@@ -344,7 +344,7 @@ test('completed scoped scan hides missing ROM/BIOS, preserves saves/metadata and
   assert.ok(page.revision > revision)
   assert.equal((await c.app.inject({ url: '/api/bios' })).json().total, 1)
   assert.equal((await c.app.inject({ url: `/api/games/${game.id}` })).statusCode, 404)
-  for (const method of ['GET', 'HEAD']) assert.equal((await c.app.inject({ method, url: `/games/${game.id}/rom/keep.nes`, headers: { 'if-none-match': `"${game.sha256}"` } })).statusCode, 404)
+  for (const method of ['GET', 'HEAD']) assert.equal((await c.app.inject({ method, url: `/games/${game.id}/rom/keep.nes`, headers: { 'if-none-match': `"${game.id}"` } })).statusCode, 404)
   const admin = (await c.app.inject({ url: '/api/admin/games', headers: c.headers })).json()
   assert.equal(admin.total, 2); assert.equal(admin.items.find(row => row.id === game.id).fileStatus, 'missing')
   await c.scan({ kind: 'bios', platforms: ['nes'] })

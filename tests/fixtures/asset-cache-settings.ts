@@ -23,7 +23,7 @@ export async function finishStage() {
 export async function seed(label = 'ROM pengujian', kind: 'rom' | 'bios' = 'rom') {
   const bytes = new Uint8Array([1, 2, 3]), hash = createIncrementalSha256()
   hash.update(bytes)
-  const catalogId = crypto.randomUUID(), fileName = kind === 'rom' ? 'test.nes' : 'firmware.bin'
+  const catalogId = hash.digest(), fileName = kind === 'rom' ? 'test.nes' : 'firmware.bin'
   const descriptor: AssetDescriptor = { kind, catalogId, label, sha256: hash.digest(), size: bytes.length,
     consoleId: 'nes', fileName, url: kind === 'rom' ? `/games/${catalogId}/rom/${fileName}` : `/bios/${catalogId}/${fileName}` }
   hash.destroy()

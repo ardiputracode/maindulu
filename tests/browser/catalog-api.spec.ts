@@ -39,7 +39,7 @@ test('uploaded ROM and raw BIOS stream into the real guest engine with firmware 
     } })
     expect(uploaded.status()).toBe(201)
     const game = (await uploaded.json()).item
-    expect(game.sha256).toBe(createHash('sha256').update(rom).digest('hex'))
+    expect(game.id).toBe(createHash('sha256').update(rom).digest('hex'))
     const firmware = await admin.request.post('/api/admin/bios', { headers, multipart: {
       name: 'Firmware sintetis', consoleId: 'nes', distributionRights: 'Synthetic bytes, plumbing test only',
       bios: { name: 'test-firmware.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(512) },

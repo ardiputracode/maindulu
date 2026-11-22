@@ -486,7 +486,7 @@ test('metadata-only backup restores accounts/saves but no ROM/BIOS; admin explic
       await dialog.getByRole('button', { name: `Pulihkan ${label}`, exact: true }).click()
       await expect(dialog).toHaveCount(0)
       const fresh = (await (await other.request.get(`/api/${kind}/${item.id}`)).json()).item
-      expect(fresh.id).toBe(item.id); expect(fresh.url).toBe(item.url); expect(fresh.sha256).toBe(item.sha256)
+      expect(fresh.id).toBe(item.id); expect(fresh.url).toBe(item.url)
       expect((await other.request.head(item.url)).status()).toBe(200)
     }
     await other.goto('/library')

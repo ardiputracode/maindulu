@@ -77,20 +77,20 @@ test('real backend miss/hit for ROM and BIOS, committed hashes and no GET on hit
   const since = transfers.length
   for (const [entry, kind] of [[game, 'rom'], [bios, 'bios']] as const) {
     const cold = await page.evaluate(({ entry, kind }) => window.serverAssetTest.run(entry, kind), { entry, kind })
-    expect(cold).toMatchObject({ source: 'network', persistence: 'stored', size: entry.size, sha256: entry.sha256, transferredBytes: entry.size, warnings: [] })
+    expect(cold).toMatchObject({ source: 'network', persistence: 'stored', size: entry.size, sha256: entry.id, transferredBytes: entry.size, warnings: [] })
     expect(cold.phases).toContain('saving')
     const coldTransfers = transfers.slice(since).filter(value => value.url === entry.url)
     expect(coldTransfers.filter(value => value.method === 'HEAD')).toHaveLength(1)
     expect(coldTransfers.filter(value => value.method === 'GET')).toEqual([{ url: entry.url, method: 'GET', status: 200, bytes: entry.size }])
     const beforeHit = transfers.length
     const warm = await page.evaluate(({ entry, kind }) => window.serverAssetTest.run(entry, kind), { entry, kind })
-    expect(warm).toMatchObject({ source: 'indexeddb', persistence: 'reused', size: entry.size, sha256: entry.sha256, transferredBytes: 0 })
+    expect(warm).toMatchObject({ source: 'indexeddb', persistence: 'reused', size: entry.size, sha256: entry.id, transferredBytes: 0 })
     expect(transfers.slice(beforeHit)).toEqual([{ url: entry.url, method: 'HEAD', status: 200, bytes: 0 }])
   }
   const metadata = await page.evaluate(() => window.serverAssetTest.stats())
   expect(metadata.count).toBe(2); expect(metadata.stagingCount).toBe(0)
   expect(metadata.committedBytes).toBe(rom.length + firmware.length)
-  expect(game.sha256).toBe(createHash('sha256').update(rom).digest('hex'))
+  expect(game.id).toBe(createHash('sha256').update(rom).digest('hex'))
   await info.attach('server-asset-transfers.json', { body: JSON.stringify(transfers.slice(since), null, 2), contentType: 'application/json' })
 })
 
@@ -100,7 +100,7 @@ test('corrupt real IndexedDB generation is invalidated and replaced with exactly
   await page.evaluate(entry => window.serverAssetTest.corrupt(entry, 'rom'), game)
   const since = transfers.length
   const recovered = await page.evaluate(entry => window.serverAssetTest.run(entry, 'rom'), game)
-  expect(recovered).toMatchObject({ source: 'network', persistence: 'stored', sha256: game.sha256 })
+  expect(recovered).toMatchObject({ source: 'network', persistence: 'stored', sha256: game.id })
   expect(recovered.warnings.map(value => value.code)).toEqual(['corrupt'])
   expect(transfers.slice(since).map(value => value.method)).toEqual(['HEAD', 'GET'])
   const metadata = await page.evaluate(() => window.serverAssetTest.stats())
@@ -111,7 +111,7 @@ test('quota fault in the second real chunk transaction preserves one download wi
   await harness(page)
   const since = transfers.length
   const result = await page.evaluate(entry => window.serverAssetTest.run(entry, 'rom', 'quota'), game)
-  expect(result).toMatchObject({ persistence: 'not-stored', source: 'network', sha256: game.sha256, appendAttempts: 2 })
+  expect(result).toMatchObject({ persistence: 'not-stored', source: 'network', sha256: game.id, appendAttempts: 2 })
   expect(result.warnings.map(value => value.code)).toEqual(['quota'])
   expect(transfers.slice(since)).toEqual([{ url: game.url, method: 'HEAD', status: 200, bytes: 0 }, { url: game.url, method: 'GET', status: 200, bytes: game.size }])
   const metadata = await page.evaluate(() => window.serverAssetTest.stats())
@@ -132,7 +132,7 @@ test('budget, unavailable storage and toggle off retain verified network-only fa
   for (const mode of ['stored-disabled', 'budget', 'unavailable', 'disabled'] as const) {
     const since = transfers.length
     const result = await page.evaluate(({ entry, mode }) => window.serverAssetTest.run(entry, 'rom', mode), { entry: game, mode })
-    expect(result).toMatchObject({ persistence: 'not-stored', sha256: game.sha256 })
+    expect(result).toMatchObject({ persistence: 'not-stored', sha256: game.id })
     expect(result.warnings).toHaveLength(1)
     expect(transfers.slice(since).map(value => value.method)).toEqual(['HEAD', 'GET'])
     expect((await page.evaluate(() => window.serverAssetTest.stats())).count).toBe(0)
@@ -160,10 +160,10 @@ test('real non-loopback HTTP LAN uses portable hashing and real IndexedDB withou
   expect(await page.evaluate(() => ({ secure: isSecureContext, subtle: typeof crypto.subtle, locks: typeof navigator.locks, estimate: typeof navigator.storage?.estimate })))
     .toEqual({ secure: false, subtle: 'undefined', locks: 'undefined', estimate: 'undefined' })
   const cold = await page.evaluate(entry => window.serverAssetTest.run(entry, 'rom'), game)
-  expect(cold).toMatchObject({ persistence: 'stored', sha256: game.sha256 })
+  expect(cold).toMatchObject({ persistence: 'stored', sha256: game.id })
   const since = transfers.length
   const warm = await page.evaluate(entry => window.serverAssetTest.run(entry, 'rom'), game)
-  expect(warm).toMatchObject({ source: 'indexeddb', persistence: 'reused', transferredBytes: 0, sha256: game.sha256 })
+  expect(warm).toMatchObject({ source: 'indexeddb', persistence: 'reused', transferredBytes: 0, sha256: game.id })
   expect(transfers.slice(since)).toEqual([{ url: game.url, method: 'HEAD', status: 200, bytes: 0 }])
-  await info.attach('lan-origin.json', { body: JSON.stringify({ origin: origin.origin, size: game.size, sha256: game.sha256 }), contentType: 'application/json' })
+  await info.attach('lan-origin.json', { body: JSON.stringify({ origin: origin.origin, size: game.size, sha256: game.id }), contentType: 'application/json' })
 })

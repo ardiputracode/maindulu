@@ -503,7 +503,6 @@ test('restoring catalog metadata keeps save IDs and cover references; explicit m
     const recovered = await c.repo.publish(kind, c.actor, fields, await stage(), { restoreId: row.id })
     assert.equal(recovered.id, row.id)
     assert.equal(recovered.original_name, row.original_name)
-    assert.equal(recovered.sha256, row.sha256)
     assert.equal(recovered.created_at, row.created_at)
     assert.equal(recovered[kind === 'games' ? 'title' : 'name'], row[kind === 'games' ? 'title' : 'name'])
     if (kind === 'games') assert.equal(recovered.cover_storage_key, game.cover_storage_key)

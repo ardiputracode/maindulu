@@ -73,7 +73,7 @@ test('namespaces, same-size different bytes and IDs never collide', async ({ pag
     const { fresh, descriptor, write } = window.cacheTest
     const cache = await fresh(), a = new Uint8Array([1, 2, 3]), b = new Uint8Array([3, 2, 1])
     const values = [descriptor(a), descriptor(a, { kind: 'bios' }), descriptor(b),
-      descriptor(a, { catalogId: '87654321-1234-1234-1234-123456789abc' })]
+      descriptor(new Uint8Array([1, 2, 3]), { catalogId: '0000000000000000000000000000000000000000000000000000000000000001' })]
     for (const value of values) await write(cache, value.sha256 === values[2].sha256 ? b : a, value)
     const hits = []
     for (const value of values) hits.push([...new Uint8Array(await (await cache.read(value))!.blob.arrayBuffer())])

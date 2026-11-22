@@ -73,15 +73,15 @@ for (const size of [329641708, 524288000]) test(`M5 production resolver ${size} 
       await sample()
       const cold = phase === 'cold' || phase === 'idb-deleted'
       expect(result).toMatchObject({ source: cold ? 'network' : 'indexeddb', persistence: cold ? 'stored' : 'reused',
-        sha256: entry.sha256, size, transferredBytes: cold ? size : 0, warnings: [] })
+        sha256: entry.id, size, transferredBytes: cold ? size : 0, warnings: [] })
       if (phase === 'restart') expect(result).toHaveProperty('native', { size, name: entry.fileName })
       const records = fixture.transfers.slice(since)
       expect(records.map(t => t.method)).toEqual(cold ? ['HEAD', 'GET'] : ['HEAD'])
       expect(records.reduce((n, t) => n + t.bytes, 0)).toBe(cold ? size : 0)
-      expect(records.every(t => t.completed && t.status === 200 && t.etag === `"${entry.sha256}"` && t.cache === 'private, no-cache')).toBe(true)
+      expect(records.every(t => t.completed && t.status === 200 && t.etag === `"${entry.id}"` && t.cache === 'private, no-cache')).toBe(true)
       const stats = await page.evaluate(() => window.productionCacheTest.stats())
       expect(stats).toMatchObject({ count: 1, committedBytes: size, stagingCount: 0, reservedBytes: 0 })
-      expect(stats.entries[0]).toMatchObject({ sha256: entry.sha256, size, chunkCount: Math.ceil(size / CHUNK) })
+      expect(stats.entries[0]).toMatchObject({ sha256: entry.id, size, chunkCount: Math.ceil(size / CHUNK) })
       results.push({ phase, metadata: stats })
     }
     expect(errors).toEqual([])
@@ -112,7 +112,7 @@ test('M5 500 MiB mid-stream quota fallback remains readable with one origin down
     await attachJson(info, 'indexeddb-cache-events', result)
     const metadata = await page.evaluate(() => window.productionCacheTest.stats())
     await attachJson(info, 'cache-summary', { sizeBytes: entry.size, metadata, synthetic: true, gameplay: false, httpCacheDisabled: true })
-    expect(result).toMatchObject({ source: 'network', persistence: 'not-stored', size: entry.size, sha256: entry.sha256,
+    expect(result).toMatchObject({ source: 'network', persistence: 'not-stored', size: entry.size, sha256: entry.id,
       transferredBytes: entry.size, warnings: [{ code: 'quota' }], native: { size: entry.size, name: entry.fileName } })
     expect(metadata).toMatchObject({ count: 0, stagingCount: 0, reservedBytes: 0 })
     expect(fixture.transfers.map(t => t.method)).toEqual(['HEAD', 'GET'])

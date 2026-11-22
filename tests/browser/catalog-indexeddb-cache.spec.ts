@@ -195,9 +195,9 @@ test('M3 URL-era state/SRAM names and old state restore survive prepared input; 
   frame = await launch(page, other)
   const different = await snapshot(frame)
   expect(different.gameName).not.toBe(old.gameName)
-  expect(other.size).toBe(game.size); expect(other.sha256).not.toBe(game.sha256)
+  expect(other.size).toBe(game.size); expect(other.id).not.toBe(game.id)
   expect(transfers.slice(since).filter(v => v.method === 'GET')).toEqual([{ url: other.url, method: 'GET', status: 200, bytes: other.size }])
-  expect((await page.evaluate(() => window.playerAssetTest.stats())).entries.map(v => v.sha256)).toEqual(expect.arrayContaining([game.sha256, other.sha256]))
+  expect((await page.evaluate(() => window.playerAssetTest.stats())).entries.map(v => v.sha256)).toEqual(expect.arrayContaining([game.id, other.id]))
 })
 
 test('M3 local/server BIOS combinations and no BIOS keep local bytes out of the cache', async ({ page }) => {
@@ -363,11 +363,11 @@ test('M3 production bridge rejects forged source/origin/session and mismatched/o
         w.dispatchEvent(new MessageEvent('message', { origin, source, data: { channel: 'maindulu:host', type: 'configure', sessionId: id, core: 'fceumm', game: { id: 'forged' } } }))
       }
       w.postMessage({ channel: 'maindulu:host', type: 'configure', sessionId: 'bad-session', core: 'fceumm', game: { id: 'forged' } }, location.origin)
-      const descriptor = { kind: 'rom', catalogId: game.id, sha256: game.sha256, size: game.size, fileName: game.fileName, url: game.url, consoleId: 'nes', label: game.title }
+      const descriptor = { kind: 'rom', catalogId: game.id, sha256: game.id, size: game.size, fileName: game.fileName, url: game.url, consoleId: 'nes', label: game.title }
       const file = new File([new Uint8Array(game.size)], game.url.split('/').pop()!)
       const config = { channel: 'maindulu:host', type: 'configure', sessionId: id, core: 'fceumm', consoleId: 'nes',
         game: { ...game, source: 'server' }, preparedRom: { descriptor, file }, preparedBios: undefined as unknown }
-      if (mode === 'identity') config.game.sha256 = 'b'.repeat(64)
+      if (mode === 'identity') config.game.id = 'b'.repeat(64)
       if (mode === 'size') config.preparedRom.descriptor.size = 768 * 1048576 + 1
       if (mode === 'namespace') config.preparedRom.descriptor.kind = 'bios'
       if (mode === 'bios') config.preparedBios = { descriptor: { ...descriptor, kind: 'bios' }, file }
@@ -399,7 +399,7 @@ test('M3 development StrictMode mount/cleanup keeps a live preparation and start
   const consoleInfo = consoles.find((value: { id: string }) => value.id === 'nes')
   const since = transfers.length
   await page.evaluate(({ game, consoleInfo }) => window.strictPlayerTest.mount({ id: crypto.randomUUID(), game: { ...game, title: game.title!, source: 'server' }, consoleInfo,
-    serverRom: { kind: 'rom', catalogId: game.id, sha256: game.sha256, size: game.size, fileName: game.fileName, url: game.url, consoleId: game.consoleId, label: game.title! } }), { game, consoleInfo })
+    serverRom: { kind: 'rom', catalogId: game.id, sha256: game.id, size: game.size, fileName: game.fileName, url: game.url, consoleId: game.consoleId, label: game.title! } }), { game, consoleInfo })
   await startPlayer(page)
   expect(await page.evaluate(() => window.strictPlayerTest.startCount())).toBe(1)
   expect(transfers.slice(since)).toEqual([{ url: game.url, method: 'HEAD', status: 200, bytes: 0 }, { url: game.url, method: 'GET', status: 200, bytes: game.size }])
@@ -475,8 +475,8 @@ test('M4 clear via settings in another tab leaves live NES, SRAM, state, account
   await expect(overlay).toContainText('Tersimpan di server')
   await overlay.getByRole('button', { name: 'Tutup dialog', exact: true }).click()
   const db = app.getDecorator<DatabaseSync>('database')
-  const savedState = db.prepare('SELECT checksum FROM saves WHERE user_id = ? AND game_id = ?').get(account.user.id, `fceumm-${game.sha256}`)
-  const savedProgress = db.prepare('SELECT checksum FROM game_saves WHERE user_id = ? AND game_id = ?').get(account.user.id, `fceumm-${game.sha256}`)
+  const savedState = db.prepare('SELECT checksum FROM saves WHERE user_id = ? AND game_id = ?').get(account.user.id, `fceumm-${game.id}`)
+  const savedProgress = db.prepare('SELECT checksum FROM game_saves WHERE user_id = ? AND game_id = ?').get(account.user.id, `fceumm-${game.id}`)
   expect(savedState).toBeTruthy(); expect(savedProgress).toBeTruthy()
   const before = await snapshot(frame)
   const history = await page.evaluate(() => localStorage.getItem('maindulu.history.v1'))
@@ -494,8 +494,8 @@ test('M4 clear via settings in another tab leaves live NES, SRAM, state, account
   expect(after.state.length).toBeGreaterThan(1000)
   expect(after.path).toBe(before.path)
   expect(await page.evaluate(() => localStorage.getItem('maindulu.history.v1'))).toBe(history)
-  expect(db.prepare('SELECT checksum FROM saves WHERE user_id = ? AND game_id = ?').get(account.user.id, `fceumm-${game.sha256}`)).toEqual(savedState)
-  expect(db.prepare('SELECT checksum FROM game_saves WHERE user_id = ? AND game_id = ?').get(account.user.id, `fceumm-${game.sha256}`)).toEqual(savedProgress)
+  expect(db.prepare('SELECT checksum FROM saves WHERE user_id = ? AND game_id = ?').get(account.user.id, `fceumm-${game.id}`)).toEqual(savedState)
+  expect(db.prepare('SELECT checksum FROM game_saves WHERE user_id = ? AND game_id = ?').get(account.user.id, `fceumm-${game.id}`)).toEqual(savedProgress)
   await exit(page)
   // Disable through the real UI: subsequent launches use the URL path and do
   // not fill the now-empty cache, while server SRAM still restores normally.
