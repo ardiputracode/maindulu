@@ -50,7 +50,7 @@ For CHANGELOG ONLY, update the changelog because it is the requested task. For C
 
 1. Find the existing changelog (`CHANGELOG.md`, `CHANGELOG`, `HISTORY.md`, or the documented equivalent). Read only the relevant top section and nearby entries.
 2. Match the existing language, headings, ordering, and style. If no changelog exists and the user explicitly requested one, create `CHANGELOG.md` using the project's documented convention. If documented project policy requires an entry but no changelog exists, stop and ask how the repository expects changelog entries to be recorded; do not invent a new convention. Otherwise, do not create a changelog.
-3. Add concise entries supported by the actual diff. Every entry must correspond to a real user-visible change. Do not invent features, fixes, dates, or versions.
+3. Add clear entries supported by the actual diff: one bullet per meaningful user-visible change, under the file's existing headings (or Added / Changed / Fixed), each saying what changed and, briefly, why it matters. Every entry must correspond to a real change in the diff. Do not invent features, fixes, dates, or versions.
 4. Do not bump versions or create release headings/tags unless requested or required by a documented project convention.
 5. Re-read the new entry and compare it with the diff before continuing.
 
@@ -58,13 +58,19 @@ For CHANGELOG ONLY, update the changelog because it is the requested task. For C
 
 Only for COMMIT ONLY and COMMIT AND PUSH:
 
-1. Review `git log --oneline -5` to match the repository's commit style.
-2. Write commit messages in English. Prefer Conventional Commits when no clear local convention exists.
-3. Subject format: `type(scope): summary`, imperative mood, 72 characters or fewer. Types include `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, and `chore`.
-4. Add a short body grouped by `Added:`, `Fixed:`, or `Improved:` only when multiple change types need explanation.
+1. Review `git log --oneline -5` to learn the repository's `type(scope)` and wording style. Do not copy a terse history: the body requirement in step 4 applies regardless.
+2. Write the commit message in English. Prefer Conventional Commits when no clear local convention exists.
+3. **Subject:** `type(scope): summary`, imperative mood, 72 characters or fewer. It must name the main change, not just the area. Types include `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, and `chore`.
+4. **Body (required unless the change is trivial, such as a typo or a one-line fix):**
+   - a blank line after the subject, then one or two sentences on what changed and why;
+   - then bullets grouped under `Added:`, `Fixed:`, and `Improved:` (omit empty groups), one bullet per meaningful change, naming the area or file and its effect;
+   - wrap lines at about 72 columns.
+
+   Derive every bullet from the staged diff (`git diff --cached --stat` plus the content), not from memory of the conversation. Do not pad with formatting-only noise or claim anything the diff does not show. A large commit can have 10 or more bullets; a small one may have 2–3.
 5. Stage specific reviewed paths using `git add <path> ...`. Re-check `git status --short` and the staged diff before committing.
-6. Commit with the reviewed message. If a commit hook fails, inspect the hook output, fix only an in-scope cause, stage the relevant path again, and retry at most twice. Never use `--no-verify` unless the user explicitly asks.
-7. If the hook failure is unrelated or cannot be safely resolved, stop and report it. Do not bypass the hook.
+6. Commit with the full message. Write it to a temporary file outside the working tree (for example in the system temp directory), run `git commit -F <file>`, then delete the file. Do not pass a multi-line body through a single `-m` string, because shell quoting (especially PowerShell) often truncates it to the subject. Never stage the temporary file.
+7. If a commit hook fails, inspect the hook output, fix only an in-scope cause, stage the relevant path again, and retry at most twice. Never use `--no-verify` unless the user explicitly asks.
+8. If the hook failure is unrelated or cannot be safely resolved, stop and report it. Do not bypass the hook.
 
 For CHANGELOG ONLY and PUSH ONLY, do not create a commit.
 
@@ -83,9 +89,9 @@ Only for COMMIT AND PUSH or PUSH ONLY:
 Report only actions that actually completed:
 
 - **Mode:** changelog only / commit only / push only / commit and push.
-- **Changes:** concise summary grouped as Added / Fixed / Improved when useful.
-- **Changelog:** file and entry added/updated, or why none was changed.
-- **Commit:** short hash and full message, or “not created”.
+- **Changes:** summary grouped as Added / Fixed / Improved, at the same level of detail as the commit body.
+- **Changelog:** file and the entry text added/updated, or why none was changed.
+- **Commit:** short hash and the full message (subject and body) in a code block, or “not created”.
 - **Push:** remote/branch and result, or “not pushed” with the reason.
 - **Remaining:** hook failures, rejected pushes, unresolved branch/remote decisions, or other blockers.
 

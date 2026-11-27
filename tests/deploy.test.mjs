@@ -52,7 +52,7 @@ test('external collection overlay pins read-only sources outside private storage
   const compose = await text('deploy/docker-compose.backend.yml')
   for (const name of ['MAIN_DULU_EXTERNAL_ROM_DIR', 'MAIN_DULU_EXTERNAL_BIOS_DIR']) assert.match(compose, new RegExp('^      - ' + name + '\\r?$', 'm'))
   const overlay = await text('deploy/docker-compose.external.yml')
-  for (const value of ['MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/romm/roms', 'MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/romm/bios', 'target: /mnt/romm/roms', 'target: /mnt/romm/bios', '${MAIN_DULU_ROM_PATH:?', '${MAIN_DULU_BIOS_PATH:?']) assert.ok(overlay.includes(value), value)
+  for (const value of ['MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/maindulu/roms', 'MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/maindulu/bios', 'target: /mnt/maindulu/roms', 'target: /mnt/maindulu/bios', '${MAIN_DULU_ROM_PATH:?', '${MAIN_DULU_BIOS_PATH:?']) assert.ok(overlay.includes(value), value)
   assert.equal((overlay.match(/read_only: true/g) ?? []).length, 3)
   assert.equal((overlay.match(/create_host_path: false/g) ?? []).length, 3)
   assert.doesNotMatch(overlay, /target: \/var\/lib\/maindulu|chmod|chown|privileged/)
@@ -61,7 +61,7 @@ test('external collection overlay pins read-only sources outside private storage
 
 test('shared overlay explicitly opts in to write/delete on the same folders without exposing private data', async () => {
   const overlay = await text('deploy/docker-compose.shared.yml')
-  for (const value of ['MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/romm/roms', 'MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/romm/bios', 'MAIN_DULU_EXTERNAL_WRITABLE=true']) assert.ok(overlay.includes(value))
+  for (const value of ['MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/maindulu/roms', 'MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/maindulu/bios', 'MAIN_DULU_EXTERNAL_WRITABLE=true']) assert.ok(overlay.includes(value))
   assert.equal((overlay.match(/read_only: false/g) ?? []).length, 2)
   assert.equal((overlay.match(/create_host_path: false/g) ?? []).length, 3)
   assert.doesNotMatch(overlay, /target: \/var\/lib\/maindulu|privileged|chmod|chown/)

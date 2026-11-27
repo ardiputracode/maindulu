@@ -6,6 +6,7 @@ Always-on rules for coding work. Skills in `.opencode/skills/` add detail; if a 
 
 - Search (`rg`/grep) before opening files. Read small ranges. Don't re-read unchanged files or repeat a search without new evidence.
 - Never read or print `.env`, credentials, keys, or tokens.
+- If the project has a `codebase-guide` skill, load it once before exploring code for tasks that need project knowledge, and follow its pointers to specialized skills or references. If it conflicts with the code you read, the code is right: report the drift.
 - Make the smallest change that solves the problem. No drive-by refactors, no new dependencies without approval, no scope expansion without asking.
 - Find test/build/lint commands in the repo (manifests, scripts, Makefile, CI). Never invent them. Run the narrowest check first. Keep output short.
 - No long-running servers or watch modes unless asked. No destructive commands, deploys, or production data changes without explicit approval.
@@ -30,6 +31,7 @@ Always-on rules for coding work. Skills in `.opencode/skills/` add detail; if a 
 
 ## Git
 
+- Commit messages: English, with a subject and a body (overview plus Added / Fixed / Improved bullets from the staged diff), unless the change is trivial.
 - Do only the Git action the user asked for: "commit" is not permission to push, and "update changelog" is not permission to commit. Edit the changelog only when asked or when project policy requires it.
 - Never `git add .` or `git add -A`. Never force-push, amend, rebase, or reset unless explicitly asked.
 - Never stage `.opencode/handoff.md`.

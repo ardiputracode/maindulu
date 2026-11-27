@@ -32,7 +32,7 @@ If `feature-planning` is unavailable for work that requires it, present the conc
 
 1. Restate the input, expected behavior, output, and out-of-scope items in 3 lines or fewer. Ask one focused question only if the missing detail blocks safe implementation; otherwise state an assumption.
 2. Write concrete done-criteria before coding (tests, commands, or reproducible manual checks).
-3. Search for the closest existing feature, related routes/components, shared helpers, types, registrations, callers, and tests. Use a relevant `codebase-guide` if available.
+3. Search for the closest existing feature, related routes/components, shared helpers, types, registrations, callers, and tests. Use the project's codebase guide (normally `codebase-guide`) if present, per `token-discipline`.
 4. Reuse existing helpers, components, utilities, constants, types, and project conventions before creating new ones.
 5. **Re-evaluate the path now that you have inspected the code.** If the real change turns out to touch more than 3 files, add a module, change a shared interface/schema/API contract, or carry the risks listed in section 1, stop before editing and switch to `feature-planning`. Say why the estimate changed.
 6. For a small change that stays on this path, keep the implementation plan to 10 lines or fewer: files, reuse, pattern, and verification.

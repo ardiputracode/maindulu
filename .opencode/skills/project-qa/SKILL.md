@@ -10,7 +10,7 @@ Follow `token-discipline`. This skill is strictly read-only: answer from reposit
 ## Rules
 
 1. **Read-only.** Do not edit or create files, install packages, generate artifacts, or run commands that change repository or external state. Read-only commands such as search, `git status`, `git log`, `git blame`, and `git diff --stat` are allowed when relevant.
-2. **Locate efficiently.** If a relevant `codebase-guide` exists, load it once. Search for the named symbol, route, string, or behavior, then read the smallest useful ranges. A guideline of about 8 relevant files per question is sufficient for most tasks, but expand when the evidence genuinely requires it.
+2. **Locate efficiently.** If the project has a codebase guide (normally `codebase-guide`), load it once, per `token-discipline`. Search for the named symbol, route, string, or behavior, then read the smallest useful ranges. A guideline of about 8 relevant files per question is sufficient for most tasks, but expand when the evidence genuinely requires it.
 3. **Use project evidence first.** Do not explain what a framework or library usually does when the repository's implementation can be inspected. Check the actual entry point, callers, configuration, and tests relevant to the question.
 4. **Cite evidence precisely.** Support repository-specific claims with `path/to/file:line` references or exact function/type names. Obtain line numbers from the current file; do not invent them. If line numbers are unavailable, cite the file and symbol.
 5. **Separate fact from inference.** Label what is directly visible in code separately from a likely explanation or inferred runtime behavior. Do not present an assumption as a fact.

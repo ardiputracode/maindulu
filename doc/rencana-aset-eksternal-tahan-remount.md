@@ -14,7 +14,7 @@ Panduan terkait: [koleksi eksternal hanya-baca](koleksi-eksternal-read-only.md)
 dan [folder bersama](koleksi-folder-bersama.md).
 
 Gejala yang dilaporkan operator (OpenMediaVault + Docker, ROM di mount
-`/mnt/romm/roms`):
+`/mnt/maindulu/roms`):
 
 1. Setelah host dimatikan dan dinyalakan lagi, Library tetap menampilkan game,
    tetapi saat dibuka player gagal dengan **HTTP 503 `ASSET_UNAVAILABLE`**.

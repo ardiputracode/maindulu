@@ -12,6 +12,7 @@ saat rilis, promosikan isinya menjadi nomor versi dengan tanggal.
 ### Ditingkatkan
 
 - `opencode/skills/codebase-guide/SKILL.md` diperbarui: menambahkan dokumentasi pintu masuk (gate), autentikasi akun, manajemen save-state server, skrip npm baru (`account:list`, `gate:hash`, `data:*`, `test:e2e:gate`), dependensi `sharp`/`yauzl`, dan alur data lengkap; stamp diverifikasi terhadap `bde3d2c`.
+- Skill set `.opencode/` diperbarui ke v3.4: `git-commit-push` kini mewajibkan body commit (ringkasan + bullet `Added:`/`Fixed:`/`Improved:` dari staged diff) kecuali perubahan trivial, commit multi-baris melalui file sementara (`git commit -F`), dan laporan menampilkan pesan commit penuh; aturan `codebase-guide` disatukan di skill workflow; `AGENTS.md` menambah aturan codebase-guide dan format pesan commit.
 
 ### Ditambahkan
 
@@ -23,9 +24,12 @@ saat rilis, promosikan isinya menjadi nomor versi dengan tanggal.
 - Logging detail pada metadata worker untuk alur download cover: attempt, reserve quota, download, staging, validasi, promote sukses/gagal, dan skip (cover sudah locked). Log muncul di stdout Docker/Portainer terlepas dari konfigurasi Fastify logger.
 - Logging JSON satu baris ke stdout untuk operasi scan koleksi (`scan: started/disk-check/enumerating/enumerated/file/progress/completed/failed`) dan upload/patch game, BIOS, serta cover (`upload: start/staged/copy-start/copied/published/failed`) agar progres dan kegagalan terlihat di log Portainer/Docker.
 - Dokumen rencana `doc/rencana-id-hash-game-bios.md` untuk migrasi ID katalog game/BIOS dari UUID v4 acak ke SHA-256 konten global, dengan keputusan desain terkunci (storage managed deterministik `<sha256>.bin`, `original_name` untuk tampilan/download, external/shared tidak rename, backup lama ditolak, cleanup orphan save/history/favorites, kolom `sha256` dihapus total).
+- `doc/migrasi-path-romm-maindulu.md`: dokumentasi migrasi rename target mount container dari `/mnt/romm/*` ke `/mnt/maindulu/*`.
+- `.opencode/AGENTS.md`: salinan aturan agen di direktori `.opencode/` agar konsisten dengan `AGENTS.md` root.
 
 ### Diubah
 
+- Target mount container koleksi eksternal diganti dari `/mnt/romm/{roms,bios,covers}` ke `/mnt/maindulu/{roms,bios,covers}` di overlay Compose (`external`, `shared`, `portainer.example`), dokumentasi deployment, dan assertion `tests/deploy.test.mjs`; variabel env dan perilaku backend tidak berubah.
 - `storage.mjs`: `pathFor()` sekarang menerima kedua pattern untuk covers (new image extension + legacy `.bin`), dan routing ke external directory jika `config.externalCoversDir` dikonfigurasi. `promote()` menerima opsi `{ coverExtension }` untuk menentukan ekstensi file di disk.
 - `repository.mjs`: publish dan update paths meneruskan `{ coverExtension: cover.type.split('/').pop() }` saat promote covers.
 - `maintenance.mjs`: `enqueueCleanup()` menerima kedua pattern untuk covers (new + legacy `.bin`).
@@ -73,8 +77,8 @@ saat rilis, promosikan isinya menjadi nomor versi dengan tanggal.
 ### Ditingkatkan
 
 - Struktur penyimpanan cover kini konsisten dengan BIOS (`data/bios/<platform>/`) dan ROM (`data/roms/<platform>/`), memudahkan manajemen, backup per-platform, dan integrasi dengan tool eksternal seperti RomM.
-- `deploy/docker-compose.portainer.example.yml`: env var external dirs (`ROM_DIR`, `BIOS_DIR`, `COVERS_DIR`) dan bind mount untuk covers `/mnt/romm/covers` ditambahkan; header comment diperbarui dengan `MAIN_DULU_COVERS_PATH`.
-- `deploy/docker-compose.external.yml` dan `docker-compose.shared.yml`: env var `MAIN_DULU_EXTERNAL_COVERS_DIR` serta volume bind mount `/mnt/romm/covers` ditambahkan agar cover dapat disimpan di direktori eksternal yang sama seperti ROM/BIOS.
+- `deploy/docker-compose.portainer.example.yml`: env var external dirs (`ROM_DIR`, `BIOS_DIR`, `COVERS_DIR`) dan bind mount untuk covers `/mnt/maindulu/covers` ditambahkan; header comment diperbarui dengan `MAIN_DULU_COVERS_PATH`.
+- `deploy/docker-compose.external.yml` dan `docker-compose.shared.yml`: env var `MAIN_DULU_EXTERNAL_COVERS_DIR` serta volume bind mount `/mnt/maindulu/covers` ditambahkan agar cover dapat disimpan di direktori eksternal yang sama seperti ROM/BIOS.
 - `deploy/portainer.env.example` dan `backend.env.example`: contoh path `MAIN_DULU_COVERS_PATH` dan komentar `MAIN_DULU_EXTERNAL_COVERS_DIR` ditambahkan untuk memudahkan konfigurasi.
 
 ### Verifikasi

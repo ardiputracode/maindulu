@@ -10,7 +10,7 @@ Efficiency guardrails, not permission to skip necessary evidence or verification
 ## Search and read
 
 1. Search for the symbol, route, error text, test, or config (`rg`, `grep`, IDE search) before opening files.
-2. If a relevant `codebase-guide` skill exists, load it once. Do not assume it exists.
+2. If the project has a codebase guide skill (normally `codebase-guide`), load it once, and only for tasks that read or change code; skip it for commits, handoffs, and trivial edits. Follow its pointers on when to read specialized skills or references. Treat it as navigation, not proof: if it conflicts with code you read, trust the code and report the drift so the guide can be updated. Do not assume it exists.
 3. Read the smallest useful ranges. Read a whole file when it is short or when editing it requires full context.
 4. Skip lockfiles, build output, dependency folders (`node_modules`, `vendor`, `.venv`), minified/generated files, binaries, and large fixtures unless directly relevant.
 5. Never read or print `.env` contents, credentials, private keys, or tokens. If config structure matters, inspect only non-secret keys and redact values.

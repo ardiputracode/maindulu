@@ -4,26 +4,26 @@
 services:
   backend:
     environment:
-      - MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/romm/roms
-      - MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/romm/bios
-      - MAIN_DULU_EXTERNAL_COVERS_DIR=${MAIN_DULU_EXTERNAL_COVERS_DIR:-/mnt/romm/covers}
+      - MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/maindulu/roms
+      - MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/maindulu/bios
+      - MAIN_DULU_EXTERNAL_COVERS_DIR=${MAIN_DULU_EXTERNAL_COVERS_DIR:-/mnt/maindulu/covers}
       - MAIN_DULU_EXTERNAL_WRITABLE=true
     volumes:
       - type: bind
         source: "${MAIN_DULU_ROM_PATH:?Isi MAIN_DULU_ROM_PATH dengan folder ROM host}"
-        target: /mnt/romm/roms
+        target: /mnt/maindulu/roms
         read_only: false
         bind:
           create_host_path: false
       - type: bind
         source: "${MAIN_DULU_BIOS_PATH:?Isi MAIN_DULU_BIOS_PATH dengan folder BIOS host}"
-        target: /mnt/romm/bios
+        target: /mnt/maindulu/bios
         read_only: false
         bind:
           create_host_path: false
       - type: bind
         source: ${MAIN_DULU_COVERS_PATH:-}
-        target: /mnt/romm/covers
+        target: /mnt/maindulu/covers
         read_only: true
         bind:
           create_host_path: false

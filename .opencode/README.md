@@ -1,6 +1,19 @@
-# OpenCode Skills — Full Set (v3.2)
+# OpenCode Skills — Full Set (v3.4)
 
 A coordinated set of seven reusable skills for repository Q&A, feature planning and implementation, bug fixing, model handoff, token discipline, and Git operations, plus a short `AGENTS.md` with the always-on core rules.
+
+## What changed in v3.4
+
+- **Fuller commit messages.** `git-commit-push` previously asked only for a short body, and only when several change types were involved, so single-type changes got a subject line alone. The body is now required (overview plus grouped `Added:` / `Fixed:` / `Improved:` bullets taken from the staged diff) unless the change is trivial, and it no longer shrinks to match a terse commit history.
+- **Multi-line messages are committed through a temporary file** (`git commit -F`), because a multi-line `-m` string is often cut down to the subject by shell quoting, especially in PowerShell.
+- **Changelog entries and the final report** carry the same level of detail as the commit body, and the report shows the full commit message.
+
+## What changed in v3.3
+
+- **One consistent way to use the project's codebase guide.** `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, and now `bugfix-workflow` load it once if present, and refer to `token-discipline` for the details. The wording is "the project's codebase guide (normally `codebase-guide`)", so a project-qualified ID such as `<project-slug>-codebase-guide` still works.
+- **Load only when it pays off.** The guide is skipped for commits, handoffs, and trivial edits, and specialized skills are reached through the guide's own pointers instead of being listed here.
+- **Code wins.** If the guide conflicts with code you read, trust the code and report the drift so the guide can be updated.
+- **`AGENTS.md`** has one extra line with the same rule, so it applies even when the model never loads a skill.
 
 ## What changed in v3.2
 
@@ -9,7 +22,7 @@ A coordinated set of seven reusable skills for repository Q&A, feature planning 
 - **`git-commit-push` is hidden from the model's skill list** (`opencode/autoinvoke: "false"`), so the model does not pick it on its own. You invoke it explicitly. See [Git safety](#git-safety-opencode-v2).
 - **Permission rules** for `git push`, `git commit`, and `git reset` (V2 format) are included below.
 
-Earlier versions: v3.1 made resolved handoffs non-resumable without an explicit reopen and made changelog edits opt-in. v3 fixed the plan-approval deadlock, added path re-checks and the class D routing, made `token-discipline` the single source for the Loop Guard, and introduced `AGENTS.md`.
+Earlier versions: v3.3 unified how workflows use the project's codebase guide. v3.2 shortened `AGENTS.md`, removed duplicated rules, and added the Git permission rules and the explicit-only `git-commit-push`. v3.1 made resolved handoffs non-resumable without an explicit reopen and made changelog edits opt-in. v3 fixed the plan-approval deadlock, added path re-checks and the class D routing, made `token-discipline` the single source for the Loop Guard, and introduced `AGENTS.md`.
 
 ## Included skills
 
@@ -23,11 +36,11 @@ Earlier versions: v3.1 made resolved handoffs non-resumable without an explicit 
 | `handoff` | The user requests a handoff, or work must stop under the Loop Guard | Writes or reads `.opencode/handoff.md`; does not reset or clean the working tree. |
 | `git-commit-push` | The user explicitly requests changelog, commit, push, or a clearly specified combination | Performs only the Git actions the user authorized; never assumes push. |
 
-`codebase-guide` and any project-generated skills are not included. If present in a repository, relevant workflows may use them as optional project context.
+`codebase-guide` and any project-generated skills are not included. If a repository has a codebase guide, the workflows load it once as optional project context (see `token-discipline`, rule 2).
 
 ## Install
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.2` directory.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.4` directory.
 
 ### Project-level install — Windows PowerShell
 
@@ -156,7 +169,10 @@ Invoke the skill explicitly (`@git-commit-push`) and name the action:
 @git-commit-push Commit the current task changes. Do not push.
 @git-commit-push Push the already-created commits on the current branch. Do not create a new commit.
 @git-commit-push Commit and push the current task changes.
+@git-commit-push Update the changelog, commit, and push all relevant changes. Review the changes first and make sure the changelog accurately reflects them. When done, report the changes, the commit message, and the push status.
 ```
+
+The last form explicitly asks for the changelog, which is what authorizes the edit (see section 4 of the skill). If you leave "changelog" out, the skill does not touch it unless the project's `AGENTS.md` requires it.
 
 The Git skill does not interpret a vague request such as “publish it” as permission to commit, push, tag, or create a pull request. It asks what publication action is intended.
 

@@ -41,8 +41,8 @@ Gunakan dua file dan env-file yang sama pada operasi selanjutnya. Overlay meneta
 
 ```yaml
     environment:
-      - MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/romm/roms
-      - MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/romm/bios
+      - MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/maindulu/roms
+      - MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/maindulu/bios
       - MAIN_DULU_EXTERNAL_WRITABLE=true
 ```
 
@@ -83,13 +83,13 @@ Pertahankan image baru, environment akun/ScreenScraper milik sendiri, dan **volu
       - storage:/var/lib/maindulu
       - type: bind
         source: ${MAIN_DULU_ROM_PATH:?Isi lokasi folder ROM host}
-        target: /mnt/romm/roms
+        target: /mnt/maindulu/roms
         read_only: false
         bind:
           create_host_path: false
       - type: bind
         source: ${MAIN_DULU_BIOS_PATH:?Isi lokasi folder BIOS host}
-        target: /mnt/romm/bios
+        target: /mnt/maindulu/bios
         read_only: false
         bind:
           create_host_path: false
@@ -133,7 +133,7 @@ Flag writable hanya menerima `true`/`false`, default **false** demi kompatibilit
 ## Migrasi dan izin
 
 1. Tutup semua player dan hentikan backend. Backup offline akun/save/metadata dengan aplikasi versi lama dan backup file koleksi secara terpisah.
-2. Pertahankan project/volume data dan path `MAIN_DULU_DATA_DIR`. Ubah mount ke `/mnt/romm/roms` dan `/mnt/romm/bios`, tambah flag writable, dan pastikan mount read-write.
+2. Pertahankan project/volume data dan path `MAIN_DULU_DATA_DIR`. Ubah mount ke `/mnt/maindulu/roms` dan `/mnt/maindulu/bios`, tambah flag writable, dan pastikan mount read-write.
 3. Pastikan user maindulu (default UID/GID `1000:1000`) **dan** RomM dapat membaca, membuat, dan menghapus file dalam folder platform. Gunakan UID yang sesuai atau ACL/group/default ACL yang benar. Mode penciptaan file/direktori tetap dipengaruhi umask/ACL host; jangan memakai `chmod -R 777`.
 4. Deploy image baru. Migrasi **18** mempertahankan pemetaan skema 17 dan semua akun/save; tidak menyalin, memindah, atau menghapus ROM saat startup. Dengan flag writable, entri eksternal lama pada root yang sama menjadi dapat dihapus secara eksplisit oleh admin.
 5. Jalankan **Admin → Scan Koleksi**. Uji satu upload legal kecil, pastikan file muncul di folder RomM yang sama, lalu scan RomM. Uji Hapus hanya pada fixture/file uji yang memang boleh dihapus.

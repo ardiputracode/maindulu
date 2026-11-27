@@ -20,7 +20,7 @@ docker compose --env-file .env.backend -f deploy/docker-compose.backend.yml -f d
 docker compose --env-file .env.backend -f deploy/docker-compose.backend.yml -f deploy/docker-compose.external.yml up -d --build
 ```
 
-Overlay memasang host ROM ke `/mnt/romm/roms:ro` dan BIOS ke `/mnt/romm/bios:ro`. `create_host_path: false` mencegah Docker membuat folder kosong milik root bila path salah. Service tetap memakai named volume `storage:/var/lib/maindulu` untuk SQLite/save/upload/cover. Jangan mengganti nama project atau volume instalasi lama.
+Overlay memasang host ROM ke `/mnt/maindulu/roms:ro` dan BIOS ke `/mnt/maindulu/bios:ro`. `create_host_path: false` mencegah Docker membuat folder kosong milik root bila path salah. Service tetap memakai named volume `storage:/var/lib/maindulu` untuk SQLite/save/upload/cover. Jangan mengganti nama project atau volume instalasi lama.
 
 Image harus dibangun dari kode yang menyertakan fitur ini; mengubah YAML pada image lama saja tidak menambah dukungan sumber eksternal. Tidak ada perubahan pada deployment Nginx/statis.
 
@@ -29,8 +29,8 @@ Image harus dibangun dari kode yang menyertakan fitur ini; mengubah YAML pada im
 Pertahankan konfigurasi lainnya dan named volume asli. Tambahkan pada `environment` service backend:
 
 ```yaml
-      - MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/romm/roms
-      - MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/romm/bios
+      - MAIN_DULU_EXTERNAL_ROM_DIR=/mnt/maindulu/roms
+      - MAIN_DULU_EXTERNAL_BIOS_DIR=/mnt/maindulu/bios
 ```
 
 Ganti dua mount lama yang menargetkan `data/roms` dan `data/bios` dengan mount **di luar data** berikut. Contoh path host, sesuaikan dengan server:
@@ -40,13 +40,13 @@ Ganti dua mount lama yang menargetkan `data/roms` dan `data/bios` dengan mount *
       - storage:/var/lib/maindulu
       - type: bind
         source: /srv/romm/library/roms
-        target: /mnt/romm/roms
+        target: /mnt/maindulu/roms
         read_only: true
         bind:
           create_host_path: false
       - type: bind
         source: /srv/romm/library/bios
-        target: /mnt/romm/bios
+        target: /mnt/maindulu/bios
         read_only: true
         bind:
           create_host_path: false
@@ -69,7 +69,7 @@ Kedua variabel independen dan opsional. Bila hanya ROM disetel, scan BIOS tetap 
 
 1. Tutup player, hentikan backend, backup offline akun/save/metadata dan backup koleksi secara terpisah.
 2. Pertahankan volume `maindulu-backend_storage` yang sama dan `MAIN_DULU_DATA_DIR` yang sama. Jangan `down -v` atau menghapus SQLite.
-3. Pindahkan **tujuan mount dalam YAML**, bukan file RomM: dari `/var/lib/maindulu/data/roms` dan `bios` ke `/mnt/romm/roms` dan `bios`, lalu tambahkan env sumber eksternal.
+3. Pindahkan **tujuan mount dalam YAML**, bukan file RomM: dari `/var/lib/maindulu/data/roms` dan `bios` ke `/mnt/maindulu/roms` dan `bios`, lalu tambahkan env sumber eksternal.
 4. Build/deploy image baru, login sebagai admin, jalankan Scan Koleksi. Aset aktif yang kini hilang dari lokasi internal dapat disambungkan ke byte eksternal dengan hash/console yang sama; ID/save tetap dipertahankan. File internal yang masih tersedia tidak diganti otomatis, dan sumber duplikat dilaporkan.
 5. Verifikasi Library, BIOS, gameplay, save, serta recreate container. Jangan hapus file/volume lama sebelum verifikasi dan backup lengkap.
 

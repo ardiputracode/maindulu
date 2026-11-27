@@ -23,7 +23,7 @@ A small, low-risk change touching at most 3 files can go directly through `featu
 ## Steps
 
 1. **Define the request.** Summarize the goal, measurable done-criteria, and out-of-scope items in 5 lines or fewer. Ask one focused question only if the missing answer changes the design, safety, or scope. Otherwise state a reasonable assumption.
-2. **Explore the existing project.** Find the closest existing feature and inspect relevant conventions, interfaces, tests, and configuration. Use a relevant `codebase-guide` if available. Keep exploration focused; around 10 relevant file reads is a guideline, not a reason to omit necessary evidence.
+2. **Explore the existing project.** Find the closest existing feature and inspect relevant conventions, interfaces, tests, and configuration. Use the project's codebase guide (normally `codebase-guide`) if present, per `token-discipline`. Keep exploration focused; around 10 relevant file reads is a guideline, not a reason to omit necessary evidence.
 3. **Consider options.** Present at most 2 viable approaches with a concise trade-off, then recommend one. Skip the comparison if there is only one sensible approach.
 4. **Describe the design.** Cover only applicable items: data model/schema and migration or compatibility impact; public interfaces and API signatures; UI flow and empty/loading/error states; validation, authorization, error handling, performance, and security.
 5. **Create ordered tasks.** Use at most 8 tasks. Each task must identify the files or components likely to change and a concrete verification method. Discover test/build commands from the repository; do not invent them.
