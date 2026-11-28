@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Maindulu" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/maindulu_accent</item>
+        <item name="colorOnPrimary">@color/maindulu_on_accent</item>
+        <item name="colorPrimaryContainer">@color/maindulu_accent</item>
+        <item name="colorOnPrimaryContainer">@color/maindulu_on_accent</item>
+        <item name="colorSecondary">@color/maindulu_accent</item>
+        <item name="colorOnSecondary">@color/maindulu_on_accent</item>
+        <item name="android:colorBackground">@color/maindulu_background</item>
+        <item name="colorSurface">@color/maindulu_surface</item>
+        <item name="colorOnSurface">@color/maindulu_text</item>
+        <item name="colorSurfaceVariant">@color/maindulu_surface</item>
+        <item name="colorOnSurfaceVariant">@color/maindulu_muted</item>
+        <item name="colorOutline">@color/maindulu_outline</item>
+        <item name="colorError">@color/maindulu_error</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

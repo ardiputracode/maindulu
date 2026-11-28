@@ -82,6 +82,7 @@ Use this path when the failure is likely caused by the feature just implemented.
 - **Files:** created and changed paths.
 - **Try it:** how to use or exercise the feature.
 - **Verified:** exact checks run and results; state what was not run.
+- **Codebase guide:** only if the project has one. Write `unchanged`, or `may need an update` with the affected area when the feature changed structure, modules, schema, public contracts, conventions, or documented commands, so the update workflow can be run. Omit this line when there is no guide.
 - **Follow-ups:** known gaps or risks, if any.
 
 ## Never

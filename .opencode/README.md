@@ -1,6 +1,14 @@
-# OpenCode Skills — Full Set (v3.4)
+# OpenCode Skills — Full Set (v3.5)
 
 A coordinated set of seven reusable skills for repository Q&A, feature planning and implementation, bug fixing, model handoff, token discipline, and Git operations, plus a short `AGENTS.md` with the always-on core rules.
+
+## What changed in v3.5
+
+- **`feature-workflow` flags guide drift.** Its final report has a `Codebase guide` line (only when the project has a guide): `unchanged`, or `may need an update` with the affected area, so you know when to run the update workflow.
+
+### Using these skills with generated codebase skills
+
+The codebase prompts (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_4.md` and `TASK_Update_Existing_Skills_from_Code_Changes_v5_4.md`, shipped separately) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these seven workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.4 prompts also exclude these seven skills explicitly, so a project-level install is safe too. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
 
 ## What changed in v3.4
 
@@ -22,7 +30,7 @@ A coordinated set of seven reusable skills for repository Q&A, feature planning 
 - **`git-commit-push` is hidden from the model's skill list** (`opencode/autoinvoke: "false"`), so the model does not pick it on its own. You invoke it explicitly. See [Git safety](#git-safety-opencode-v2).
 - **Permission rules** for `git push`, `git commit`, and `git reset` (V2 format) are included below.
 
-Earlier versions: v3.3 unified how workflows use the project's codebase guide. v3.2 shortened `AGENTS.md`, removed duplicated rules, and added the Git permission rules and the explicit-only `git-commit-push`. v3.1 made resolved handoffs non-resumable without an explicit reopen and made changelog edits opt-in. v3 fixed the plan-approval deadlock, added path re-checks and the class D routing, made `token-discipline` the single source for the Loop Guard, and introduced `AGENTS.md`.
+Earlier versions: v3.4 required a full commit-message body. v3.3 unified how workflows use the project's codebase guide. v3.2 shortened `AGENTS.md`, removed duplicated rules, and added the Git permission rules and the explicit-only `git-commit-push`. v3.1 made resolved handoffs non-resumable without an explicit reopen and made changelog edits opt-in. v3 fixed the plan-approval deadlock, added path re-checks and the class D routing, made `token-discipline` the single source for the Loop Guard, and introduced `AGENTS.md`.
 
 ## Included skills
 
@@ -40,7 +48,7 @@ Earlier versions: v3.3 unified how workflows use the project's codebase guide. v
 
 ## Install
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.4` directory.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.5` directory.
 
 ### Project-level install — Windows PowerShell
 

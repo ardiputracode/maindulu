@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">maindulu</string>
+    <string name="setup_title">maindulu</string>
+    <string name="setup_subtitle">Masukkan alamat server maindulu yang kamu jalankan di Docker. Gunakan alamat akar tanpa path.</string>
+    <string name="server_url_hint">Alamat server</string>
+    <string name="server_url_helper">Contoh: http://192.168.1.10:7777</string>
+    <string name="server_url_warning">Koneksi http:// tidak terenkripsi. Gunakan https:// untuk akses di luar jaringan lokal.</string>
+    <string name="connect">Hubungkan</string>
+    <string name="cancel">Batal</string>
+    <string name="recent_title">TERAKHIR DIPAKAI</string>
+    <string name="retry">Coba lagi</string>
+    <string name="change_server">Ganti alamat</string>
+    <string name="menu_change_server">Ganti server</string>
+    <string name="menu_clear_data">Hapus data situs</string>
+    <string name="exit_title">Keluar dari maindulu?</string>
+    <string name="exit_message">Save state tamu tetap tersimpan di perangkat. Save akun tersimpan di server.</string>
+    <string name="exit_confirm">Keluar</string>
+    <string name="clear_data_title">Hapus data situs?</string>
+    <string name="clear_data_message">Cookie, localStorage, dan cache WebView dihapus. Save state tamu (IndexedDB) tidak ikut terhapus dan tetap terikat ke alamat server. Untuk menghapus semuanya, gunakan Setelan Android → Aplikasi → maindulu → Penyimpanan.</string>
+    <string name="clear_data_confirm">Hapus</string>
+    <string name="clear_data_done">Data situs dihapus.</string>
+    <string name="choose_file">Pilih berkas</string>
+    <string name="error_invalid_url">Alamat server tidak valid.</string>
+    <string name="error_loading_server">Tidak bisa memuat server. %1$s</string>
+    <string name="error_http_server">Server menjawab HTTP %1$d.</string>
+    <string name="error_ssl_server">Sertifikat TLS server tidak valid. Periksa sertifikat atau gunakan https:// yang tepercaya.</string>
+    <string name="error_no_browser">Tidak ada aplikasi untuk membuka tautan ini.</string>
+</resources>

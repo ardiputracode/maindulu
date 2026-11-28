@@ -20,3 +20,13 @@ public/games/*.chd
 *.tar
 # Salinan stack Portainer privat; template .example.yml tetap dilacak.
 /deploy/docker-compose.portainer.local.yml
+# Android: artefak build lokal, SDK path mesin, dan kunci rilis tidak dilacak.
+/android/.gradle/
+/android/.idea/
+/android/local.properties
+/android/captures/
+/android/**/build/
+*.apk
+*.aab
+*.jks
+*.keystore

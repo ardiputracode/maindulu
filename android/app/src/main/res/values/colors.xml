@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="maindulu_background">#0D1712</color>
+    <color name="maindulu_surface">#142019</color>
+    <color name="maindulu_accent">#A9ECC3</color>
+    <color name="maindulu_on_accent">#062014</color>
+    <color name="maindulu_text">#E8F5EE</color>
+    <color name="maindulu_muted">#A9C2B4</color>
+    <color name="maindulu_outline">#3A5245</color>
+    <color name="maindulu_error">#FFB4AB</color>
+    <color name="ic_launcher_background">#A9ECC3</color>
+</resources>

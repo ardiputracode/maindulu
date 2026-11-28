@@ -26,6 +26,7 @@ saat rilis, promosikan isinya menjadi nomor versi dengan tanggal.
 - Dokumen rencana `doc/rencana-id-hash-game-bios.md` untuk migrasi ID katalog game/BIOS dari UUID v4 acak ke SHA-256 konten global, dengan keputusan desain terkunci (storage managed deterministik `<sha256>.bin`, `original_name` untuk tampilan/download, external/shared tidak rename, backup lama ditolak, cleanup orphan save/history/favorites, kolom `sha256` dihapus total).
 - `doc/migrasi-path-romm-maindulu.md`: dokumentasi migrasi rename target mount container dari `/mnt/romm/*` ke `/mnt/maindulu/*`.
 - `.opencode/AGENTS.md`: salinan aturan agen di direktori `.opencode/` agar konsisten dengan `AGENTS.md` root.
+- Aplikasi Android maindulu (WebView): aplikasi native Kotlin tipis, package `io.github.ardiputracode.maindulu`, minSdk 29/targetSdk 35, yang membuka instance maindulu di Docker lewat WebView. Alur utama input alamat server → validasi → muat → alamat diingat. Save state tamu tersimpan di IndexedDB WebView; save akun tersimpan di server lewat cookie sesi. Dilengkapi layar setup, file chooser SAF, fullscreen immersive, tautan eksternal, tombol back dengan konfirmasi, dan menu ganti server/hapus data situs.
 
 ### Diubah
 
