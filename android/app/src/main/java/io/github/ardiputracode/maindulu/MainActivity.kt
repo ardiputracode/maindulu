@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.util.TypedValue
+import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.webkit.CookieManager
@@ -66,6 +67,7 @@ class MainActivity : AppCompatActivity(), WebAppHost.Listener {
         applyInsets()
         setupToolbar()
         setupSetupScreen()
+        setupDpadNavigation()
         setupWebView()
         setupBackHandler()
 
@@ -136,6 +138,23 @@ class MainActivity : AppCompatActivity(), WebAppHost.Listener {
         binding.cancelButton.setOnClickListener { showWeb() }
         binding.retryButton.setOnClickListener { retry() }
         binding.changeServerButton.setOnClickListener { showSetup(prefill = serverUrl) }
+    }
+
+    private fun setupDpadNavigation() {
+        binding.root.setOnKeyListener { _, keyCode, event ->
+            if (currentScreen != Screen.SETUP || event.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
+            val targetView = when (keyCode) {
+                KeyEvent.KEYCODE_DPAD_UP -> binding.setupView.focusSearch(View.FOCUS_UP)
+                KeyEvent.KEYCODE_DPAD_DOWN -> binding.setupView.focusSearch(View.FOCUS_DOWN)
+                else -> null
+            }
+            if (targetView != null && targetView.isFocusable) {
+                targetView.requestFocus()
+                true
+            } else {
+                false
+            }
+        }
     }
 
     private fun setupWebView() {
@@ -211,14 +230,16 @@ class MainActivity : AppCompatActivity(), WebAppHost.Listener {
         recent.forEach { url ->
             binding.recentContainer.addView(TextView(this).apply {
                 text = url
-                textSize = 14f
+                textSize = 18f
                 setTextColor(ContextCompat.getColor(context, R.color.maindulu_accent))
-                setPadding(0, dp(10), 0, dp(10))
+                setPadding(0, dp(14), 0, dp(14))
                 val value = TypedValue()
                 if (theme.resolveAttribute(android.R.attr.selectableItemBackground, value, true)) {
                     setBackgroundResource(value.resourceId)
                 }
                 isClickable = true
+                isFocusable = true
+                isFocusableInTouchMode = false
                 setOnClickListener {
                     binding.serverInput.setText(url)
                     binding.serverInput.setSelection(url.length)

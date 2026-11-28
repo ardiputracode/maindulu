@@ -2,10 +2,10 @@
 <resources>
     <string name="app_name">maindulu</string>
     <string name="setup_title">maindulu</string>
-    <string name="setup_subtitle">Masukkan alamat server maindulu yang kamu jalankan di Docker. Gunakan alamat akar tanpa path.</string>
+    <string name="setup_subtitle">Tulis alamat server maindulu-mu. Pakai alamat dasar tanpa path, ya.</string>
     <string name="server_url_hint">Alamat server</string>
     <string name="server_url_helper">Contoh: http://192.168.1.10:7777</string>
-    <string name="server_url_warning">Koneksi http:// tidak terenkripsi. Gunakan https:// untuk akses di luar jaringan lokal.</string>
+    <string name="server_url_warning">http:// itu belum terenkripsi. Pakai https:// kalau akses dari luar jaringan lokal.</string>
     <string name="connect">Hubungkan</string>
     <string name="cancel">Batal</string>
     <string name="recent_title">TERAKHIR DIPAKAI</string>
