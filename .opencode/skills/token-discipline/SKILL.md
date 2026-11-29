@@ -22,20 +22,22 @@ Efficiency guardrails, not permission to skip necessary evidence or verification
 8. Make the smallest targeted change; prefer a focused patch over a rewrite. Match nearby conventions.
 9. No drive-by refactors, renames, or dependency upgrades. Add a dependency only after explaining the need and getting approval.
 10. Stay inside the user's scope. Ask before expanding into unrelated files or behavior.
+11. Write or change multi-line text files with the edit/write tools, not with shell heredocs, redirects, or `-replace` (PowerShell quoting and default encodings often corrupt them). Keep the file's existing encoding and line endings, and check `git diff` afterwards.
 
 ## Commands and verification
 
-11. Discover test/build/lint commands from manifests, scripts, `Makefile`, CI config, `AGENTS.md`, or docs. Never invent commands.
-12. Run the narrowest relevant check first; broaden only when the changed surface or risk requires it.
-13. Keep output small: the relevant error and a short tail, not full logs.
-14. Do not start long-running servers, watch modes, or interactive processes unless asked. If a command hangs, stop it once, report, and do not poll.
-15. Never run destructive commands or modify production data without explicit approval.
+12. In PowerShell 5.1, do not use `&&` or `||`, and do not chain dependent steps with `;` (it continues after a failure). Run commands one at a time and check the result (`$LASTEXITCODE` for native programs) before continuing, especially commit before push.
+13. Discover test/build/lint commands from manifests, scripts, `Makefile`, CI config, `AGENTS.md`, or docs. Never invent commands.
+14. Run the narrowest relevant check first; broaden only when the changed surface or risk requires it.
+15. Keep output small: the relevant error and a short tail, not full logs.
+16. Do not start long-running servers, watch modes, or interactive processes unless asked. If a command hangs, stop it once, report, and do not poll.
+17. Never run destructive commands or modify production data without explicit approval.
 
 ## Reasoning and reporting
 
-16. Keep plans concise and separate facts from hypotheses. Think carefully for architecture, root cause, security, or data integrity; stay brief for mechanical edits. Do not re-derive decisions already in an approved plan or handoff note unless new evidence contradicts them.
-17. In long tasks, write a compact state note at a checkpoint: goal, done, key decisions, next step.
-18. Final report: what changed, files touched, checks run with results, remaining limits. Never claim a check passed if it was not run.
+18. Keep plans concise and separate facts from hypotheses. Think carefully for architecture, root cause, security, or data integrity; stay brief for mechanical edits. Do not re-derive decisions already in an approved plan or handoff note unless new evidence contradicts them.
+19. In long tasks, write a compact state note at a checkpoint: goal, done, key decisions, next step.
+20. Final report: what changed, files touched, checks run with results, remaining limits. Never claim a check passed if it was not run.
 
 ## Loop Guard
 

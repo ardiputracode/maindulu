@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tujuan: Mendefinisikan layout layar utama aplikasi, termasuk setup server dan tampilan WebView.
+  Tanggung jawab: Menyediakan struktur UI untuk setup koneksi, toolbar, progress, WebView, error, dan fullscreen.
+-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
@@ -42,6 +46,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/setupSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -95,6 +100,7 @@
                 android:visibility="gone" />
 
             <TextView
+                android:id="@+id/setupWarning"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"

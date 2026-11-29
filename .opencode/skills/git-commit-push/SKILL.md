@@ -68,7 +68,7 @@ Only for COMMIT ONLY and COMMIT AND PUSH:
 
    Derive every bullet from the staged diff (`git diff --cached --stat` plus the content), not from memory of the conversation. Do not pad with formatting-only noise or claim anything the diff does not show. A large commit can have 10 or more bullets; a small one may have 2–3.
 5. Stage specific reviewed paths using `git add <path> ...`. Re-check `git status --short` and the staged diff before committing.
-6. Commit with the full message. Write it to a temporary file outside the working tree (for example in the system temp directory), run `git commit -F <file>`, then delete the file. Do not pass a multi-line body through a single `-m` string, because shell quoting (especially PowerShell) often truncates it to the subject. Never stage the temporary file.
+6. Commit with the full message. Write it to a temporary file outside the working tree (for example in the system temp directory), run `git commit -F <file>`, then delete the file. Create that file with the write tool, not with a shell redirect or here-string, to avoid PowerShell quoting and encoding problems. Do not pass a multi-line body through a single `-m` string, because shell quoting (especially PowerShell) often truncates it to the subject. Never stage the temporary file.
 7. If a commit hook fails, inspect the hook output, fix only an in-scope cause, stage the relevant path again, and retry at most twice. Never use `--no-verify` unless the user explicitly asks.
 8. If the hook failure is unrelated or cannot be safely resolved, stop and report it. Do not bypass the hook.
 
