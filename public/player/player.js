@@ -1,4 +1,10 @@
-/* maindulu player bridge. All runtime requests are same-origin (also enforced by CSP). */
+/**
+ * Tujuan: Jembatan komunikasi antara host React (Player.tsx) dan emulator EmulatorJS di dalam iframe.
+ * Tanggung jawab: Menerima konfigurasi sesi (ROM/BIOS/core), mensiapkan aset, menangani tombol "Mulai bermain",
+ * toolbar kustom (Save state server, Muat simpanan terakhir, Keluar game, Simpan & keluar), state save,
+ * fullscreen, dan sinkronisasi progres dengan host lewat postMessage.
+ * Integrasi: Dimuat oleh public/player/index.html, berkomunikasi dengan src/components/Player.tsx via channel 'maindulu:host'/'maindulu:player'.
+ */
 (() => {
   let sessionId = null
   let configured = false
@@ -566,6 +572,10 @@
             if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startButton.click() }
           })
           startButton.addEventListener('click', () => send('starting'), { once: true })
+          // Pindahkan fokus ke tombol "Mulai bermain" agar highlight terlihat dan
+          // tombol bisa ditekan via remote/DPAD pada TV (APK). Tanpa ini fokus
+          // tetap di luar iframe dan tidak ada elemen yang dapat diaktifkan.
+          startButton.focus()
         }
         positionExitButtons()
         updateExitButtons()
